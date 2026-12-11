@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ba2xm2dbnq5gb"]
+
+[ext_resource type="Script" uid="uid://dek2unkke4mf0" path="res://scripts/camera/CockpitCameraHolder.cs" id="1_eych3"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xeah4"]
+
+[node name="CameraTest" type="Node3D" unique_id=692509052]
+
+[node name="CameraHolder" type="Node3D" parent="." unique_id=1369929120 node_paths=PackedStringArray("m_cameraNode")]
+script = ExtResource("1_eych3")
+m_cameraNode = NodePath("Camera3D")
+m_cameraVerticalSensitivity = 0.1
+m_cameraHorizontalSensitivity = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1018311519]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1845222913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19352567, 0)
+mesh = SubResource("PlaneMesh_xeah4")
