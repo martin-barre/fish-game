@@ -9,7 +9,7 @@ public partial class CameraHolder : Node3D
 	[Export] private RayCast3D m_interactionRay;
 
 	// holder movement
-	[Export] private Transform3D m_originalPosition;
+	[Export] private Node3D m_originalPosition;
 	[Export] private float m_roomDistance;
 
 
@@ -59,9 +59,13 @@ public partial class CameraHolder : Node3D
 
 				m_yRotationTween.TweenProperty(this, "rotation:y", Mathf.DegToRad(Basis.Z.AngleTo(-normal)), 1f);
 				m_positionTween.TweenProperty(this, "position", Position - normal * m_roomDistance, 1f);
+
+				m_currentCamera = new RoomCamera(m_cameraNode);
 			}
         }
 	}
+
+	//TODO: Make a fucking state machine in the player or something because this is getting annoying
 
 	private void HandleMouseMotionEvent(InputEvent @event)
 	{
