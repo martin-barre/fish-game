@@ -1,19 +1,47 @@
 [gd_scene format=3 uid="uid://ba2xm2dbnq5gb"]
 
-[ext_resource type="Script" uid="uid://dek2unkke4mf0" path="res://scripts/camera/CockpitCameraHolder.cs" id="1_eych3"]
+[ext_resource type="Script" uid="uid://bqdvot3pef46d" path="res://scripts/Player/camera/CameraHolder.cs" id="1_eych3"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_xeah4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_xeah4"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fcenb"]
 
 [node name="CameraTest" type="Node3D" unique_id=692509052]
 
-[node name="CameraHolder" type="Node3D" parent="." unique_id=1369929120 node_paths=PackedStringArray("m_cameraNode")]
+[node name="CameraHolder" type="Node3D" parent="." unique_id=1369929120 node_paths=PackedStringArray("m_cameraNode", "m_interactionRay")]
 script = ExtResource("1_eych3")
 m_cameraNode = NodePath("Camera3D")
 m_cameraVerticalSensitivity = 0.1
 m_cameraHorizontalSensitivity = 0.2
+m_interactionRay = NodePath("Camera3D/RayCast3D")
+m_roomDistance = 0.5
 
 [node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1018311519]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1845222913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19352567, 0)
-mesh = SubResource("PlaneMesh_xeah4")
+[node name="RayCast3D" type="RayCast3D" parent="CameraHolder/Camera3D" unique_id=1944928239]
+transform = Transform3D(1, 0, 0, 0, -1.5415807e-08, -1, 0, 0.35267258, -4.371139e-08, 0, 0, 0)
+hit_back_faces = false
+collide_with_areas = true
+collide_with_bodies = false
+debug_shape_custom_color = Color(1, 0, 0, 0.32941177)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=22244694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15846351)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=802090371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.65924937)
+shape = SubResource("BoxShape3D_xeah4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=598735186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2788713, 0.15846351)
+mesh = SubResource("PlaneMesh_fcenb")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Area3D/MeshInstance3D" unique_id=493016318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63583916, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D/MeshInstance3D" unique_id=879087928]
+transform = Transform3D(0.5378107, 0, 0, 0, 1, 0, 0, 0, 0.7534324, 0, 0.0020828247, -0.72994685)
+mesh = SubResource("PlaneMesh_fcenb")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Area3D/MeshInstance3D/MeshInstance3D" unique_id=1916098768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63583916, 0)
