@@ -21,14 +21,15 @@ public class CockpitCamera : BVCamera
 
 	}
 
-	public override void MouseInputEvent(InputEventMouseMotion mouseMotion, float camSens)
+	public override void MouseInputEvent(Node3D cameraHolder, Vector2 mouseMotion, float camSens)
 	{
-		m_radPitch -= mouseMotion.Relative.Y * Mathf.DegToRad(camSens);
+		m_radPitch -= mouseMotion.Y * Mathf.DegToRad(camSens);
 		m_radPitch = Mathf.Clamp(m_radPitch, Mathf.DegToRad(-MAX_PITCH_ANGLE), Mathf.DegToRad(MAX_PITCH_ANGLE));
 
 		Vector3 rot = m_cameraNode.Rotation;
 		rot.X = m_radPitch;
 		m_cameraNode.Rotation = rot;
+        cameraHolder.RotateY(-mouseMotion.X * Mathf.DegToRad(camSens));
 	}
 
 	public override void LeftClickEvent(LeftClickContext context)

@@ -11,6 +11,6 @@ public abstract class BVCamera
 
 	public abstract void Process(double delta);
 	public abstract void PhysicsProcess(double delta);
-    public abstract void MouseInputEvent(InputEventMouseMotion mouseMotion, float camSens);
+    public abstract void MouseInputEvent(Node3D cameraHolder, Vector2 mouseMotion, float camSens);
 	public abstract void LeftClickEvent(LeftClickContext context);
 }
