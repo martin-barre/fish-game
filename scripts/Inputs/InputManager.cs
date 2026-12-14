@@ -3,6 +3,8 @@ using Godot;
 
 public partial class InputManager : Node
 {
+    // Add this node to the scene
+
     // --------------- API -----------------
 
     public void BindWASDAction(Action<Vector2> action)
