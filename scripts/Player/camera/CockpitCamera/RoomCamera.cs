@@ -2,7 +2,7 @@ using Godot;
 
 public class RoomCamera : BVCamera
 {
-	public RoomCamera(Node3D cameraNode) : base(cameraNode)
+	public RoomCamera(Node3D cameraNode, SceneTree sceneTree) : base(cameraNode, sceneTree)
 	{
 
 	}

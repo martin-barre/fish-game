@@ -16,7 +16,7 @@ public partial class CameraHolder : Node3D
 
 	public void Init()
 	{
-		m_currentCamera = new CockpitCamera(m_cameraNode, m_interactionRay);
+		m_currentCamera = new CockpitCamera(m_cameraNode, GetTree(), m_interactionRay);
 	}
 
 	public void Process(double delta)
@@ -45,7 +45,11 @@ public partial class CameraHolder : Node3D
 	{
 		if (m_currentCamera is RoomCamera rc)
 		{
+			m_currentCamera = new CockpitCamera(m_cameraNode, GetTree(), m_interactionRay);
 
+			m_positionTween?.Kill();
+			m_positionTween = CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+			m_positionTween.TweenProperty(this, "position", m_originalPosition.Position, 1f);
 		}
 	}
 
@@ -61,20 +65,35 @@ public partial class CameraHolder : Node3D
 
 		if (m_currentCamera is CockpitCamera cc)
 		{
-			cc.LeftClickEvent(new CockpitLeftClickContext(-normal, GetTree()));
+			Vector3 lookDir = -normal;
+
+			float targetYaw = GlobalRotation.Y;
+			Vector2 flat = new Vector2(lookDir.X, lookDir.Z);
+
+			if (flat.LengthSquared() > 0.0001f)
+			{
+				targetYaw = Mathf.Atan2(-lookDir.X, -lookDir.Z);
+				targetYaw = GlobalRotation.Y + Mathf.Wrap(targetYaw - GlobalRotation.Y, -Mathf.Pi, Mathf.Pi);
+			}
+
+			cc.LeftClickEvent(new CockpitLeftClickContext(lookDir, GetTree()));
+
+			m_yRotationTween?.Kill();
+			m_positionTween?.Kill();
+
 			m_yRotationTween = CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
 			m_positionTween = CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
 
-			m_yRotationTween.TweenProperty(this, "rotation:y", Mathf.DegToRad(Basis.Z.AngleTo(-normal)), 1f);
-			m_positionTween.TweenProperty(this, "position", Position - normal * m_roomDistance, 1f);
-
-			m_currentCamera = new RoomCamera(m_cameraNode);
+			m_yRotationTween.TweenProperty(this, "rotation:y", targetYaw, 1f);
+			m_positionTween.TweenProperty(this, "position", Position + lookDir * m_roomDistance, 1f);
+			
+			m_currentCamera = new RoomCamera(m_cameraNode, GetTree());
 		}
 	}
 
 	public void ChangeFOV(float fov)
 	{
-		// do the camera thing to change the fov later
+		m_currentCamera.ChangeFOV(fov);
 	}
 	
 	// heh fuck this 3 days left.

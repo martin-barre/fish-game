@@ -1,4 +1,5 @@
 using Godot;
+using System;
 
 [GlobalClass]
 public partial class Player : Node
@@ -35,6 +36,13 @@ public partial class Player : Node
 	private void ClickEvent(bool rightClick)
 	{
 		m_cameraHolder.HandleClickEvent(rightClick);
+		if (m_currentPlayerState == PlayerState.Cockpit && !rightClick)
+		{
+			SwitchState(PlayerState.Fishing);
+		} else if (m_currentPlayerState == PlayerState.Fishing && rightClick)
+		{
+			SwitchState(PlayerState.Cockpit);
+		}
 	}
 
 	private void SwitchState(PlayerState newState)

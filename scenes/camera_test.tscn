@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://bqdvot3pef46d" path="res://scripts/Player/camera/CameraHolder.cs" id="1_eych3"]
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="3_3pev5"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_xeah4"]
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6hmdl"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_fcenb"]
 
@@ -12,30 +13,56 @@
 script = ExtResource("1_6hmdl")
 m_cameraHolder = NodePath("CameraHolder")
 m_inputManager = NodePath("Node")
+m_roomFOV = 60.0
+m_cockpitFOV = 80.0
 
-[node name="CameraHolder" type="Node3D" parent="." unique_id=1369929120 node_paths=PackedStringArray("m_cameraNode", "m_interactionRay")]
+[node name="Origin" type="Node3D" parent="." unique_id=149095974]
+
+[node name="CameraHolder" type="Node3D" parent="." unique_id=1369929120 node_paths=PackedStringArray("m_cameraNode", "m_interactionRay", "m_originalPosition")]
 script = ExtResource("1_eych3")
 m_cameraNode = NodePath("Camera3D")
-m_cameraVerticalSensitivity = 0.1
-m_cameraHorizontalSensitivity = 0.2
+m_cameraSensitivity = 0.2
 m_interactionRay = NodePath("Camera3D/RayCast3D")
+m_originalPosition = NodePath("../Origin")
 m_roomDistance = 0.5
 
 [node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1018311519]
+near = 0.001
 
 [node name="RayCast3D" type="RayCast3D" parent="CameraHolder/Camera3D" unique_id=1944928239]
-transform = Transform3D(1, 0, 0, 0, -1.5415807e-08, -1, 0, 0.35267258, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -3.241438e-08, -1, 0, 0.7415547, -4.371139e-08, 0, 0, 0)
 hit_back_faces = false
 collide_with_areas = true
 collide_with_bodies = false
 debug_shape_custom_color = Color(1, 0, 0, 0.32941177)
 
+[node name="Area3D2" type="Area3D" parent="." unique_id=1657605486]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.16052333, 0, 0.023343503)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=118590072]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.9115548e-08, 0, -0.88958156)
+shape = SubResource("ConcavePolygonShape3D_6hmdl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D2" unique_id=512650263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2788713, 0.15846351)
+mesh = SubResource("PlaneMesh_fcenb")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Area3D2/MeshInstance3D" unique_id=1819247955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63583916, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D2/MeshInstance3D" unique_id=844265633]
+transform = Transform3D(0.5378107, 0, 0, 0, 1, 0, 0, 0, 0.7534324, 0, 0.0020828247, -0.72994685)
+mesh = SubResource("PlaneMesh_fcenb")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Area3D2/MeshInstance3D/MeshInstance3D" unique_id=1986236400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63583916, 0)
+
 [node name="Area3D" type="Area3D" parent="." unique_id=22244694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15846351)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=802090371]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.65924937)
-shape = SubResource("BoxShape3D_xeah4")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=511821696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9115548e-08, 0, -0.88958156)
+shape = SubResource("ConcavePolygonShape3D_6hmdl")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=598735186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2788713, 0.15846351)

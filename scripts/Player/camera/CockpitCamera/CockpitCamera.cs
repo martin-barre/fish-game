@@ -6,7 +6,7 @@ public class CockpitCamera : BVCamera
 
 	private float m_radPitch;
 
-	public CockpitCamera(Node3D cameraNode, RayCast3D interactionRay) : base(cameraNode)
+	public CockpitCamera(Node3D cameraNode, SceneTree sceneTree, RayCast3D interactionRay) : base(cameraNode, sceneTree)
 	{
 		m_radPitch = m_cameraNode.Rotation.X;
 	}
@@ -36,20 +36,18 @@ public class CockpitCamera : BVCamera
 	{
 		CockpitLeftClickContext cp = (CockpitLeftClickContext)context;
 		VerticalAlign(cp.Direction, cp.SceneTree);
-		HandleFOVChange(70f, 1D);
+		ChangeFOV(70f);
 	}
 
 	private Tween m_xRotationTween;
 	private void VerticalAlign(Vector3 direction, SceneTree sceneTree) 
 	{
-		m_xRotationTween = sceneTree.CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-		m_xRotationTween.TweenProperty(m_cameraNode, "rotation:x", Mathf.DegToRad(-m_cameraNode.Basis.Z.AngleTo(direction)), 1D);
-	}
+        float pitch = Mathf.Asin(Mathf.Clamp(direction.Y, -1f, 1f));
+        pitch = Mathf.Clamp(pitch, Mathf.DegToRad(-MAX_PITCH_ANGLE), Mathf.DegToRad(MAX_PITCH_ANGLE));
+        m_radPitch = pitch;
 
-	private Tween m_FOVTween;
-	private void HandleFOVChange(float newFOV, double duration)
-	{
-		// i'll see what i do here but i think there's an issue with the architecture but also i don't have that much time cuz the project's due in like for 4 days.
-		// i hate these stupid nano projects	
-	}
+        m_xRotationTween?.Kill();
+        m_xRotationTween = sceneTree.CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+        m_xRotationTween.TweenProperty(m_cameraNode, "rotation:x", pitch, 1.0);
+    }
 }
