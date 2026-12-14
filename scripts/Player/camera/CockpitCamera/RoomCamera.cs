@@ -12,7 +12,7 @@ public class RoomCamera : BVCamera
 
 	}
 
-	public override void MouseInputEvent(Vector2 mouseMotion, float camSens)
+	public override void MouseInputEvent(Node3D cameraHolderNode, Vector2 mouseMotion, float camSens)
 	{
 
 	}

@@ -3,13 +3,9 @@ using Godot;
 
 public partial class InputManager : Node
 {
-<<<<<<< Updated upstream
-    // --------------- API -----------------
-=======
 	// Add this node to the scene
 
 	// --------------- API -----------------
->>>>>>> Stashed changes
 
 	public void BindWASDAction(Action<Vector2> action)
 	{

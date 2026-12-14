@@ -80,6 +80,6 @@ public partial class CameraHolder : Node3D
 	// heh fuck this 3 days left.
 	public void HandleMouseMotionEvent(Vector2 mouseMotion)
 	{
-        m_currentCamera.MouseInputEvent(this, mouseMotion, m_cameraSensitivity);
-    }
+		m_currentCamera.MouseInputEvent(this, mouseMotion, m_cameraSensitivity);
+	}
 }
