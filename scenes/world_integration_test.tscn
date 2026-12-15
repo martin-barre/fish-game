@@ -633,7 +633,7 @@ material = SubResource("ShaderMaterial_ob026")
 mesh = SubResource("QuadMesh_qeq5k")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=914880280]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8255029, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.062309, 0)
 mesh = SubResource("BoxMesh_hw24b")
 
 [editable path="CameraTest2"]

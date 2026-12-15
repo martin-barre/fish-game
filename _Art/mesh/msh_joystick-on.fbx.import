@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b4py0r12871v4"
-path="res://.godot/imported/msh_corails.fbx-61d92c79958348e4bd0e9aeff0620c77.scn"
+uid="uid://5qgu18b1ax5j"
+path="res://.godot/imported/msh_joystick-on.fbx-f11610e48ed2978da1b5d31eb0c1de30.scn"
 
 [deps]
 
-source_file="res://_Art/mesh/msh_corails.fbx"
-dest_files=["res://.godot/imported/msh_corails.fbx-61d92c79958348e4bd0e9aeff0620c77.scn"]
+source_file="res://_Art/mesh/msh_joystick-on.fbx"
+dest_files=["res://.godot/imported/msh_joystick-on.fbx-f11610e48ed2978da1b5d31eb0c1de30.scn"]
 
 [params]
 
