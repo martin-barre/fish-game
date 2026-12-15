@@ -5,41 +5,31 @@
 
 [sub_resource type="Resource" id="Resource_line0"]
 script = ExtResource("1_dline")
-Speaker = ""
 Text = "psst…"
 CharactersPerSecond = 14.0
-EyeIntensity = 0.95
 
 [sub_resource type="Resource" id="Resource_line1"]
 script = ExtResource("1_dline")
-Speaker = ""
 Text = "you caught one… didn’t you ?"
 CharactersPerSecond = 24.0
-EyeIntensity = 1.05
 
 [sub_resource type="Resource" id="Resource_line2"]
 script = ExtResource("1_dline")
-Speaker = ""
 Text = "they won’t stop anymore… it’s too late… i mean for you… [shake rate=24 level=12][color=#c23326]*laugh*[/color][/shake]"
 CharactersPerSecond = 26.0
 CameraShake = 0.05
-EyeIntensity = 1.4
 
 [sub_resource type="Resource" id="Resource_line3"]
 script = ExtResource("1_dline")
-Speaker = ""
 Text = "you will soon discover the true nature of this place… including yours…"
 CharactersPerSecond = 23.0
-EyeIntensity = 1.15
 
 [sub_resource type="Resource" id="Resource_line4"]
 script = ExtResource("1_dline")
-Speaker = ""
 Text = "keep hope alive and you may not end up like the others… swallowed up by the [shake rate=24 level=12][color=#c23326]bukvrak…[/color][/shake]"
 CharactersPerSecond = 21.0
 CameraShake = 0.035
 TriggerKnock = true
-EyeIntensity = 1.35
 
 [resource]
 script = ExtResource("2_dseq")

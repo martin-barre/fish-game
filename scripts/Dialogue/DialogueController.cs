@@ -3,114 +3,119 @@ using Godot.Collections;
 
 namespace FishGame.Dialogue;
 
-// Contrôleur du dialogue :
-// Appelle DialogueController.PlayDialogue("res://.../mon_dialogue.tres"); depuis n'importe quel script.
+// Gère dialogue 
+// Appelle DialogueController.PlayDialogue("res://.../mon_dialogue.tres") depuis n'importe quel script. voir test 
+
 public partial class DialogueController : Node
 {
+    // Permet d'appeler DialogueController.PlayDialogue(...) de partout
     public static DialogueController Instance { get; private set; }
 
     [Export] public RayCast3D InteractionRay { get; set; }
     [Export] public InputManager InputManager { get; set; }
-    [Export] public Camera3D Camera { get; set; }
     [Export] public DialogueDoor Door { get; set; }
     [Export] public RichTextLabel DialogueLabel { get; set; }
 
-    private DialogueSequence _queued, _active;
+    // Liste de tous les dialogues du jeu (à remplir dans l'inspecteur)
+    [Export] public Array<DialogueSequence> Sequences { get; set; } = [];
+
+    // Animations et timers placés directement dans la scène
+    [ExportGroup("Scene Nodes")]
+    [Export] public AnimationPlayer TypewriterPlayer { get; set; }
+    [Export] public AnimationPlayer CameraShakePlayer { get; set; }
+    [Export] public Timer ClickTimer { get; set; }
+    [Export] public Timer CooldownTimer { get; set; }
+    [Export] public Timer ExitTimer { get; set; }
+
+    private DialogueSequence _queued;
+    private DialogueSequence _active;
     private int _lineIndex = -1;
-    private bool _inDialogue, _typing, _pendingExit;
-    private float _charAccum, _shake, _exitDelay, _clickCooldown, _reenterCooldown;
-    private ulong _lastClickFrame = ulong.MaxValue;
-    private Array<InputEvent> _savedRightClickEvents;
+    private bool _inDialogue;
+    private Array<InputEvent> _savedRightClick;
 
-    public static void PlayDialogue(string resourcePath) =>
-        PlayDialogue(GD.Load<DialogueSequence>(resourcePath));
+    // Lance un dialogue par son Id (ou son chemin "res://...")
+    public static void PlayDialogue(string idOrPath)
+    {
+        if (Instance == null || string.IsNullOrEmpty(idOrPath)) return;
 
-    public static void PlayDialogue(DialogueSequence sequence) =>
-        Instance?.TriggerDoorEvent(sequence);
+        if (idOrPath.StartsWith("res://"))
+        {
+            PlayDialogue(GD.Load<DialogueSequence>(idOrPath));
+            return;
+        }
+
+        foreach (DialogueSequence seq in Instance.Sequences)
+        {
+            if (seq != null && seq.Id == idOrPath)
+            {
+                Instance.TriggerDoorEvent(seq);
+                return;
+            }
+        }
+    }
+
+    // Lance un dialogue par son numéro dans la liste Sequences (0, 1, 2...)
+    public static void PlayDialogue(int index)
+    {
+        if (Instance == null || index < 0 || index >= Instance.Sequences.Count) return;
+        Instance.TriggerDoorEvent(Instance.Sequences[index]);
+    }
+
+    public static void PlayDialogue(DialogueSequence sequence)
+    {
+        if (Instance != null) Instance.TriggerDoorEvent(sequence);
+    }
 
     public override void _Ready()
     {
         Instance = this;
         HideLabel();
 
-        if (InteractionRay != null)
-        {
-            InteractionRay.Transform = Transform3D.Identity;
-            InteractionRay.TargetPosition = new Vector3(0f, 0f, -6f);
-        }
-        InputManager?.BindMouseButtonPressedAction(OnMouseButtonPressed);
+        if (InputManager != null) InputManager.BindMouseButtonPressedAction(OnMouseButtonPressed);
+        if (ExitTimer != null) ExitTimer.Timeout += SendRightClick;
     }
 
     public override void _ExitTree()
     {
         if (Instance == this) Instance = null;
         RestoreRightClick();
+
         if (IsInstanceValid(InputManager)) InputManager.UnindMouseButtonPressedAction(OnMouseButtonPressed);
+        if (IsInstanceValid(ExitTimer)) ExitTimer.Timeout -= SendRightClick;
     }
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        // Touche R pour tester rapidement le 1er dialogue de la liste Sequences
         if (@event is InputEventKey key && key.Pressed && !key.Echo && key.Keycode == Key.R)
         {
-            PlayDialogue("res://resources/Dialogue/first_horror_dialogue.tres");
+            PlayDialogue(0);
             GetViewport().SetInputAsHandled();
         }
     }
 
-    public override void _Process(double delta)
-    {
-        float dt = (float)delta;
-
-        _clickCooldown = Mathf.Max(0f, _clickCooldown - dt);
-        _reenterCooldown = Mathf.Max(0f, _reenterCooldown - dt);
-
-        if (_pendingExit)
-        {
-            _exitDelay -= dt;
-            if (_exitDelay <= 0f) { _pendingExit = false; SendRightClick(); }
-        }
-
-        if (_inDialogue && _typing && DialogueLabel != null)
-        {
-            _charAccum += dt * Mathf.Max(5f, _active.Lines[_lineIndex].CharactersPerSecond);
-            int step = Mathf.FloorToInt(_charAccum);
-            if (step > 0)
-            {
-                _charAccum -= step;
-                DialogueLabel.VisibleCharacters += step;
-                if (DialogueLabel.VisibleCharacters >= DialogueLabel.GetTotalCharacterCount())
-                {
-                    _typing = false;
-                    DialogueLabel.VisibleCharacters = -1;
-                }
-            }
-        }
-
-        if (Camera != null && (_shake > 0.0001f || Camera.HOffset != 0f))
-        {
-            Camera.HOffset = (float)GD.RandRange(-_shake, _shake);
-            Camera.VOffset = (float)GD.RandRange(-_shake, _shake);
-            _shake = Mathf.MoveToward(_shake, 0f, 0.22f * dt);
-        }
-    }
-
+    // Prépare l'event sur la porte (trappe + yeux + coups/alarme)
     private void TriggerDoorEvent(DialogueSequence seq)
     {
-        if (_inDialogue || _pendingExit || _reenterCooldown > 0f) return;
-        if (seq == null || seq.Lines.Count == 0) return;
+        bool inCooldown = CooldownTimer != null && !CooldownTimer.IsStopped();
+        if (inCooldown || _inDialogue || seq == null || seq.Lines.Count == 0) return;
+
         _queued = seq;
         _lineIndex = 0;
-        Door?.StartCalling(seq.KnockOnTrigger, seq.AlarmOnTrigger);
-        if (seq.KnockOnTrigger) _shake = Mathf.Max(_shake, 0.045f);
+
+        if (Door != null) Door.StartCalling(seq.KnockOnTrigger, seq.AlarmOnTrigger);
+        if (seq.KnockOnTrigger && CameraShakePlayer != null) CameraShakePlayer.Play("camera_shake");
     }
 
+    // Gère le clic gauche : ouvrir le dialogue, passer l'écriture ou passer à la phrase suivante
     private void OnMouseButtonPressed(bool rightClick)
     {
-        ulong frame = Engine.GetProcessFrames();
-        if (rightClick || frame == _lastClickFrame || _clickCooldown > 0f) return;
-        _lastClickFrame = frame;
-        _clickCooldown = 0.22f;
+        bool clickBlocked = ClickTimer != null && !ClickTimer.IsStopped();
+        if (rightClick || clickBlocked) return;
 
+        if (ClickTimer != null) ClickTimer.Start();
+
+        // Si on n'est pas encore en dialogue, on vérifie si le joueur vise la porte
         if (!_inDialogue)
         {
             if (_queued == null || Door == null || InteractionRay == null || !InteractionRay.IsColliding()) return;
@@ -118,44 +123,84 @@ public partial class DialogueController : Node
 
             _active = _queued;
             _inDialogue = true;
+            _lineIndex = 0;
+
             Door.SetInteractable(false);
             LockRightClick();
-            if (_lineIndex < 0 || _lineIndex >= _active.Lines.Count) _lineIndex = 0;
             Door.EnterDialogue();
-            StartLine(_lineIndex);
+            ShowLine(_lineIndex);
             return;
         }
 
-        if (_typing)
+        // Si le texte est encore en train de s'écrire, on l'affiche en entier d'un coup
+        if (TypewriterPlayer != null && TypewriterPlayer.IsPlaying())
         {
-            _typing = false;
-            if (DialogueLabel != null) DialogueLabel.VisibleCharacters = -1;
+            TypewriterPlayer.Stop();
+            if (DialogueLabel != null) DialogueLabel.VisibleRatio = 1f;
             return;
         }
 
-        if (_active != null && _lineIndex + 1 < _active.Lines.Count) { StartLine(++_lineIndex); return; }
+        // Sinon on passe à la phrase suivante
+        if (_active != null && _lineIndex + 1 < _active.Lines.Count)
+        {
+            _lineIndex++;
+            ShowLine(_lineIndex);
+            return;
+        }
 
-        _active = _queued = null;
-        _lineIndex = -1;
-        ExitToCockpit();
+        // Plus de phrases : on termine le dialogue
+        FinishDialogue();
     }
 
-    private void StartLine(int index)
+    // Affiche une phrase avec l'animation machine à écrire et les effets de la porte
+    private void ShowLine(int index)
     {
         DialogueLine line = _active.Lines[index];
-        _typing = true;
-        _charAccum = 0f;
 
         if (DialogueLabel != null)
         {
             DialogueLabel.Text = line.Text ?? "";
-            DialogueLabel.VisibleCharacters = 0;
+            DialogueLabel.VisibleRatio = 0f;
             DialogueLabel.Visible = true;
+
+            if (TypewriterPlayer != null)
+            {
+                float speed = Mathf.Max(5f, line.CharactersPerSecond);
+                float duration = Mathf.Max(0.1f, DialogueLabel.GetTotalCharacterCount() / speed);
+                TypewriterPlayer.SpeedScale = 1f / duration;
+                TypewriterPlayer.Play("typewrite");
+            }
+            else
+            {
+                DialogueLabel.VisibleRatio = 1f;
+            }
         }
 
-        if (line.TriggerKnock) { Door?.PlayKnock(); _shake = Mathf.Max(_shake, Mathf.Max(line.CameraShake, 0.045f)); }
-        else if (line.CameraShake > 0f) _shake = Mathf.Max(_shake, line.CameraShake);
-        if (line.TriggerAlarm) Door?.PlayAlarm();
+        if (line.TriggerKnock && Door != null) Door.PlayKnock();
+        if ((line.TriggerKnock || line.CameraShake > 0f) && CameraShakePlayer != null) CameraShakePlayer.Play("camera_shake");
+        if (line.TriggerAlarm && Door != null) Door.PlayAlarm();
+    }
+
+    // Ferme le dialogue, referme la porte et dézoome vers le cockpit
+    private void FinishDialogue()
+    {
+        _inDialogue = false;
+        _active = null;
+        _queued = null;
+        _lineIndex = -1;
+
+        if (TypewriterPlayer != null) TypewriterPlayer.Stop();
+
+        HideLabel();
+        if (Door != null)
+        {
+            Door.SetInteractable(false);
+            Door.ExitDialogue(false);
+        }
+        RestoreRightClick();
+
+        if (CooldownTimer != null) CooldownTimer.Start();
+        if (ExitTimer != null) ExitTimer.Start();
     }
 
     private void HideLabel()
@@ -165,32 +210,22 @@ public partial class DialogueController : Node
         DialogueLabel.Text = "";
     }
 
-    private void ExitToCockpit()
-    {
-        _inDialogue = _typing = false;
-        Door?.SetInteractable(false);
-        HideLabel();
-        Door?.ExitDialogue(false);
-        RestoreRightClick();
-        _reenterCooldown = 1.05f;
-        _pendingExit = true;
-        _exitDelay = 0.05f;
-    }
-
+    // Bloque temporairement le clic droit pour empêcher de quitter avant la fin du dialogue
     private void LockRightClick()
     {
-        if (_savedRightClickEvents != null) return;
-        _savedRightClickEvents = InputMap.ActionGetEvents("RightClick");
+        if (_savedRightClick != null) return;
+        _savedRightClick = InputMap.ActionGetEvents("RightClick");
         InputMap.ActionEraseEvents("RightClick");
     }
 
     private void RestoreRightClick()
     {
-        if (_savedRightClickEvents == null) return;
-        foreach (InputEvent ev in _savedRightClickEvents) InputMap.ActionAddEvent("RightClick", ev);
-        _savedRightClickEvents = null;
+        if (_savedRightClick == null) return;
+        foreach (InputEvent ev in _savedRightClick) InputMap.ActionAddEvent("RightClick", ev);
+        _savedRightClick = null;
     }
 
+    // Simule un clic droit pour que CameraHolder revienne au cockpit
     private void SendRightClick()
     {
         Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = MouseButton.Right, Pressed = true });

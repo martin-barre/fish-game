@@ -3,117 +3,105 @@ using Godot;
 
 namespace FishGame.Dialogue;
 
-// Porte du pénitencier : trappe coulissante, yeux, coups, alarme et lumière cabine.
+// Gère les réactions visuelles et sonores de la porte via AnimationPlayer :
+// ouverture de la trappe, yeux, coups, alarme et zone cliquable.
 public partial class DialogueDoor : Node3D
 {
     [Export] public Area3D InteractionArea { get; set; }
-    [Export] public Node3D DoorShakeNode { get; set; }
-    [Export] public Node3D HatchShutter { get; set; }
     [Export] public Node3D Eyes { get; set; }
     [Export] public OmniLight3D AlarmLight { get; set; }
-    [Export] public OmniLight3D CabinMainLight { get; set; }
-    [Export] public Vector3 HatchOpenOffset { get; set; } = new(1.05f, 0, 0);
+    [Export] public AnimationPlayer AlarmPlayer { get; set; }
+    [Export] public AnimationPlayer HatchPlayer { get; set; }
+    [Export] public AnimationPlayer KnockPlayer { get; set; }
 
     [ExportGroup("FMOD Audio (Optional)")]
     [Export] public FmodEventEmitter3D KnockFmodEmitter { get; set; }
     [Export] public FmodEventEmitter3D AlarmFmodEmitter { get; set; }
     [Export] public FmodEventEmitter3D HatchFmodEmitter { get; set; }
 
-    private Vector3 _doorBasePos;
-    private Vector3 _hatchClosedPos;
-    private float _baseCabinEnergy = 5.5f;
-    private float _alarmTimer;
-    private bool _inDialogue;
-    private Tween _hatchTween, _knockTween;
+    private bool _isOpen;
 
     public override void _Ready()
     {
-        if (DoorShakeNode != null) _doorBasePos = DoorShakeNode.Position;
-        if (HatchShutter != null) _hatchClosedPos = HatchShutter.Position;
-        if (CabinMainLight != null) _baseCabinEnergy = CabinMainLight.LightEnergy;
         if (AlarmLight != null) AlarmLight.LightEnergy = 0f;
         if (Eyes != null) Eyes.Visible = false;
         SetInteractable(false);
     }
 
-    public override void _Process(double delta)
-    {
-        float dt = (float)delta;
-        if (AlarmLight != null)
-        {
-            _alarmTimer = Mathf.Max(0f, _alarmTimer - dt);
-            float pulse = (Mathf.Sin(_alarmTimer * 8f) + 1f) * 0.5f;
-            AlarmLight.LightEnergy = _alarmTimer > 0f ? pulse * pulse * 6.5f : 0f;
-        }
-        if (CabinMainLight != null)
-        {
-            float target = _inDialogue ? _baseCabinEnergy * 0.38f : _baseCabinEnergy;
-            CabinMainLight.LightEnergy = Mathf.MoveToward(CabinMainLight.LightEnergy, target, dt * 4.5f);
-        }
-    }
-
+    // Appelé quand un événement démarre : on ouvre la trappe, on rend la porte cliquable, + coups/alarme
     public void StartCalling(bool knock, bool alarm)
     {
         SetOpen(true);
         SetInteractable(true);
+
         if (knock) PlayKnock();
         if (alarm) PlayAlarm();
     }
 
+    // Appelé quand le joueur clique sur la porte pour parler
     public void EnterDialogue()
     {
-        _inDialogue = true;
         SetOpen(true);
     }
 
+    // Appelé quand le dialogue s'arrête : on ferme la trappe et on coupe l'alarme
     public void ExitDialogue(bool keepCalling)
     {
-        _inDialogue = false;
         SetOpen(keepCalling);
-    }
 
-    public void PlayKnock()
-    {
-        if (IsInstanceValid(KnockFmodEmitter)) KnockFmodEmitter.Start();
-        if (DoorShakeNode == null) return;
-
-        _knockTween?.Kill();
-        _knockTween = CreateTween();
-        for (int i = 0; i < 3; i++)
+        if (!keepCalling)
         {
-            _knockTween.TweenProperty(DoorShakeNode, "position", _doorBasePos + new Vector3(0, 0, 0.032f), 0.035f);
-            _knockTween.TweenProperty(DoorShakeNode, "position", _doorBasePos, 0.085f);
-            _knockTween.TweenInterval(0.075f);
+            if (AlarmPlayer != null) AlarmPlayer.Stop();
+            if (AlarmLight != null) AlarmLight.LightEnergy = 0f;
         }
     }
 
+    // Lance l'animation des coups frappés sur la porte
+    public void PlayKnock()
+    {
+        if (KnockPlayer != null) KnockPlayer.Play("knock");
+        if (IsInstanceValid(KnockFmodEmitter)) KnockFmodEmitter.Start();
+    }
+
+    // Lance l'animation d'alarme
     public void PlayAlarm()
     {
-        _alarmTimer = 9f;
+        if (AlarmPlayer != null) AlarmPlayer.Play("alarm_blink");
         if (IsInstanceValid(AlarmFmodEmitter)) AlarmFmodEmitter.Start();
     }
 
-    public bool OwnsCollider(GodotObject collider) => collider != null && collider == InteractionArea;
+    // Vérifie si le collider touché par le RayCast est bien celui de cette porte
+    public bool OwnsCollider(GodotObject collider)
+    {
+        return collider != null && collider == InteractionArea;
+    }
 
+    // Active ou désactive la zone cliquable de la porte
     public void SetInteractable(bool enabled)
     {
         if (InteractionArea == null) return;
+
         InteractionArea.SetDeferred(Area3D.PropertyName.Monitoring, enabled);
         InteractionArea.SetDeferred(Area3D.PropertyName.Monitorable, enabled);
-        if (InteractionArea.GetChildOrNull<CollisionShape3D>(0) is { } shape)
+
+        CollisionShape3D shape = InteractionArea.GetChildOrNull<CollisionShape3D>(0);
+        if (shape != null)
         {
             shape.SetDeferred(CollisionShape3D.PropertyName.Disabled, !enabled);
         }
     }
 
+    // Joue l'animation d'ouverture/fermeture de la trappe et affiche/cache les yeux
     private void SetOpen(bool open)
     {
         if (Eyes != null) Eyes.Visible = open;
-        if (IsInstanceValid(HatchFmodEmitter)) HatchFmodEmitter.Start();
-        if (HatchShutter == null) return;
+        if (_isOpen == open) return;
+        _isOpen = open;
 
-        _hatchTween?.Kill();
-        _hatchTween = CreateTween().SetTrans(Tween.TransitionType.Quart).SetEase(Tween.EaseType.Out);
-        _hatchTween.TweenProperty(HatchShutter, "position", open ? _hatchClosedPos + HatchOpenOffset : _hatchClosedPos, 0.35f);
+        if (IsInstanceValid(HatchFmodEmitter)) HatchFmodEmitter.Start();
+        if (HatchPlayer == null) return;
+
+        if (open) HatchPlayer.Play("hatch_open");
+        else HatchPlayer.PlayBackwards("hatch_open");
     }
 }

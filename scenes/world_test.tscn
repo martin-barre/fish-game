@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bp3xh4urxpsgu"]
 
 [ext_resource type="PackedScene" uid="uid://ba2xm2dbnq5gb" path="res://scenes/camera_test.tscn" id="1_7mhm3"]
-[ext_resource type="Material" path="res://Materials/M_RedGrid.tres" id="2_puv4i"]
+[ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://_Art/materials/M_RedGrid.tres" id="2_puv4i"]
 [ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://_Art/texture/pixelarteffect.gdshader" id="4_63fu1"]
 [ext_resource type="Texture2D" uid="uid://dy4jgkywbd6yp" path="res://_Art/texture/texture_01.png" id="4_ob026"]
 [ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://_Art/materials/M_RedGrid.tres" id="5_4lv6h"]
