@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dy4jgkywbd6yp" path="res://Materials/texture_01.png" id="2_1moov"]
 [ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://Materials/M_RedGrid.tres" id="2_puv4i"]
 [ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://Materials/pixelarteffect.gdshader" id="4_63fu1"]
-[ext_resource type="Shader" path="res://Materials/dialogue_float.gdshader" id="5_diag_float"]
+[ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://Materials/dialogue_float.gdshader" id="5_diag_float"]
 [ext_resource type="Script" uid="uid://buh1bytyg6n2j" path="res://scripts/Dialogue/DialogueDoor.cs" id="8_door"]
 [ext_resource type="Script" uid="uid://dg0n57dmx62xt" path="res://scripts/Dialogue/DialogueController.cs" id="11_ctrl"]
 
@@ -70,15 +70,15 @@ height = 0.16
 [sub_resource type="BoxShape3D" id="BoxShape3D_door_interact"]
 size = Vector3(1.6, 2.2, 0.1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ob026"]
-shader = ExtResource("4_63fu1")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_diag_float"]
 shader = ExtResource("5_diag_float")
 shader_parameter/float_speed = 1.6
 shader_parameter/float_amplitude = 1.5
 shader_parameter/shake_speed = 18.0
 shader_parameter/shake_amplitude = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ob026"]
+shader = ExtResource("4_63fu1")
 
 [sub_resource type="QuadMesh" id="QuadMesh_qeq5k"]
 size = Vector2(1280, 720)
@@ -339,11 +339,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022637278, 0.15802887, 9.3
 light_color = Color(0.9530961, 0.7766788, 0.533537, 1)
 light_energy = 5.5
 
-[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=84115883 node_paths=PackedStringArray("InteractionArea", "DoorShakeNode", "HatchShutter", "Eyes", "AlarmLight", "CabinMainLight")]
+[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=84115883 node_paths=PackedStringArray("InteractionArea", "HatchShutter", "Eyes", "AlarmLight", "CabinMainLight")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
 script = ExtResource("8_door")
 InteractionArea = NodePath("InteractionArea")
-DoorShakeNode = NodePath("")
 HatchShutter = NodePath("HatchShutter")
 Eyes = NodePath("DoorEyes")
 AlarmLight = NodePath("Alarm/AlarmLight")
