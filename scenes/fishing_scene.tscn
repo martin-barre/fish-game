@@ -1,0 +1,271 @@
+[gd_scene format=3 uid="uid://cq7qh73yn5sge"]
+
+[ext_resource type="Script" uid="uid://bx2necnyisoec" path="res://scripts/Fishing/FishingLine.cs" id="2_emm6f"]
+[ext_resource type="Script" uid="uid://c3y3nw3n6bcwt" path="res://scripts/Common/ShakeCamera.cs" id="4_shake"]
+[ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/FishingController.cs" id="5_controller"]
+[ext_resource type="Resource" path="res://resources/Fishing/catch_table.tres" id="6_table"]
+[ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="7_input_manager"]
+[ext_resource type="Script" uid="uid://cv05xxqpwlfu6" path="res://scripts/Fishing/FishingInput.cs" id="8_fishing_input"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ifjx2"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ground"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_k0akp"]
+radius = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_rtqtc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bwxsa"]
+radius = 0.1
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x15ge"]
+top_radius = 0.099999994
+bottom_radius = 0.099999994
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x15ge"]
+radius = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_k0akp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_drop_zone"]
+size = Vector3(2.4, 2, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emm6f"]
+transparency = 1
+albedo_color = Color(1, 0.9647059, 0.38039216, 0.47058824)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x15ge"]
+material = SubResource("StandardMaterial3D_emm6f")
+size = Vector3(2.4, 2, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_water"]
+size = Vector3(6, 1.5, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.2, 0.4, 0.45, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_water"]
+material = SubResource("StandardMaterial3D_water")
+size = Vector3(6, 1.5, 6)
+
+[node name="FishingScene" type="Node3D" unique_id=2032002737]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1940487055]
+transform = Transform3D(0.70710677, 0.5, -0.50000006, 0, 0.7071068, 0.70710677, 0.7071068, -0.49999997, 0.5, 0, 20, 0)
+
+[node name="GroundMesh" type="MeshInstance3D" parent="." unique_id=597478849]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
+mesh = SubResource("PlaneMesh_ifjx2")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1477203651]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1477203652]
+shape = SubResource("WorldBoundaryShape3D_ground")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1129875693]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 10, 10)
+script = ExtResource("4_shake")
+
+[node name="FishingLine" type="Node3D" parent="." unique_id=1024596118 node_paths=PackedStringArray("Anchor", "Bait")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+script = ExtResource("2_emm6f")
+Anchor = NodePath("Anchor")
+Bait = NodePath("Bait")
+
+[node name="Anchor" type="AnimatableBody3D" parent="FishingLine" unique_id=1024596119]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLine/Anchor" unique_id=312645312]
+shape = SubResource("SphereShape3D_k0akp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishingLine/Anchor" unique_id=2105438969]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("SphereMesh_rtqtc")
+
+[node name="RopeJoint1" type="PinJoint3D" parent="FishingLine" unique_id=1925829529]
+node_a = NodePath("../Anchor")
+node_b = NodePath("../RopeSegment1")
+
+[node name="RopeSegment1" type="RigidBody3D" parent="FishingLine" unique_id=100432926]
+collision_layer = 0
+collision_mask = 0
+mass = 0.5
+linear_damp = 0.5
+angular_damp = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLine/RopeSegment1" unique_id=1500567625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("CapsuleShape3D_bwxsa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishingLine/RopeSegment1" unique_id=1173298625]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 0.2, 0, -0.25, 0)
+mesh = SubResource("CylinderMesh_x15ge")
+
+[node name="RopeJoint2" type="PinJoint3D" parent="FishingLine" unique_id=1967643237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+node_a = NodePath("../RopeSegment1")
+node_b = NodePath("../RopeSegment2")
+
+[node name="RopeSegment2" type="RigidBody3D" parent="FishingLine" unique_id=1776689293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 0
+collision_mask = 0
+mass = 0.5
+linear_damp = 0.5
+angular_damp = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLine/RopeSegment2" unique_id=1312658089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("CapsuleShape3D_bwxsa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishingLine/RopeSegment2" unique_id=447252004]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 0.2, 0, -0.25, 0)
+mesh = SubResource("CylinderMesh_x15ge")
+
+[node name="RopeJoint3" type="PinJoint3D" parent="FishingLine" unique_id=1907330681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+node_a = NodePath("../RopeSegment2")
+node_b = NodePath("../RopeSegment3")
+
+[node name="RopeSegment3" type="RigidBody3D" parent="FishingLine" unique_id=1920072816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_layer = 0
+collision_mask = 0
+mass = 0.5
+linear_damp = 0.5
+angular_damp = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLine/RopeSegment3" unique_id=1298742264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("CapsuleShape3D_bwxsa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishingLine/RopeSegment3" unique_id=846357606]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 0.2, 0, -0.25, 0)
+mesh = SubResource("CylinderMesh_x15ge")
+
+[node name="RopeJoint4" type="PinJoint3D" parent="FishingLine" unique_id=1314010072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+node_a = NodePath("../RopeSegment3")
+node_b = NodePath("../RopeSegment4")
+
+[node name="RopeSegment4" type="RigidBody3D" parent="FishingLine" unique_id=1183973385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+collision_layer = 0
+collision_mask = 0
+mass = 0.5
+linear_damp = 0.5
+angular_damp = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLine/RopeSegment4" unique_id=797718192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("CapsuleShape3D_bwxsa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishingLine/RopeSegment4" unique_id=214942049]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 0.2, 0, -0.25, 0)
+mesh = SubResource("CylinderMesh_x15ge")
+
+[node name="RopeJoint5" type="PinJoint3D" parent="FishingLine" unique_id=822723483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+node_a = NodePath("../RopeSegment4")
+node_b = NodePath("../RopeSegment5")
+
+[node name="RopeSegment5" type="RigidBody3D" parent="FishingLine" unique_id=1814064339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+collision_layer = 0
+collision_mask = 0
+mass = 0.5
+linear_damp = 0.5
+angular_damp = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLine/RopeSegment5" unique_id=866764771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("CapsuleShape3D_bwxsa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishingLine/RopeSegment5" unique_id=866871782]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 0.2, 0, -0.25, 0)
+mesh = SubResource("CylinderMesh_x15ge")
+
+[node name="RopeJoint6" type="PinJoint3D" parent="FishingLine" unique_id=1663750331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+node_a = NodePath("../RopeSegment5")
+node_b = NodePath("../RopeSegment6")
+
+[node name="RopeSegment6" type="RigidBody3D" parent="FishingLine" unique_id=1185938521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+collision_layer = 0
+collision_mask = 0
+mass = 0.5
+linear_damp = 0.5
+angular_damp = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLine/RopeSegment6" unique_id=563726308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("CapsuleShape3D_bwxsa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishingLine/RopeSegment6" unique_id=560217038]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 0.2, 0, -0.25, 0)
+mesh = SubResource("CylinderMesh_x15ge")
+
+[node name="RopeJoint7" type="PinJoint3D" parent="FishingLine" unique_id=159796740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+node_a = NodePath("../RopeSegment6")
+node_b = NodePath("../Bait")
+
+[node name="Bait" type="RigidBody3D" parent="FishingLine" unique_id=1049670974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.3000002, 0)
+gravity_scale = 5.0
+continuous_cd = true
+linear_damp = 2.0
+angular_damp = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLine/Bait" unique_id=1590413404]
+shape = SubResource("SphereShape3D_x15ge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishingLine/Bait" unique_id=911141993]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+mesh = SubResource("SphereMesh_k0akp")
+
+[node name="DropZone" type="Area3D" parent="." unique_id=1477203653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropZone" unique_id=1477203656]
+shape = SubResource("BoxShape3D_drop_zone")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DropZone" unique_id=1303550048]
+mesh = SubResource("BoxMesh_x15ge")
+
+[node name="Water" type="Area3D" parent="." unique_id=1477203654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+gravity_space_override = 3
+gravity = 4.0
+linear_damp_space_override = 1
+linear_damp = 2.0
+angular_damp_space_override = 1
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Water" unique_id=1734400102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_water")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Water" unique_id=1734400103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_water")
+
+[node name="FishingController" type="Node" parent="." unique_id=1477203655 node_paths=PackedStringArray("FishingLine", "Water", "DropZone", "Camera")]
+script = ExtResource("5_controller")
+FishingLine = NodePath("../FishingLine")
+Water = NodePath("../Water")
+DropZone = NodePath("../DropZone")
+CatchTable = ExtResource("6_table")
+Camera = NodePath("../Camera")
+
+[node name="InputManager" type="Node" parent="." unique_id=1477203657]
+script = ExtResource("7_input_manager")
+
+[node name="FishingInput" type="Node" parent="." unique_id=1477203658 node_paths=PackedStringArray("InputManager")]
+script = ExtResource("8_fishing_input")
+InputManager = NodePath("../InputManager")
