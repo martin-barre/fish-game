@@ -33,4 +33,5 @@ TriggerKnock = true
 
 [resource]
 script = ExtResource("2_dseq")
+Id = "first_horror_fish"
 Lines = Array[ExtResource("1_dline")]([SubResource("Resource_line0"), SubResource("Resource_line1"), SubResource("Resource_line2"), SubResource("Resource_line3"), SubResource("Resource_line4")])

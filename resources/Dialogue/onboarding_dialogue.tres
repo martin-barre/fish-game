@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3 uid="uid://br0bue5i6b143"]
+
+[ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="1_dline"]
+[ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="2_dseq"]
+
+[sub_resource type="Resource" id="Resource_ob0"]
+script = ExtResource("1_dline")
+Text = "psst… fresh meat… don’t touch anything and listen."
+
+[sub_resource type="Resource" id="Resource_ob1"]
+script = ExtResource("1_dline")
+Text = "in front of you, the pit with your fishing crane. [color=#c23326]left click[/color] to start interacting, [color=#c23326]Z[/color] to push the line forward. [color=#c23326]hold left click[/color] to drop the bait,"
+CharactersPerSecond = 27.0
+
+[sub_resource type="Resource" id="Resource_ob2"]
+script = ExtResource("1_dline")
+Text = "[color=#c23326]spam left click[/color] when it pulls, wait for it to go up then pull the line back with [color=#c23326]S[/color] to your bin and drop everything with [color=#c23326]left click[/color]."
+CharactersPerSecond = 27.0
+
+[sub_resource type="Resource" id="Resource_ob3"]
+script = ExtResource("1_dline")
+Text = "look at the screens, everything you sell earns you [color=#c23326]money[/color] and pays off your debt. until it’s paid, you stay chained here."
+CharactersPerSecond = 26.0
+
+[sub_resource type="Resource" id="Resource_ob4"]
+script = ExtResource("1_dline")
+Text = "to your left, [color=#c23326]the upgrade screen[/color]. that’s where you upgrade your crane and your net."
+CharactersPerSecond = 27.0
+
+[sub_resource type="Resource" id="Resource_ob5"]
+script = ExtResource("1_dline")
+Text = "so fish… or you’ll end up like the others, swallowed up by the [shake rate=24 level=12][color=#c23326]bukvrak…[/color][/shake]"
+CharactersPerSecond = 23.0
+CameraShake = 0.035
+TriggerKnock = true
+
+[resource]
+script = ExtResource("2_dseq")
+Id = "onboarding"
+Lines = Array[ExtResource("1_dline")]([SubResource("Resource_ob0"), SubResource("Resource_ob1"), SubResource("Resource_ob2"), SubResource("Resource_ob3"), SubResource("Resource_ob4"), SubResource("Resource_ob5")])

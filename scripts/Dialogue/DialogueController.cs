@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using Godot.Collections;
 
@@ -10,6 +11,10 @@ public partial class DialogueController : Node
 {
     // Permet d'appeler DialogueController.PlayDialogue(...) de partout
     public static DialogueController Instance { get; private set; }
+
+    // Events pour prévenir d'autres scripts (ex: OnboardingController)
+    public event Action<int> LineChanged;
+    public event Action DialogueFinished;
 
     [Export] public RayCast3D InteractionRay { get; set; }
     [Export] public InputManager InputManager { get; set; }
@@ -33,16 +38,10 @@ public partial class DialogueController : Node
     private bool _inDialogue;
     private Array<InputEvent> _savedRightClick;
 
-    // Lance un dialogue par son Id (ou son chemin "res://...")
+    // Lance un dialogue par son Id
     public static void PlayDialogue(string idOrPath)
     {
         if (Instance == null || string.IsNullOrEmpty(idOrPath)) return;
-
-        if (idOrPath.StartsWith("res://"))
-        {
-            PlayDialogue(GD.Load<DialogueSequence>(idOrPath));
-            return;
-        }
 
         foreach (DialogueSequence seq in Instance.Sequences)
         {
@@ -89,7 +88,7 @@ public partial class DialogueController : Node
         // Touche R pour tester rapidement le 1er dialogue de la liste Sequences
         if (@event is InputEventKey key && key.Pressed && !key.Echo && key.Keycode == Key.R)
         {
-            PlayDialogue(0);
+            PlayDialogue("first_horror_fish");
             GetViewport().SetInputAsHandled();
         }
     }
@@ -179,6 +178,8 @@ public partial class DialogueController : Node
         if (line.TriggerKnock && Door != null) Door.PlayKnock();
         if ((line.TriggerKnock || line.CameraShake > 0f) && CameraShakePlayer != null) CameraShakePlayer.Play("camera_shake");
         if (line.TriggerAlarm && Door != null) Door.PlayAlarm();
+
+        LineChanged?.Invoke(index);
     }
 
     // Ferme le dialogue, referme la porte et dézoome vers le cockpit
@@ -201,6 +202,8 @@ public partial class DialogueController : Node
 
         if (CooldownTimer != null) CooldownTimer.Start();
         if (ExitTimer != null) ExitTimer.Start();
+
+        DialogueFinished?.Invoke();
     }
 
     private void HideLabel()
@@ -211,7 +214,7 @@ public partial class DialogueController : Node
     }
 
     // Bloque temporairement le clic droit pour empêcher de quitter avant la fin du dialogue
-    private void LockRightClick()
+    public void LockRightClick()
     {
         if (_savedRightClick != null) return;
         _savedRightClick = InputMap.ActionGetEvents("RightClick");

@@ -28,10 +28,9 @@ public partial class DialogueDoor : Node3D
         SetInteractable(false);
     }
 
-    // Appelé quand un événement démarre : on ouvre la trappe, on rend la porte cliquable, + coups/alarme
+    // Appelé quand un événement démarre : on rend la porte cliquable + coups/alarme (la trappe s'ouvre au clic)
     public void StartCalling(bool knock, bool alarm)
     {
-        SetOpen(true);
         SetInteractable(true);
 
         if (knock) PlayKnock();
@@ -70,7 +69,6 @@ public partial class DialogueDoor : Node3D
         if (IsInstanceValid(AlarmFmodEmitter)) AlarmFmodEmitter.Start();
     }
 
-    // Vérifie si le collider touché par le RayCast est bien celui de cette porte
     public bool OwnsCollider(GodotObject collider)
     {
         return collider != null && collider == InteractionArea;
@@ -91,7 +89,7 @@ public partial class DialogueDoor : Node3D
         }
     }
 
-    // Joue l'animation d'ouverture/fermeture de la trappe et affiche/cache les yeux
+    // Joue l'animation d'ouverture/fermeture de la trappe 
     private void SetOpen(bool open)
     {
         if (Eyes != null) Eyes.Visible = open;
