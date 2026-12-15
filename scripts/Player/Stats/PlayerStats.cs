@@ -1,16 +1,29 @@
 
+using System.Collections.Generic;
+
 public class PlayerStats {
 
     private float m_clickPower = 0.1f;
     private float m_craneSpeedMult = 1f;
-    private int   m_numberOfFishPerThrow = 1;
+    private float m_numberOfFishPerThrow = 1;
     private float m_sellingMult = 1f;
     private float m_fishingSpeedMult = 1f;
     private float m_bonusAutoClicksPerSecond = 0f;
     private float m_horrorScaling = 0.02f;
 
+    private List<Stat> m_currentStatList;
+
     public PlayerStats() {
 
+    }
+
+    public bool IsValid(Stat requiredStat)
+    {
+        if (requiredStat != null)
+        {
+            return m_currentStatList.Contains(requiredStat);
+        }
+        return true;
     }
 
     public float GetClickPower() {
@@ -21,7 +34,7 @@ public class PlayerStats {
         return m_craneSpeedMult;
     }
 
-    public int GetFishPerThrow() {
+    public float GetFishPerThrow() {
         return m_numberOfFishPerThrow;
     }
 
