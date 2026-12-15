@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bx2necnyisoec" path="res://scripts/Fishing/FishingLine.cs" id="2_emm6f"]
 [ext_resource type="Script" uid="uid://c3y3nw3n6bcwt" path="res://scripts/Common/ShakeCamera.cs" id="4_shake"]
 [ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/FishingController.cs" id="5_controller"]
-[ext_resource type="Resource" path="res://resources/Fishing/catch_table.tres" id="6_table"]
+[ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="6_table"]
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="7_input_manager"]
 [ext_resource type="Script" uid="uid://cv05xxqpwlfu6" path="res://scripts/Fishing/FishingInput.cs" id="8_fishing_input"]
 
@@ -257,10 +257,10 @@ mesh = SubResource("BoxMesh_water")
 
 [node name="FishingController" type="Node" parent="." unique_id=1477203655 node_paths=PackedStringArray("FishingLine", "Water", "DropZone", "Camera")]
 script = ExtResource("5_controller")
+CatchTable = ExtResource("6_table")
 FishingLine = NodePath("../FishingLine")
 Water = NodePath("../Water")
 DropZone = NodePath("../DropZone")
-CatchTable = ExtResource("6_table")
 Camera = NodePath("../Camera")
 
 [node name="InputManager" type="Node" parent="." unique_id=1477203657]

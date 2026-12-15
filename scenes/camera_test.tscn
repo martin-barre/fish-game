@@ -11,20 +11,20 @@ data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0
 
 [node name="CameraTest" type="Node3D" unique_id=692509052 node_paths=PackedStringArray("m_cameraHolder", "m_inputManager")]
 script = ExtResource("1_6hmdl")
-m_cameraHolder = NodePath("CameraHolder")
-m_inputManager = NodePath("Node")
 m_roomFOV = 60.0
 m_cockpitFOV = 80.0
+m_cameraHolder = NodePath("CameraHolder")
+m_inputManager = NodePath("Node")
 
 [node name="Origin" type="Node3D" parent="." unique_id=149095974]
 
 [node name="CameraHolder" type="Node3D" parent="." unique_id=1369929120 node_paths=PackedStringArray("m_cameraNode", "m_interactionRay", "m_originalPosition")]
 script = ExtResource("1_eych3")
-m_cameraNode = NodePath("Camera3D")
 m_cameraSensitivity = 0.2
+m_roomDistance = 0.5
+m_cameraNode = NodePath("Camera3D")
 m_interactionRay = NodePath("Camera3D/RayCast3D")
 m_originalPosition = NodePath("../Origin")
-m_roomDistance = 0.5
 
 [node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1018311519]
 near = 0.001
