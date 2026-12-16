@@ -70,6 +70,8 @@ public partial class FishingController : Node
 
     private Vector2 _moveInput;
     private bool _clickHeld;
+    private bool _wasInWater;
+    private float _bubbleTimer;
 
     private readonly List<FallingCatch> _falling = new();
 
@@ -161,7 +163,12 @@ public partial class FishingController : Node
         _clickHeld = true;
         if (!Active) return;
 
-        if (_state == State.Duel) _gauge += Player.GetPlayerStats().GetClickPower();
+        if (_state == State.Duel)
+        {
+            _gauge += Player.GetPlayerStats().GetClickPower();
+            FishingLine.Punch(Vector3.Up * 0.16f);
+            CameraShake?.Shake(DuelShake * 1.25f);
+        }
         else if (_state == State.Carrying && FishingLine.RopeLength <= _minLength) Release();
     }
 
@@ -182,7 +189,29 @@ public partial class FishingController : Node
 
     private void UpdateIdle(float dt)
     {
-        _biteTimer = Contains(Water, FishingLine.Bait.GlobalPosition) ? _biteTimer + dt : 0f;
+        FishingLine.SetThrash(0f);
+        bool inWater = Contains(Water, FishingLine.Bait.GlobalPosition);
+        if (inWater != _wasInWater)
+        {
+            _wasInWater = inWater;
+            FishingVfx.Splash(this, FishingLine.Bait.GlobalPosition, 10, 2.6f);
+        }
+
+        if (inWater)
+        {
+            _biteTimer += dt;
+            _bubbleTimer -= dt;
+            if (_bubbleTimer <= 0f)
+            {
+                FishingVfx.Bubble(this, FishingLine.Bait.GlobalPosition);
+                _bubbleTimer = Mathf.Lerp(0.32f, 0.08f, Mathf.Clamp(_biteTimer / BiteDelay, 0f, 1f));
+            }
+        }
+        else
+        {
+            _biteTimer = 0f;
+        }
+
         if (_biteTimer >= Player.GetPlayerStats().GetFishingSpeedMult() * BiteDelay) StartDuel();
     }
 
@@ -197,6 +226,10 @@ public partial class FishingController : Node
         }
 
         FishingLine.HookMany(catches);
+        FishingLine.Punch(Vector3.Down * 0.35f);
+        FishingLine.SetThrash(0.16f);
+        FishingVfx.Splash(this, FishingLine.Bait.GlobalPosition, 16, 3.8f);
+
         _gauge = 0f;
         _duelTimer = DuelDuration;
         _state = State.Duel;
@@ -213,6 +246,10 @@ public partial class FishingController : Node
         if (_gauge >= GaugeLimit)
         {
             _state = State.Carrying;
+            FishingLine.SetThrash(0.03f);
+            FishingLine.Punch(Vector3.Up * 0.25f);
+            FishingVfx.Splash(this, FishingLine.Bait.GlobalPosition, 14, 3.2f);
+            CameraShake?.Shake(BiteShake * 0.8f);
             DuelEnded?.Invoke(true);
         }
         else if (_duelTimer <= 0f) LoseCatch();
@@ -220,6 +257,9 @@ public partial class FishingController : Node
 
     private void LoseCatch()
     {
+        FishingLine.SetThrash(0f);
+        FishingLine.Punch(Vector3.Down * 0.2f);
+        FishingVfx.Splash(this, FishingLine.Bait.GlobalPosition, 10, 2.5f);
         foreach (Catch fish in FishingLine.UnhookAll()) fish.QueueFree();
         ResetToIdle();
         DuelEnded?.Invoke(false);
@@ -227,6 +267,8 @@ public partial class FishingController : Node
 
     private void Release()
     {
+        FishingLine.SetThrash(0f);
+        FishingLine.Punch(Vector3.Up * 0.22f);
         List<Catch> released = FishingLine.UnhookAll();
         Vector3 boxCenter = Zone(Box).GetCenter();
         bool overBox = Contains(Box, new Vector3(FishingLine.Bait.GlobalPosition.X, boxCenter.Y, FishingLine.Bait.GlobalPosition.Z));
@@ -323,7 +365,8 @@ public partial class FishingController : Node
 
             if (inBox)
             {
-                Player?.GetPlayerStats().AddMoney(Mathf.FloorToInt(item.Fish.Data.Value * sellMult));
+                int gained = Mathf.FloorToInt(item.Fish.Data.Value * sellMult);
+                Player?.GetPlayerStats().AddMoney(gained);
                 CameraShake?.Shake(SellShake);
             }
 

@@ -29,30 +29,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
 [node name="Hook1" parent="msh_machine_hook" unique_id=1291583908 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(-0.61719024, 0.58753777, -0.035113454, 0.58845305, 0.61582935, -0.041646924, -0.0034573213, -0.054973517, -0.8505328, 0.03214419, 0.18496424, -0.0034546554)
+visible = false
 
 [node name="Hook2" parent="msh_machine_hook" unique_id=144662319 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(0.6994318, -0.40799204, 0.2655179, 0.46713948, 0.6953895, -0.19109522, -0.124938264, 0.31550273, 0.77088046, 0.043255806, 0.17882806, 0.037107546)
+visible = false
 
 [node name="Hook3" parent="msh_machine_hook" unique_id=333232979 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(0.43046686, -0.23534104, -0.6877895, 0.3460364, 0.7929953, -0.047134664, 0.6481093, -0.26699635, 0.48225188, 0.03654042, 0.19308823, 0.005239129)
+visible = false
 
 [node name="Hook4" parent="msh_machine_hook" unique_id=1231021888 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(-0.6525744, 0.23911941, -0.48254037, 0.490552, 0.5900535, -0.37644592, 0.22716129, -0.5879769, -0.57388353, -0.018920481, 0.29169053, -0.033916026)
+visible = false
 
 [node name="Hook5" parent="msh_machine_hook" unique_id=232204233 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(0.42668766, -0.43324786, 0.5698005, 0.06654541, 0.7141467, 0.46957782, -0.73282844, -0.18741676, 0.3744467, 0.051045984, 0.2658577, 0.039963126)
+visible = false
 
 [node name="Hook6" parent="msh_machine_hook" unique_id=1786697456 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(0.8425361, 0.060502842, 0.092126906, 0.008477543, 0.69200784, -0.5025573, -0.110422164, 0.5173062, 0.66406816, -0.039837807, 0.3017174, 0.03060171)
+visible = false
 
 [node name="Hook7" parent="msh_machine_hook" unique_id=920415613 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(0.38495272, 0.52140135, -0.5510441, -0.019252362, 0.6459133, 0.559019, 0.7583803, -0.24812041, 0.29386103, 0.0039594024, 0.4902541, -0.0019948334)
+visible = false
 
 [node name="Hook8" parent="msh_machine_hook" unique_id=1065479583 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(-0.61952627, 0.3616761, -0.45289832, 0.09182824, 0.73827744, 0.43014863, 0.57321197, 0.27366862, -0.5587987, 0.003180936, 0.45726293, -0.08)
+visible = false
 
 [node name="Hook9" parent="msh_machine_hook" unique_id=235305560 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(0.29889876, -0.53538215, 0.5871416, 0.030506516, 0.6572639, 0.54599273, -0.79546434, -0.17588647, 0.24172466, 0.011106435, 0.5230887, 0.026667312)
+visible = false
 
 [node name="Hook10" parent="msh_machine_hook" unique_id=1450916 instance=ExtResource("2_tr4dr")]
 transform = Transform3D(0.84567916, -0.07625362, 0.07864332, -3.5911796e-08, 0.613, 0.593, -0.10972616, -0.58812016, 0.6070751, -0.012957513, 0.5618419, -0.0655995)
+visible = false

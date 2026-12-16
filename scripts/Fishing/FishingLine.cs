@@ -21,16 +21,32 @@ public partial class FishingLine : Node3D
 
 	private readonly List<Catch> _hooked = new();
 	private int _activeExtraHooks;
+	private Vector3 _baitPunch;
+	private float _thrashAmount;
+	private float _prevRopeLength;
 
 	public override void _Ready()
 	{
+		_prevRopeLength = RopeLength;
 		SetUpgradeHooks(1);
 	}
 
 	public override void _Process(double delta)
 	{
-		Vector3 target = Anchor.GlobalPosition + Vector3.Down * RopeLength;
-		Bait.GlobalPosition = Bait.GlobalPosition.Lerp(target, Mathf.Min(FollowSpeed * (float)delta, 1f));
+		float dt = (float)delta;
+		_baitPunch = _baitPunch.Lerp(Vector3.Zero, Mathf.Min(14f * dt, 1f));
+
+		Vector3 thrash = _thrashAmount > 0.001f
+			? new Vector3((float)GD.RandRange(-1, 1), (float)GD.RandRange(-0.5, 0.5), (float)GD.RandRange(-1, 1)) * _thrashAmount
+			: Vector3.Zero;
+
+		Vector3 target = Anchor.GlobalPosition + Vector3.Down * RopeLength + _baitPunch + thrash;
+		Bait.GlobalPosition = Bait.GlobalPosition.Lerp(target, Mathf.Min(FollowSpeed * dt, 1f));
+
+		// Fait tourner le treuil quand la corde monte/descend
+		float ropeDelta = RopeLength - _prevRopeLength;
+		_prevRopeLength = RopeLength;
+		if (Mathf.Abs(ropeDelta) > 0.0001f) Anchor.RotateX(ropeDelta * 2.5f);
 
 		Vector3 distance = Bait.GlobalPosition - Anchor.GlobalPosition;
 		if (distance.LengthSquared() > 0.0001f)
@@ -39,6 +55,9 @@ public partial class FishingLine : Node3D
 			Rope.GlobalTransform = new Transform3D(basis, Anchor.GlobalPosition + distance / 2f);
 		}
 	}
+
+	public void Punch(Vector3 offset) => _baitPunch += offset;
+	public void SetThrash(float amount) => _thrashAmount = amount;
 
 	// Active les crochets placés dans la scène selon le palier (1, 10, 20, 40)
 	public void SetUpgradeHooks(int fishCapacity)
