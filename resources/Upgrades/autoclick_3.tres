@@ -11,7 +11,7 @@ Tier = 2
 
 [resource]
 script = ExtResource("1_l6af3")
-Name = "Autoclick 3"
+Name = "Autoclick 1"
 Cost = 150000
 RequiredUpgrades = Array[ExtResource("1_l6af3")]([ExtResource("2_mdxha")])
 Stat = SubResource("Resource_stat")
