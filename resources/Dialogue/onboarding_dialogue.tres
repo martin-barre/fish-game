@@ -9,13 +9,23 @@ Text = "psst… fresh meat… don’t touch anything and listen."
 
 [sub_resource type="Resource" id="Resource_ob1"]
 script = ExtResource("1_dline")
-Text = "in front of you, the pit with your fishing crane. [color=#c23326]left click[/color] to start interacting, [color=#c23326]Z[/color] to push the line forward. [color=#c23326]hold left click[/color] to drop the bait,"
+Text = "[color=#c23326]left click[/color] to start interacting with."
 CharactersPerSecond = 27.0
+
+[sub_resource type="Resource" id="Resource_j7ex8"]
+script = ExtResource("1_dline")
+Text = "in front of you, the pit with your fishing crane.  [color=#c23326]Z[/color] to push the line forward. [color=#c23326]hold left click[/color] to drop the bait,"
+metadata/_custom_type_script = "uid://bc3006fgv1oin"
 
 [sub_resource type="Resource" id="Resource_ob2"]
 script = ExtResource("1_dline")
-Text = "[color=#c23326]spam left click[/color] when it pulls, wait for it to go up then pull the line back with [color=#c23326]S[/color] to your bin and drop everything with [color=#c23326]left click[/color]."
+Text = "[color=#c23326]spam left click[/color] when it pulls, wait for it to go up then pull the line back with [color=#c23326]S[/color] to your bin and drop everything with [color=#c23326]left click[/color]. "
 CharactersPerSecond = 27.0
+
+[sub_resource type="Resource" id="Resource_5pajh"]
+script = ExtResource("1_dline")
+Text = "quit any interaction with [color=#c23326]right click[/color]"
+metadata/_custom_type_script = "uid://bc3006fgv1oin"
 
 [sub_resource type="Resource" id="Resource_ob3"]
 script = ExtResource("1_dline")
@@ -37,4 +47,4 @@ TriggerKnock = true
 [resource]
 script = ExtResource("2_dseq")
 Id = "onboarding"
-Lines = Array[ExtResource("1_dline")]([SubResource("Resource_ob0"), SubResource("Resource_ob1"), SubResource("Resource_ob2"), SubResource("Resource_ob3"), SubResource("Resource_ob4"), SubResource("Resource_ob5")])
+Lines = Array[ExtResource("1_dline")]([SubResource("Resource_ob0"), SubResource("Resource_ob1"), SubResource("Resource_j7ex8"), SubResource("Resource_ob2"), SubResource("Resource_5pajh"), SubResource("Resource_ob3"), SubResource("Resource_ob4"), SubResource("Resource_ob5")])

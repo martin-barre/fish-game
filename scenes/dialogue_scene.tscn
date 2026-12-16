@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="14_dseq"]
 [ext_resource type="Resource" uid="uid://br0bue5i6b143" path="res://resources/Dialogue/onboarding_dialogue.tres" id="15_onboard_seq"]
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="16_onboard_ctrl"]
-[ext_resource type="Script" path="res://scripts/Dialogue/DialogueBox.cs" id="17_dbox"]
+[ext_resource type="Script" uid="uid://cx0c7pe0njph3" path="res://scripts/Dialogue/DialogueBox.cs" id="17_dbox"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_63fu1"]
 
@@ -150,6 +150,7 @@ shader_parameter/shake_amplitude = 0.7
 [sub_resource type="SystemFont" id="SystemFont_horror_diag"]
 font_names = PackedStringArray("Courier New", "Consolas", "Monospace")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="Animation" id="Animation_intro_fade_in"]
 resource_name = "intro_fade_in"
@@ -364,6 +365,29 @@ _data = {
 &"look_screens": SubResource("Animation_look_screens"),
 &"look_shop": SubResource("Animation_look_shop")
 }
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memo_board"]
+albedo_color = Color(0.11, 0.1, 0.09, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_memo_board"]
+material = SubResource("StandardMaterial3D_memo_board")
+size = Vector3(0.95, 1.15, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memo_paper"]
+albedo_color = Color(0.67, 0.63, 0.5, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_memo_paper"]
+material = SubResource("StandardMaterial3D_memo_paper")
+size = Vector3(0.86, 1.06, 0.02)
+
+[sub_resource type="SystemFont" id="SystemFont_m55xe"]
+font_names = PackedStringArray("Courier New")
+font_weight = 950
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_memo"]
+size = Vector3(0.95, 1.15, 0.12)
 
 [node name="WorldDialogueScene" type="Node3D" unique_id=333576365]
 
@@ -797,5 +821,39 @@ autostart = true
 wait_time = 0.14
 one_shot = true
 autostart = true
+
+[node name="ControlsMemo" type="Node3D" parent="." unique_id=2100310550]
+transform = Transform3D(0.09062448, 0.0022670918, -0.99588263, -0.024997396, 0.9996875, 0, 0.9955714, 0.024894474, 0.09065281, 2.139934, 0.12, 0.44225547)
+
+[node name="BackingMesh" type="MeshInstance3D" parent="ControlsMemo" unique_id=2100310551]
+mesh = SubResource("BoxMesh_memo_board")
+
+[node name="PaperMesh" type="MeshInstance3D" parent="ControlsMemo" unique_id=2100310552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("BoxMesh_memo_paper")
+
+[node name="MemoLabel" type="Label3D" parent="ControlsMemo" unique_id=2100310553]
+transform = Transform3D(0.91364604, 0, 0, -1.8626451e-09, 1.1741129, 2.3283064e-10, 7.450581e-09, 0, 0.92000026, 0, 0, 0.025000095)
+pixel_size = 0.0022
+shaded = true
+modulate = Color(0.11, 0.09, 0.08, 1)
+text = "MEMO CONTROLS
+
+LOOK : Mouse
+INTERACT : Left Click
+EXIT : Right Click
+DROP BAIT : Hold Left Click
+FIGHT FISH : Spam Left Click
+CRANE : Z / S
+"
+font = SubResource("SystemFont_m55xe")
+font_size = 24
+outline_size = 0
+line_spacing = 10.0
+
+[node name="InteractArea" type="Area3D" parent="ControlsMemo" unique_id=2100310554]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ControlsMemo/InteractArea" unique_id=2100310555]
+shape = SubResource("BoxShape3D_memo")
 
 [editable path="CameraTest2"]

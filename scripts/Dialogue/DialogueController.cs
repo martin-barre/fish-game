@@ -37,7 +37,7 @@ public partial class DialogueController : Node
 	{
 		if (Instance == this) Instance = null;
 		RestoreRightClick();
-		if (IsInstanceValid(InputManager)) InputManager.UnindMouseButtonPressedAction(OnClick);
+		if (IsInstanceValid(InputManager)) InputManager.UnbindMouseButtonPressedAction(OnClick);
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -72,9 +72,9 @@ public partial class DialogueController : Node
 		ShowLine(0);
 	}
 
-	private void OnClick(bool rightClick)
+	private void OnClick(MouseButton button)
 	{
-		if (rightClick || !ClickTimer.IsStopped()) return;
+		if (button != MouseButton.Left || !ClickTimer.IsStopped()) return;
 		ClickTimer.Start();
 
 		if (_active == null)

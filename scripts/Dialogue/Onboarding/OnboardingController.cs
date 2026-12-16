@@ -9,7 +9,7 @@ public partial class OnboardingController : Node
     [Export] public bool EnableOnboarding { get; set; } = true;
 
     // Nom de l'anim caméra pour chaque phrase (vide = ne bouge pas)
-    [Export] public string[] LineAnimations { get; set; } = ["", "look_grue", "", "look_screens", "look_shop", "look_door"];
+    [Export] public string[] LineAnimations { get; set; } = ["", "look_grue", "", "", "", "look_screens", "look_shop", "look_door"];
 
     [ExportGroup("Scène")]
     [Export] public DialogueController DialogueController { get; set; }
@@ -73,8 +73,9 @@ public partial class OnboardingController : Node
         if (InteractionRay != null) InteractionRay.ForceRaycastUpdate();
         if (CameraHolder is CameraHolder holder)
         {
-            holder.HandleClickEvent(false);
+            holder.HandleClickEvent(MouseButton.Left);
             holder.ChangeFOV(60f);
+            InputManager?.UnbindMouseDeltaAction(holder.HandleMouseMotionEvent);
         }
 
         if (InputManager != null) InputManager.SetProcessInput(true);
@@ -97,6 +98,8 @@ public partial class OnboardingController : Node
     private void OnDialogueFinished()
     {
         _running = false;
+        if (CameraHolder is CameraHolder holder)
+            InputManager?.BindMouseDeltaAction(holder.HandleMouseMotionEvent);
         if (IsInstanceValid(DialogueController))
         {
             DialogueController.LineChanged -= OnLineChanged;

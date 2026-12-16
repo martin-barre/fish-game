@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://5ssayfhyl1e3"]
 
 [ext_resource type="Script" uid="uid://b5trivds2wmaa" path="res://scripts/Menu/MainMenu.cs" id="1_menu_script"]
+[ext_resource type="PackedScene" uid="uid://brqbfbnyab7mp" path="res://scenes/world_test_2_john.tscn" id="2_7b55j"]
 [ext_resource type="Shader" uid="uid://qv6k6ppxtvum" path="res://resources/Menu/pit_water.gdshader" id="2_water_shader"]
 [ext_resource type="Texture2D" uid="uid://dy4jgkywbd6yp" path="res://_Art/texture/texture_01.png" id="3_tex01"]
 [ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://_Art/materials/M_RedGrid.tres" id="4_flqon"]
@@ -230,6 +231,7 @@ center_offset = Vector3(640, 360, 0)
 
 [node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("MainScreen", "CreditsScreen", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "TransitionPlayer")]
 script = ExtResource("1_menu_script")
+GameScene = ExtResource("2_7b55j")
 MainScreen = NodePath("MenuUI/MainScreen")
 CreditsScreen = NodePath("MenuUI/CreditsScreen")
 StartButton = NodePath("MenuUI/MainScreen/MenuColumn/StartButton")
@@ -1682,8 +1684,8 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 72.73
-offset_top = -449.635
-offset_right = 569.7301
+offset_top = -493.63483
+offset_right = 569.7302
 offset_bottom = -155.63483
 grow_vertical = 0
 theme_override_constants/separation = 14
@@ -1700,6 +1702,7 @@ text = "dev : martin, sasha
 gd : tim, john
 art : lila, arzel, todd
 sound : jolan
+ergo : matteo
 mana : jessica"
 
 [node name="Spacer" type="Control" parent="MenuUI/CreditsScreen/CreditsColumn" unique_id=1698945328]
