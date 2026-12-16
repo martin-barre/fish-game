@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://4ehmuh5e712t"]
+
+[ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
+[ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
+[ext_resource type="Texture2D" uid="uid://jns1l4275bna" path="res://_Art/ui/icone upgrade filet.png" id="3_icon"]
+
+[sub_resource type="Resource" id="Resource_stat"]
+script = ExtResource("2_stat")
+BaseStat = 7
+Tier = 2
+
+[resource]
+script = ExtResource("1_upgrade")
+Name = "Net 3"
+Cost = 25000
+Stat = SubResource("Resource_stat")
+Value = 250.0
+LogoImage = ExtResource("3_icon")

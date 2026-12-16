@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="CatchCube" type="MeshInstance3D" unique_id=1739204856]
+mesh = SubResource("BoxMesh_cube")

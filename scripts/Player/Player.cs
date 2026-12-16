@@ -8,6 +8,18 @@ public partial class Player : Node
 	[Export] private InputManager m_inputManager;
 	[Export] private float m_roomFOV;
 	[Export] private float m_cockpitFOV;
+	[Export] private Shop m_shop;
+
+	public PlayerStats Stats { get; } = new();
+
+	public Node3D FocusedTarget => m_cameraHolder.FocusedTarget;
+
+	// True if focused on target or one of its children
+	public bool IsFocusedOn(Node target)
+	{
+		Node3D focused = FocusedTarget;
+		return focused != null && target != null && (focused == target || target.IsAncestorOf(focused));
+	}
 
 	private PlayerState m_currentPlayerState = PlayerState.Cockpit;
 
@@ -15,6 +27,7 @@ public partial class Player : Node
 	{
 		BindEvents();
 		m_cameraHolder.Init();
+		m_shop?.Init(Stats);
 	}
 
 	public override void _Process(double delta) 
@@ -33,13 +46,13 @@ public partial class Player : Node
 		m_inputManager.BindMouseButtonPressedAction(ClickEvent);
 	}
 
-	private void ClickEvent(bool rightClick)
+	private void ClickEvent(MouseButton button)
 	{
-		m_cameraHolder.HandleClickEvent(rightClick);
-		if (m_currentPlayerState == PlayerState.Cockpit && !rightClick)
+		m_cameraHolder.HandleClickEvent(button);
+		if (m_currentPlayerState == PlayerState.Cockpit && button != MouseButton.Right)
 		{
 			SwitchState(PlayerState.Fishing);
-		} else if (m_currentPlayerState == PlayerState.Fishing && rightClick)
+		} else if (m_currentPlayerState == PlayerState.Fishing && button == MouseButton.Right)
 		{
 			SwitchState(PlayerState.Cockpit);
 		}
