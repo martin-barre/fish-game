@@ -102,8 +102,8 @@ public partial class FishingController : Node
     public override void _UnhandledInput(InputEvent @event)
     {
         // Touche N pour tester rapidement les paliers : 1 -> 10 -> 20 -> 40
-        if (!DebugNetCycleKey || Player == null) return;
-        if (@event is not InputEventKey { Pressed: true, Echo: false, Keycode: Key.N }) return;
+        //if (!DebugNetCycleKey || Player == null) return;
+        //if (@event is not InputEventKey { Pressed: true, Echo: false, Keycode: Key.N }) return;
 
         int current = GetCatchCount();
         float next = current switch
