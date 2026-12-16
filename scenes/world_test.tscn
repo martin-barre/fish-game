@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="7_4bo10"]
 [ext_resource type="PackedScene" path="res://scenes/ui/money_screen.tscn" id="9_4bo10"]
 [ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://scenes/ui/duel_gauge_screen.tscn" id="10_gauge"]
+[ext_resource type="PackedScene" path="res://scenes/fishing_leds.tscn" id="11_leds"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ltp5q"]
 size = Vector3(0.08660889, 0.07543945, 0.20361328)
@@ -74,10 +75,10 @@ albedo_color = Color(1, 0.9647059, 0.38039216, 0.47058824)
 material = SubResource("StandardMaterial3D_emm6f")
 size = Vector3(2, 2, 2)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_d357a"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_6qtqi"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_6qtqi"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_c6qvj"]
 viewport_path = NodePath("SubViewport")
 
 [node name="WorldTest" type="Node3D" unique_id=903399324]
@@ -625,12 +626,16 @@ mesh = SubResource("BoxMesh_q53c7")
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_4bo10")]
 transform = Transform3D(0.6281288, -0.20822544, -0.7497308, 0.0028642798, 0.9641411, -0.2653747, 0.77810407, 0.16454205, 0.60620135, 0.8496214, 0.02657652, -1.099169)
-texture = SubResource("ViewportTexture_d357a")
+texture = SubResource("ViewportTexture_6qtqi")
 Player = NodePath("../CameraTest2")
 
 [node name="DuelGaugeScreen" parent="." unique_id=1847263051 node_paths=PackedStringArray("FishingController") instance=ExtResource("10_gauge")]
 transform = Transform3D(0.8848101, -0.037867744, -0.46441066, -0.07138062, 0.97391164, -0.21540877, 0.4604519, 0.22374585, 0.85902375, 0.27005735, -0.0070648436, -1.3600373)
-texture = SubResource("ViewportTexture_6qtqi")
+texture = SubResource("ViewportTexture_c6qvj")
+FishingController = NodePath("../FishingController")
+
+[node name="FishingLeds" parent="." unique_id=101798629 node_paths=PackedStringArray("FishingController") instance=ExtResource("11_leds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8000001, -5.4)
 FishingController = NodePath("../FishingController")
 
 [editable path="CameraTest2"]

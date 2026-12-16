@@ -1,4 +1,5 @@
-﻿using FishGame.Common;
+﻿using System;
+using FishGame.Common;
 using Godot;
 
 namespace FishGame.Fishing;
@@ -43,7 +44,10 @@ public partial class FishingController : Node
     
     public bool Active { get; private set; } = true;
     
+    public event Action<bool> DuelEnded;
+
     public bool InDuel => _state == State.Duel;
+    public bool HasCatch => _state == State.Carrying;
     public float GaugeRatio => Mathf.Clamp(_gauge / GaugeLimit, 0f, 1f);
     public float DuelTimeLeft => InDuel ? Mathf.Max(_duelTimer, 0f) : 0f;
     public float DuelTimeRatio => Mathf.Clamp(DuelTimeLeft / DuelDuration, 0f, 1f);
@@ -156,7 +160,11 @@ public partial class FishingController : Node
         _gauge = Mathf.Max(_gauge - ClickPower * FishingLine.HookedCatch.Data.Tension * dt, 0f);
         _duelTimer -= dt;
 
-        if (_gauge >= GaugeLimit) _state = State.Carrying;
+        if (_gauge >= GaugeLimit)
+        {
+            _state = State.Carrying;
+            DuelEnded?.Invoke(true);
+        }
         else if (_duelTimer <= 0f) LoseCatch();
     }
 
@@ -164,6 +172,7 @@ public partial class FishingController : Node
     {
         FishingLine.Unhook().QueueFree();
         ResetToIdle();
+        DuelEnded?.Invoke(false);
     }
 
     private void Release()
