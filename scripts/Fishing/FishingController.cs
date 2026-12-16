@@ -80,6 +80,9 @@ public partial class FishingController : Node
     private float _startZ;
     private float _minLength;
 
+    public float MoveVelocity { get; private set; }
+    public float LeverVelocity { get; private set; }
+
     public override void _Ready()
     {
         _startZ = FishingLine.Anchor.GlobalPosition.Z;
@@ -332,12 +335,14 @@ public partial class FishingController : Node
         if (_moveLock > 0f)
         {
             _moveLock -= dt;
+            MoveVelocity = 0f;
             return;
         }
 
         Vector3 anchor = FishingLine.Anchor.GlobalPosition;
         float z = Mathf.Clamp(anchor.Z - _moveInput.Y * (Player.GetPlayerStats().GetCraneSpeedMult() * HorizontalSpeed) * dt, _startZ - MaxDistance, _startZ);
         bool moved = !Mathf.IsEqualApprox(z, anchor.Z);
+        MoveVelocity = moved ? Mathf.Sign(z - anchor.Z) : 0f;
         anchor.Z = z;
         FishingLine.Anchor.GlobalPosition = anchor;
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ba2xm2dbnq5gb" path="res://scenes/camera_test.tscn" id="1_ctvyo"]
 [ext_resource type="Texture2D" uid="uid://dy4jgkywbd6yp" path="res://_Art/texture/texture_01.png" id="2_qixtg"]
+[ext_resource type="Script" uid="uid://bxrw0ao20uycm" path="res://addons/FmodGodot/FmodEventEmitter3D.cs" id="2_srvxn"]
 [ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://_Art/materials/M_RedGrid.tres" id="3_nt65e"]
 [ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://_Art/texture/pixelarteffect.gdshader" id="4_bhmdk"]
 [ext_resource type="PackedScene" uid="uid://dvojcrm7yb7e7" path="res://_Art/mesh/msh_chair.fbx" id="5_rqnht"]
@@ -24,6 +25,7 @@
 [ext_resource type="Script" uid="uid://cx0c7pe0njph3" path="res://scripts/Dialogue/DialogueBox.cs" id="14_525vb"]
 [ext_resource type="Script" uid="uid://dg0n57dmx62xt" path="res://scripts/Dialogue/DialogueController.cs" id="15_25e7j"]
 [ext_resource type="Shader" uid="uid://b7dbhyr26vny8" path="res://_Art/texture/seaeffect.gdshader" id="15_t4x03"]
+[ext_resource type="Script" uid="uid://sinpjyi0ebu1" path="res://scripts/Fishing/FishingAudio.cs" id="17_sqtar"]
 [ext_resource type="Resource" uid="uid://br0bue5i6b143" path="res://resources/Dialogue/onboarding_dialogue.tres" id="17_ucu43"]
 [ext_resource type="Resource" uid="uid://xp4p6k1fpj2f" path="res://resources/Dialogue/first_horror_dialogue.tres" id="18_cuhxg"]
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
@@ -486,6 +488,17 @@ _data = {
 
 [node name="Gameplay" type="Node3D" unique_id=1060376364]
 
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=953751647]
+banks = Array[FmodBank]([ExtResource("30_3v6uj")])
+preload_sample_data = true
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=1848196736]
+event = Vector4i(68215675, 1313420349, -1752214640, 870533791)
+one_shot = false
+preload_sample_data = true
+parameters/Slider_Idle = 0.0
+script = ExtResource("2_srvxn")
+
 [node name="Meshes" type="Node" parent="." unique_id=625311319]
 
 [node name="Screens" type="Node" parent="Meshes" unique_id=1945547029]
@@ -728,7 +741,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334369, -0.7611687, -0.328
 [node name="msh_left-handle" parent="CameraSystem/CameraHolder" index="2" unique_id=698973067 instance=ExtResource("7_sqtar")]
 transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.5610708, -0.7467265, -0.40952826)
 
-[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="0" unique_id=1944928239]
+[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="1" unique_id=1944928239]
 transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="0" unique_id=118590072]
@@ -774,6 +787,11 @@ CatchTable = ExtResource("7_w3w6i")
 CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
 Player = NodePath("../CameraSystem")
 FocusArea = NodePath("../CameraSystem/Area3D")
+
+[node name="FishingAudio" type="Node" parent="." unique_id=955161400 node_paths=PackedStringArray("FishingController", "SliderEmitter")]
+script = ExtResource("17_sqtar")
+FishingController = NodePath("../FishingController")
+SliderEmitter = NodePath("../FmodEventEmitter3D")
 
 [node name="FishingLine" parent="." unique_id=2097421638 instance=ExtResource("8_pv71h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2.9999998)
@@ -926,7 +944,7 @@ light_energy = 0.75
 [node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
 light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-light_energy = 2.25
+light_energy = 2.0570402
 omni_attenuation = -0.19
 script = ExtResource("14_25e7j")
 base_energy = 2.25
@@ -1069,11 +1087,5 @@ transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.1392
 material_override = ExtResource("22_25e7j")
 mesh = SubResource("BoxMesh_t4x03")
 material = ExtResource("22_25e7j")
-
-[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=953751647]
-banks = Array[FmodBank]([ExtResource("30_3v6uj")])
-preload_sample_data = true
-
-[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=1848196736]
 
 [editable path="CameraSystem"]
