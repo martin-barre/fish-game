@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using FishGame.Common;
 using Godot;
 
@@ -9,6 +10,14 @@ namespace FishGame.Fishing;
 public partial class FishingController : Node
 {
     private enum State { Idle, Duel, Carrying }
+
+    private sealed class FallingCatch
+    {
+        public Catch Fish;
+        public float Delay;
+        public Vector3 Velocity;
+        public Vector3 Spin;
+    }
 
     [ExportGroup("References")]
     [Export] public InputManager InputManager { get; set; }
@@ -34,6 +43,7 @@ public partial class FishingController : Node
     [Export] public float MaxDepth { get; set; } = 2.5f;
     [Export] public float ReleaseCooldown { get; set; } = 0.5f;
     [Export] public float Gravity { get; set; } = 9.8f;
+    [Export] public bool DebugNetCycleKey { get; set; } = true;
 
     [ExportGroup("Shake")]
     [Export] public float BiteShake { get; set; } = 1f;
@@ -61,8 +71,7 @@ public partial class FishingController : Node
     private Vector2 _moveInput;
     private bool _clickHeld;
 
-    private Catch _falling;
-    private float _fallSpeed;
+    private readonly List<FallingCatch> _falling = new();
 
     // Start = rod closest, rope fully reeled in
     private float _startZ;
@@ -75,6 +84,9 @@ public partial class FishingController : Node
         InputManager.BindWASDAction(OnWASD);
         InputManager.BindMouseButtonPressedAction(OnMouseButtonPressed);
         InputManager.BindMouseButtonReleasedAction(OnMouseButtonReleased);
+
+        if (Player != null) Player.Stats.Changed += RefreshHooks;
+        CallDeferred(MethodName.RefreshHooks);
     }
 
     public override void _ExitTree()
@@ -82,6 +94,25 @@ public partial class FishingController : Node
         InputManager.UnbindWASDAction(OnWASD);
         InputManager.UnbindMouseButtonPressedAction(OnMouseButtonPressed);
         InputManager.UnbindMouseButtonReleasedAction(OnMouseButtonReleased);
+        if (Player != null) Player.Stats.Changed -= RefreshHooks;
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        // Touche N pour tester rapidement les paliers : 1 -> 10 -> 20 -> 40
+        if (!DebugNetCycleKey || Player == null) return;
+        if (@event is not InputEventKey { Pressed: true, Echo: false, Keycode: Key.N }) return;
+
+        int current = GetCatchCount();
+        float next = current switch
+        {
+            < 10 => 10f,
+            < 20 => 20f,
+            < 40 => 40f,
+            _ => 0f
+        };
+        Player.Stats.SetNet(next);
+        RefreshHooks();
     }
 
     public override void _Process(double delta)
@@ -109,6 +140,16 @@ public partial class FishingController : Node
                 MoveRod(RiseSpeed, dt);
                 break;
         }
+    }
+
+    private void RefreshHooks() => FishingLine?.SetUpgradeHooks(GetCatchCount());
+
+    private int GetCatchCount()
+    {
+        PlayerStats stats = Player?.GetPlayerStats();
+        int net = Mathf.RoundToInt(stats?.GetNet() ?? 0f);
+        int perThrow = Mathf.RoundToInt(stats?.GetFishPerThrow() ?? 1f);
+        return Mathf.Max(1, Mathf.Max(net, perThrow));
     }
 
     private void OnWASD(Vector2 input) => _moveInput = input;
@@ -147,7 +188,15 @@ public partial class FishingController : Node
 
     private void StartDuel()
     {
-        FishingLine.Hook(Catch.Create(CatchTable.Pick()));
+        RefreshHooks();
+        int count = GetCatchCount();
+        List<Catch> catches = new(count);
+        for (int i = 0; i < count; i++)
+        {
+            catches.Add(Catch.Create(CatchTable.Pick()));
+        }
+
+        FishingLine.HookMany(catches);
         _gauge = 0f;
         _duelTimer = DuelDuration;
         _state = State.Duel;
@@ -157,7 +206,8 @@ public partial class FishingController : Node
     private void UpdateDuel(float dt)
     {
         CameraShake?.Shake(DuelShake);
-        _gauge = Mathf.Max(_gauge - ClickPower * FishingLine.HookedCatch.Data.Tension * dt, 0f);
+        float tension = FishingLine.HookedCatch?.Data.Tension ?? 1f;
+        _gauge = Mathf.Max(_gauge - ClickPower * tension * dt, 0f);
         _duelTimer -= dt;
 
         if (_gauge >= GaugeLimit)
@@ -170,15 +220,41 @@ public partial class FishingController : Node
 
     private void LoseCatch()
     {
-        FishingLine.Unhook().QueueFree();
+        foreach (Catch fish in FishingLine.UnhookAll()) fish.QueueFree();
         ResetToIdle();
         DuelEnded?.Invoke(false);
     }
 
     private void Release()
     {
-        _falling = FishingLine.Unhook();
-        _fallSpeed = 0f;
+        List<Catch> released = FishingLine.UnhookAll();
+        Vector3 boxCenter = Zone(Box).GetCenter();
+        bool overBox = Contains(Box, new Vector3(FishingLine.Bait.GlobalPosition.X, boxCenter.Y, FishingLine.Bait.GlobalPosition.Z));
+
+        for (int i = 0; i < released.Count; i++)
+        {
+            Catch fish = released[i];
+            float delay = released.Count == 1 ? 0f : Mathf.Min(i * 0.012f, 0.35f) + (float)GD.RandRange(0.0, 0.04);
+            Vector3 vel = Vector3.Zero;
+
+            if (released.Count > 1)
+            {
+                Vector3 scatter = new((float)GD.RandRange(-0.5, 0.5), (float)GD.RandRange(-0.3, 0.2), (float)GD.RandRange(-0.5, 0.5));
+                if (overBox)
+                {
+                    Vector3 toBox = new Vector3(boxCenter.X - fish.GlobalPosition.X, 0f, boxCenter.Z - fish.GlobalPosition.Z) * 0.85f;
+                    vel = toBox + scatter * 0.4f;
+                }
+                else vel = scatter;
+            }
+
+            Vector3 spin = released.Count == 1
+                ? Vector3.Zero
+                : new Vector3((float)GD.RandRange(-5, 5), (float)GD.RandRange(-5, 5), (float)GD.RandRange(-5, 5));
+
+            _falling.Add(new FallingCatch { Fish = fish, Delay = delay, Velocity = vel, Spin = spin });
+        }
+
         _moveLock = ReleaseCooldown;
         ResetToIdle();
     }
@@ -215,25 +291,45 @@ public partial class FishingController : Node
     // The box sells a dropped catch, the water destroys it; anything below both is destroyed too
     private void UpdateFalling(float dt)
     {
-        if (_falling == null) return;
+        if (_falling.Count == 0) return;
 
-        _fallSpeed += Gravity * dt;
-        Vector3 position = _falling.GlobalPosition + Vector3.Down * _fallSpeed * dt;
-        _falling.GlobalPosition = position;
+        float minY = Mathf.Min(Zone(Box).Position.Y, Zone(Water).Position.Y);
+        float sellMult = Player?.GetPlayerStats().GetSellingMult() ?? 1f;
 
-        bool inBox = Contains(Box, position);
-        bool inWater = Contains(Water, position);
-        bool belowAll = position.Y < Mathf.Min(Zone(Box).Position.Y, Zone(Water).Position.Y);
-        if (!inBox && !inWater && !belowAll) return;
-
-        if (inBox)
+        for (int i = _falling.Count - 1; i >= 0; i--)
         {
-            Player?.Stats.AddMoney(Mathf.FloorToInt(_falling.Data.Value * Player.GetPlayerStats().GetSellingMult()));
-            CameraShake?.Shake(SellShake);
-        }
+            FallingCatch item = _falling[i];
+            if (!IsInstanceValid(item.Fish))
+            {
+                _falling.RemoveAt(i);
+                continue;
+            }
 
-        _falling.QueueFree();
-        _falling = null;
+            if (item.Delay > 0f)
+            {
+                item.Delay -= dt;
+                continue;
+            }
+
+            item.Velocity.Y -= Gravity * dt;
+            Vector3 position = item.Fish.GlobalPosition + item.Velocity * dt;
+            item.Fish.GlobalPosition = position;
+            item.Fish.Rotation += item.Spin * dt;
+
+            bool inBox = Contains(Box, position);
+            bool inWater = Contains(Water, position);
+            bool belowAll = position.Y < minY;
+            if (!inBox && !inWater && !belowAll) continue;
+
+            if (inBox)
+            {
+                Player?.GetPlayerStats().AddMoney(Mathf.FloorToInt(item.Fish.Data.Value * sellMult));
+                CameraShake?.Shake(SellShake);
+            }
+
+            item.Fish.QueueFree();
+            _falling.RemoveAt(i);
+        }
     }
 
     private static Aabb Zone(Node3D node)
