@@ -67,7 +67,7 @@ public partial class OnboardingController : Node
         DialogueController.PlayDialogue("onboarding"); // déclenche le dialogue onboarding
     }
 
-    // Simule un clic gauche pour zoomer et lancer le dialogue, puis réactive la souris
+    // Simule un clic gauche pour zoomer et lancer le dialogue
     private void ZoomAndStartDialogue()
     {
         if (InteractionRay != null) InteractionRay.ForceRaycastUpdate();
@@ -78,9 +78,7 @@ public partial class OnboardingController : Node
         }
 
         if (InputManager != null) InputManager.SetProcessInput(true);
-
-        Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = MouseButton.Left, Pressed = true });
-        Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = MouseButton.Left, Pressed = false });
+        if (DialogueController != null) DialogueController.OpenDoorDialogue();
     }
 
     // Joue l'anim caméra prévue pour cette phrase

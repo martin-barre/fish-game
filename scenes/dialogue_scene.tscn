@@ -9,8 +9,9 @@
 [ext_resource type="Script" uid="uid://dg0n57dmx62xt" path="res://scripts/Dialogue/DialogueController.cs" id="11_ctrl"]
 [ext_resource type="Resource" uid="uid://xp4p6k1fpj2f" path="res://resources/Dialogue/first_horror_dialogue.tres" id="13_seq"]
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="14_dseq"]
-[ext_resource type="Resource" uid="uid://bj34n6psqfjqn" path="res://resources/Dialogue/onboarding_dialogue.tres" id="15_onboard_seq"]
-[ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Onboarding/OnboardingController.cs" id="16_onboard_ctrl"]
+[ext_resource type="Resource" uid="uid://br0bue5i6b143" path="res://resources/Dialogue/onboarding_dialogue.tres" id="15_onboard_seq"]
+[ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="16_onboard_ctrl"]
+[ext_resource type="Script" path="res://scripts/Dialogue/DialogueBox.cs" id="17_dbox"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_63fu1"]
 
@@ -650,7 +651,7 @@ transform = Transform3D(1.3891221, 0, 0, 0, 2.7091997, 0, 1.4210855e-14, 0, 0.72
 mesh = SubResource("SphereMesh_18hkw")
 
 [node name="LeftPupil" type="MeshInstance3D" parent="DoorDialogueRig/DoorEyes/LeftEye" unique_id=371624228]
-transform = Transform3D(0.7451174, 0, 0, 0, 2.0543568, 0, 0, 0, 1, -2.9802322e-08, 0, 0.05499983)
+transform = Transform3D(0.524751, 0, 1.0658141e-14, 0, 1.5339986, 0, 0, 0, 1, -3.7252903e-08, 0, 0.05499983)
 mesh = SubResource("SphereMesh_w4lkc")
 
 [node name="RightEye" type="MeshInstance3D" parent="DoorDialogueRig/DoorEyes" unique_id=1599023112]
@@ -658,7 +659,7 @@ transform = Transform3D(1.0927914, 0, 0, 0, 1.2777305, 0, -7.1054274e-15, 0, 0.7
 mesh = SubResource("SphereMesh_18hkw")
 
 [node name="RightPupil" type="MeshInstance3D" parent="DoorDialogueRig/DoorEyes/RightEye" unique_id=75970082]
-transform = Transform3D(1, 0, 1.0658141e-14, 0, 0.73185456, 0, -2.842171e-14, 0, 1, 0.004271731, 0, 0.05499983)
+transform = Transform3D(0.40140313, 0, 5.3290705e-15, 0, 0.5696527, 0, -4.973799e-14, 0, 0.44224927, -0.0005715117, 0, 0.05499983)
 mesh = SubResource("SphereMesh_w4lkc")
 
 [node name="EyeGlowLight" type="OmniLight3D" parent="DoorDialogueRig/DoorEyes" unique_id=1888893727]
@@ -702,7 +703,10 @@ layer = 2
 material = SubResource("ShaderMaterial_6ge27")
 mesh = SubResource("QuadMesh_i6h2p")
 
-[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1847360324]
+[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1847360324 node_paths=PackedStringArray("Label", "TypewriterPlayer")]
+script = ExtResource("17_dbox")
+Label = NodePath("DialogueLabel")
+TypewriterPlayer = NodePath("TypewriterPlayer")
 
 [node name="DialogueLabel" type="RichTextLabel" parent="DialogueUI" unique_id=873693038]
 visible = false
@@ -744,14 +748,13 @@ color = Color(0, 0, 0, 1)
 libraries/ = SubResource("AnimationLibrary_ui")
 autoplay = &"intro_fade_in"
 
-[node name="DialogueController" type="Node" parent="." unique_id=2100310524 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueLabel", "TypewriterPlayer", "CameraShakePlayer", "ClickTimer", "CooldownTimer", "ExitTimer")]
+[node name="DialogueController" type="Node" parent="." unique_id=2100310524 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueBox", "CameraShakePlayer", "ClickTimer", "CooldownTimer", "ExitTimer")]
 script = ExtResource("11_ctrl")
 InteractionRay = NodePath("../CameraTest2/CameraHolder/Camera3D/RayCast3D")
 InputManager = NodePath("../CameraTest2/Node")
 Door = NodePath("../DoorDialogueRig")
-DialogueLabel = NodePath("../DialogueUI/DialogueLabel")
+DialogueBox = NodePath("../DialogueUI")
 Sequences = Array[ExtResource("14_dseq")]([ExtResource("15_onboard_seq"), ExtResource("13_seq")])
-TypewriterPlayer = NodePath("../DialogueUI/TypewriterPlayer")
 CameraShakePlayer = NodePath("CameraShakePlayer")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")

@@ -6,18 +6,17 @@ namespace FishGame.Dialogue;
 [GlobalClass]
 public partial class DialogueLine : Resource
 {
-    // Le texte affiché à l'écran
+    // Le texte 
     [Export(PropertyHint.MultilineText)] public string Text { get; set; } = "";
 
-    // Vitesse d'affichage du texte (lettres par seconde)
+    // Vitesse du texte 
     [Export] public float CharactersPerSecond { get; set; } = 25f;
 
-    // Force de secousse de la caméra (0 = pas de secousse)
     [Export] public float CameraShake { get; set; } = 0f;
 
-    // Est-ce qu'on frappe à la porte sur cette phrase ?
+    // Est-ce qu'on frappe à la porte 
     [Export] public bool TriggerKnock { get; set; } = false;
 
-    // Est-ce qu'on lance l'alarme sur cette phrase ?
+    // Est-ce qu'on lance l'alarme 
     [Export] public bool TriggerAlarm { get; set; } = false;
 }
