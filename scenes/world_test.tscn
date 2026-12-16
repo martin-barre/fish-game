@@ -8,9 +8,9 @@
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="5_voen0"]
 [ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/FishingController.cs" id="6_voen0"]
 [ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="7_4bo10"]
-[ext_resource type="PackedScene" path="res://scenes/ui/money_screen.tscn" id="9_4bo10"]
-[ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://scenes/ui/duel_gauge_screen.tscn" id="10_gauge"]
-[ext_resource type="PackedScene" path="res://scenes/fishing_leds.tscn" id="11_leds"]
+[ext_resource type="PackedScene" path="res://prefabs/ui/money_screen.tscn" id="9_4bo10"]
+[ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://prefabs/ui/duel_gauge_screen.tscn" id="10_gauge"]
+[ext_resource type="PackedScene" uid="uid://04hady7arkk3" path="res://prefabs/fishing_leds.tscn" id="11_leds"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ltp5q"]
 size = Vector3(0.08660889, 0.07543945, 0.20361328)

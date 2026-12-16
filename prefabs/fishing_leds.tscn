@@ -38,7 +38,7 @@ RedOn = NodePath("RedLed/On")
 GreenOn = NodePath("GreenLed/On")
 
 [node name="RedLed" type="Node3D" parent="." unique_id=1232620205]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0)
 
 [node name="Off" type="MeshInstance3D" parent="RedLed" unique_id=874947008]
 mesh = SubResource("SphereMesh_led")
@@ -56,7 +56,7 @@ light_color = Color(1, 0, 0, 1)
 omni_range = 0.8
 
 [node name="GreenLed" type="Node3D" parent="." unique_id=600964488]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 0, 0)
 
 [node name="Off" type="MeshInstance3D" parent="GreenLed" unique_id=802641716]
 mesh = SubResource("SphereMesh_led")
