@@ -13,7 +13,7 @@ Tier = 0
 [resource]
 script = ExtResource("1_upgrade")
 Name = "Click Power 1"
-RequiredUpgrades = [ExtResource("3_dsnja")]
+RequiredUpgrades = Array[ExtResource("1_upgrade")]([ExtResource("3_dsnja")])
 Stat = SubResource("Resource_stat")
 Value = 0.15
 LogoImage = ExtResource("3_icon")

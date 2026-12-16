@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://kvut5xpiuknh" path="res://scripts/Fishing/MoneyScreen.cs" id="1_script"]
-[ext_resource type="PackedScene" path="res://scenes/ui/money_screen_ui.tscn" id="2_ui"]
+[ext_resource type="PackedScene" path="res://prefabs/ui/money_screen_ui.tscn" id="2_ui"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_screen"]
 viewport_path = NodePath("SubViewport")

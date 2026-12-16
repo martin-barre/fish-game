@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://tkirqt8sl477" path="res://scripts/Player/Player.cs" id="1_6hmdl"]
 [ext_resource type="Script" uid="uid://bqdvot3pef46d" path="res://scripts/Player/camera/CameraHolder.cs" id="1_eych3"]
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="3_3pev5"]
-[ext_resource type="PackedScene" uid="uid://47eotaqxtgfl" path="res://scenes/Shop.tscn" id="3_br5go"]
+[ext_resource type="PackedScene" uid="uid://47eotaqxtgfl" path="res://prefabs/ui/Shop.tscn" id="3_br5go"]
 [ext_resource type="Script" uid="uid://c3y3nw3n6bcwt" path="res://scripts/Common/CameraShake.cs" id="4_shake"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6hmdl"]
