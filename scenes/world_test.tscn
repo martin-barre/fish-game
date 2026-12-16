@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bp3xh4urxpsgu"]
 
 [ext_resource type="PackedScene" uid="uid://ba2xm2dbnq5gb" path="res://scenes/camera_test.tscn" id="1_7mhm3"]
-[ext_resource type="Material" path="res://Materials/M_RedGrid.tres" id="2_puv4i"]
 [ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://_Art/texture/pixelarteffect.gdshader" id="4_63fu1"]
 [ext_resource type="Texture2D" uid="uid://dy4jgkywbd6yp" path="res://_Art/texture/texture_01.png" id="4_ob026"]
 [ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://_Art/materials/M_RedGrid.tres" id="5_4lv6h"]
@@ -43,8 +42,11 @@ center_offset = Vector3(640, 360, 0)
 
 [node name="CameraTest2" parent="." unique_id=692509052 instance=ExtResource("1_7mhm3")]
 
+[node name="CameraHolder" parent="CameraTest2" index="1" unique_id=1369929120]
+m_roomDistance = 0.4
+
 [node name="CollisionShape3D" parent="CameraTest2/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="0" unique_id=118590072]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5879354e-08, 0, 1.2792951)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.656613e-08, 0, 1.0554652)
 
 [node name="MeshInstance3D" parent="CameraTest2/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="1" unique_id=512650263]
 visible = false
@@ -56,6 +58,9 @@ light_energy = 0.3
 
 [node name="OmniLight3D" parent="CameraTest2/Area3D2/MeshInstance3D/MeshInstance3D" parent_id_path=PackedInt32Array(692509052, 844265633) index="0" unique_id=1986236400]
 visible = false
+
+[node name="Shop" parent="CameraTest2/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="2" unique_id=42448130]
+transform = Transform3D(-0.23550923, 0, -1.7484555e-07, 0, 0.26367235, 0, 4.1177742e-08, 0, -1, -0.011367931, -0.020587713, 0.8976157)
 
 [node name="MeshInstance3D" parent="CameraTest2/Area3D" parent_id_path=PackedInt32Array(692509052, 22244694) index="1" unique_id=598735186]
 visible = false
@@ -120,19 +125,16 @@ material = SubResource("StandardMaterial3D_hw24b")
 
 [node name="Upgrade_Screen" type="CSGMesh3D" parent="Room_2" unique_id=1839186983]
 transform = Transform3D(0.027640518, -0.016932605, 0, 0.0025487072, 0.1836327, 0, 0, 0, 0.22959606, -0.49651676, -0.020188004, -0.0007395819)
-material_override = ExtResource("2_puv4i")
 mesh = SubResource("BoxMesh_ewilh")
 material = ExtResource("5_4lv6h")
 
 [node name="Screen_1" type="CSGMesh3D" parent="Room_2" unique_id=1490475203]
 transform = Transform3D(-0.014079121, -0.019053428, -0.10070358, -0.0054916753, 0.11134402, 0.0029426995, 0.014633799, 0.023453213, -0.095782205, 0.23179051, -1.9320423e-05, -0.2570284)
-material_override = ExtResource("2_puv4i")
 mesh = SubResource("BoxMesh_ewilh")
 material = SubResource("StandardMaterial3D_1moov")
 
 [node name="Screen_2" type="CSGMesh3D" parent="Room_2" unique_id=383339714]
 transform = Transform3D(-0.016429735, 0.029030796, -0.03195856, 0.006700686, 0.07899622, -0.0061849165, 0.0042283367, -0.012383254, -0.11437769, 0.27162698, -0.061485786, -0.113985434)
-material_override = ExtResource("2_puv4i")
 mesh = SubResource("BoxMesh_ewilh")
 material = SubResource("StandardMaterial3D_1moov")
 
@@ -240,13 +242,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0017062128, 0, 0.2613341)
 
 [node name="CSGMesh3D5" type="CSGMesh3D" parent="Room_2/Door" unique_id=285510415]
 transform = Transform3D(-2.6226832e-09, 0, -0.25106382, 0, 0.41813272, 0, 0.06, 0, -1.0974348e-08, 0.001316607, -0.07235186, 0.28660834)
-material_override = ExtResource("2_puv4i")
 mesh = SubResource("BoxMesh_1moov")
 material = ExtResource("5_4lv6h")
 
 [node name="CSGMesh3D7" type="CSGMesh3D" parent="Room_2/Door" unique_id=2057480652]
 transform = Transform3D(-5.8252203e-10, 0, -0.14582312, 0, 0.04731259, 0, 0.013326552, 0, -6.3741306e-09, 0.001316607, 0.022794098, 0.25458625)
-material_override = ExtResource("2_puv4i")
 mesh = SubResource("BoxMesh_1moov")
 material = SubResource("StandardMaterial3D_ob026")
 
@@ -349,7 +349,6 @@ material = SubResource("StandardMaterial3D_hw24b")
 
 [node name="Upgrade_Screen" type="CSGMesh3D" parent="Room_3" unique_id=1253095605]
 transform = Transform3D(0.027640518, -0.016932605, 0, 0.0025487072, 0.1836327, 0, 0, 0, 0.22959608, -0.30507135, -0.020188004, -0.0007395822)
-material_override = ExtResource("2_puv4i")
 mesh = SubResource("BoxMesh_ewilh")
 material = ExtResource("5_4lv6h")
 
@@ -361,7 +360,6 @@ material = SubResource("StandardMaterial3D_1moov")
 
 [node name="Screen_2" type="CSGMesh3D" parent="Room_3" unique_id=298793941]
 transform = Transform3D(-0.016429735, 0.029030796, -0.03195856, 0.006700686, 0.07899622, -0.0061849165, 0.0042283367, -0.012383257, -0.11437771, 0.16302308, -0.061485786, -0.0376981)
-material_override = ExtResource("2_puv4i")
 mesh = SubResource("BoxMesh_ewilh")
 material = SubResource("StandardMaterial3D_1moov")
 
@@ -465,7 +463,6 @@ material = ExtResource("5_4lv6h")
 
 [node name="CSGMesh3D7" type="CSGMesh3D" parent="Room_3/Door" unique_id=1302788350]
 transform = Transform3D(-5.8252203e-10, 0, -0.14582312, 0, 0.04731259, 0, 0.013326552, 0, -6.3741306e-09, 0.001316607, 0.022794098, 0.25458625)
-material_override = ExtResource("2_puv4i")
 mesh = SubResource("BoxMesh_1moov")
 material = SubResource("StandardMaterial3D_ob026")
 
