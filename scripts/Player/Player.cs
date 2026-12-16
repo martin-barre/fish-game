@@ -37,13 +37,13 @@ public partial class Player : Node
 		m_inputManager.BindMouseButtonPressedAction(ClickEvent);
 	}
 
-	private void ClickEvent(bool rightClick)
+	private void ClickEvent(MouseButton button)
 	{
-		m_cameraHolder.HandleClickEvent(rightClick);
-		if (m_currentPlayerState == PlayerState.Cockpit && !rightClick)
+		m_cameraHolder.HandleClickEvent(button);
+		if (m_currentPlayerState == PlayerState.Cockpit && button != MouseButton.Right)
 		{
 			SwitchState(PlayerState.Fishing);
-		} else if (m_currentPlayerState == PlayerState.Fishing && rightClick)
+		} else if (m_currentPlayerState == PlayerState.Fishing && button == MouseButton.Right)
 		{
 			SwitchState(PlayerState.Cockpit);
 		}
