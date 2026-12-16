@@ -9,28 +9,13 @@ public partial class FishingLine : Node3D
     [Export] public AnimatableBody3D Anchor { get; set; }
     [Export] public RigidBody3D Bait { get; set; }
     [Export] public float BaitRadius { get; set; } = 0.3f;
-    [Export] public float HorizontalSpeed { get; set; } = 5f;
-    [Export] public float VerticalSpeed { get; set; } = 3f;
-    [Export] public float MinHeight { get; set; } = 4f;
-    [Export] public float MaxHeight { get; set; } = 10f;
 
-    public Vector3 Velocity { get; private set; }
     public Catch HookedCatch { get; private set; }
 
     private PinJoint3D _catchJoint;
-
-    public override void _PhysicsProcess(double delta)
-    {
-        Vector2 move = FishingInput.Move * HorizontalSpeed;
-        float vertical = FishingInput.LineAxis * VerticalSpeed;
-
-        Vector3 previous = Anchor.GlobalPosition;
-        Vector3 next = previous + new Vector3(move.X, vertical, move.Y) * (float)delta;
-        next.Y = Mathf.Clamp(next.Y, MinHeight, MaxHeight);
-
-        Anchor.GlobalPosition = next;
-        Velocity = (next - previous) / (float)delta;
-    }
+    
+    public void SetPosition(Vector3 position) => Anchor.GlobalPosition = position;
+    public Vector3 GetPosition() => Anchor.GlobalPosition;
 
     public void Hook(Catch hookedCatch)
     {

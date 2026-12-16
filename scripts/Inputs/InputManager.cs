@@ -7,69 +7,33 @@ public partial class InputManager : Node
 
 	// --------------- API -----------------
 
-	public void BindWASDAction(Action<Vector2> action)
-	{
-		m_WASD += action;
-	}
-	public void UnindWASDAction(Action<Vector2> action)
-	{
-		m_WASD -= action;
-	}
-	public void ClearWASDAction()
-	{
-		m_WASD = null;
-	}
+	public void BindWASDAction(Action<Vector2> action) => m_WASD += action;
+	public void UnbindWASDAction(Action<Vector2> action) => m_WASD -= action;
+	public void ClearWASDAction() => m_WASD = null;
 
-	/// <summary>
-	/// If passed true, right click pressed
-	/// </summary>
-	public void BindMouseButtonPressedAction(Action<bool> action)
-	{
-		m_mouseButtonPressed += action;
-	}
-	public void UnindMouseButtonPressedAction(Action<bool> action)
-	{
-		m_mouseButtonPressed -= action;
-	}
-	public void ClearMouseButtonPressedAction()
-	{
-		m_mouseButtonPressed = null;
-	}
+	public void BindMouseButtonPressedAction(Action<MouseButton> action) => m_mouseButtonPressed += action;
+	public void UnbindMouseButtonPressedAction(Action<MouseButton> action) => m_mouseButtonPressed -= action;
+	public void ClearMouseButtonPressedAction() => m_mouseButtonPressed = null;
+	
+	public void BindMouseButtonReleasedAction(Action<MouseButton> action) => m_mouseButtonReleased += action;
+	public void UnbindMouseButtonReleasedAction(Action<MouseButton> action) => m_mouseButtonReleased -= action;
+	public void ClearMouseButtonReleasedAction() => m_mouseButtonReleased = null;
+	
+	public void BindMouseButtonHeldAction(Action<MouseButton> action) => m_mouseButtonHeld += action;
+	public void UnbindMouseButtonHeldAction(Action<MouseButton> action) => m_mouseButtonHeld -= action;
+	public void ClearMouseButtonHeldAction() => m_mouseButtonHeld = null;
 
-	/// <summary>
-	/// If passed true, right click held
-	/// </summary>
-	public void BindMouseButtonHeldAction(Action<bool> action)
-	{
-		m_mouseButtonHeld += action;
-	}
-	public void UnbindMouseButtonHeldAction(Action<bool> action)
-	{
-		m_mouseButtonPressed -= action;
-	}
-	public void ClearMouseButtonHeldAction()
-	{
-		m_mouseButtonHeld = null;
-	}
-
-	public void BindMouseDeltaAction(Action<Vector2> action)
-	{
-		m_mouseDeltaPixel += action;
-	}
-	public void UnbindMouseDeltaAction(Action<Vector2> action)
-	{
-		m_mouseDeltaPixel -= action;
-	}
-	public void ClearMouseDeltaAction()
-	{
-		m_mouseDeltaPixel = null;
-	}
+	public void BindMouseDeltaAction(Action<Vector2> action) => m_mouseDeltaPixel += action;
+	public void UnbindMouseDeltaAction(Action<Vector2> action) => m_mouseDeltaPixel -= action;
+	public void ClearMouseDeltaAction() => m_mouseDeltaPixel = null;
 
 	// ------------------ LOGIC ------------------
 	
-	private Action<bool> m_mouseButtonPressed;
+	private Action<MouseButton> m_mouseButtonPressed;
+	
+	private Action<MouseButton> m_mouseButtonReleased;
 
-	private Action<bool> m_mouseButtonHeld;
+	private Action<MouseButton> m_mouseButtonHeld;
 
 	private Action<Vector2> m_mouseDeltaPixel;
 
@@ -78,7 +42,6 @@ public partial class InputManager : Node
 	public override void _EnterTree()
 	{
 		m_mouseButtonHeld = null;
-		m_mouseButtonPressed = null;
 		m_WASD = null;
 	}
 
@@ -96,56 +59,44 @@ public partial class InputManager : Node
 		
 		if (Input.IsActionJustPressed("LeftClick")) 
 		{
-			m_mouseButtonPressed.Invoke(false);
+			m_mouseButtonPressed.Invoke(MouseButton.Left);
 		}
 
 		if (Input.IsActionJustPressed("RightClick")) 
 		{
-			m_mouseButtonPressed.Invoke(true);
+			m_mouseButtonPressed.Invoke(MouseButton.Right);
 		}
 
+		if (Input.IsActionJustReleased("LeftClick"))
+		{
+			m_mouseButtonReleased.Invoke(MouseButton.Left);
+		}
+
+		if (Input.IsActionJustReleased("RightClick"))
+		{
+			m_mouseButtonReleased.Invoke(MouseButton.Right);
+		}
+		
 		if (Input.IsActionPressed("LeftClick")) 
 		{
-			m_mouseButtonHeld.Invoke(false);
+			m_mouseButtonHeld.Invoke(MouseButton.Left);
 		}
 
 		if (Input.IsActionPressed("RightClick")) 
 		{
-			m_mouseButtonHeld.Invoke(true);
+			m_mouseButtonHeld.Invoke(MouseButton.Right);
 		}
 	}
 
 	public override void _Process(double delta)
 	{
-		Vector2 wasd = Vector2.Zero;
-
-		if (Input.IsActionPressed("Up"))
-		{
-			wasd.Y += 1;
-		}
-		if (Input.IsActionPressed("Down"))
-		{
-			wasd.Y -= 1;
-		}
-		if (Input.IsActionPressed("Left"))
-		{
-			wasd.X -= 1;
-		}
-		if (Input.IsActionPressed("Right"))
-		{
-			wasd.X += 1;
-		}
-
-		if (wasd != Vector2.Zero) 
-		{
-			m_WASD.Invoke(wasd);
-		}
+		Vector2 wasd = Input.GetVector("Left", "Right", "Down", "Up");
+		m_WASD.Invoke(wasd);
 	}
 
 	public override void _ExitTree()
 	{
 		m_mouseButtonHeld = null;
-		m_mouseButtonPressed = null;
 		m_WASD = null;
 	}
 }

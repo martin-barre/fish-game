@@ -9,6 +9,7 @@ public partial class FishingController : Node
 {
     private enum State { Idle, Duel, Carrying }
     
+    [Export] public InputManager InputManager { get; set; }
     [Export] public FishingLine FishingLine { get; set; }
     [Export] public Area3D Water { get; set; }
     [Export] public Area3D DropZone { get; set; }
@@ -26,7 +27,7 @@ public partial class FishingController : Node
     // Limite de la jauge du duel : elle va de -GaugeLimit (la prise domine) à +GaugeLimit (le joueur domine)
     [Export] public float GaugeLimit { get; set; } = 5f;
     
-    // Points de jauge que vaut un clic, pour le joueur (+) comme pour la prise (-)
+    // Points de jauge que vaut un clic
     [Export] public float ClickPower { get; set; } = 0.1f;
     
     // Intensité du shake screen (en mètres)
@@ -34,6 +35,13 @@ public partial class FishingController : Node
     [Export] public float BiteShake { get; set; } = 0.09f;
     [Export] public float DuelShake { get; set; } = 0.09f;
     [Export] public float SellShake { get; set; } = 0.03f;
+    
+    // Déplacement
+    [Export] public float HorizontalSpeed { get; set; } = 5f;
+    [Export] public float VerticalSpeed { get; set; } = 2f;
+    [Export] public float ReleasedVerticalSpeed { get; set; } = 0.7f;
+    [Export] public float MinHeight { get; set; } = 4f;
+    [Export] public float MaxHeight { get; set; } = 10f;
 
     // Argent total
     public int Money { get; private set; }
@@ -41,17 +49,42 @@ public partial class FishingController : Node
     private State _state = State.Idle;
     private float _timer;
     private float _gauge;
-
-    public override void _Ready() => FishingInput.Interacted += OnInteract;
-    public override void _ExitTree() => FishingInput.Interacted -= OnInteract;
-
-    private void OnInteract()
+    
+    private Vector2 _moveInput = Vector2.Zero;
+    private bool _leftClickPressed;
+    
+    
+    public override void _Ready()
     {
+        InputManager.BindWASDAction(OnWASD);
+        InputManager.BindMouseButtonPressedAction(OnMouseButtonPressed);
+        InputManager.BindMouseButtonReleasedAction(OnMouseButtonReleased);
+    }
+    
+    public override void _ExitTree()
+    {
+        InputManager.UnbindWASDAction(OnWASD);
+        InputManager.UnbindMouseButtonPressedAction(OnMouseButtonPressed);
+        InputManager.UnbindMouseButtonReleasedAction(OnMouseButtonReleased);
+    }
+
+    private void OnWASD(Vector2 input) => _moveInput = FishingInput.Move;
+
+    private void OnMouseButtonPressed(MouseButton button)
+    {
+        _leftClickPressed = true;
+        
         if (_state == State.Duel)
         {
             _gauge = Mathf.Min(_gauge + ClickPower, GaugeLimit);
         }
+        else if (_state == State.Carrying && FishingLine.GetPosition().Y >= MaxHeight && _leftClickPressed)
+        {
+            Drop();
+        }
     }
+    
+    private void OnMouseButtonReleased(MouseButton button) => _leftClickPressed = false;
 
     public override void _PhysicsProcess(double delta)
     {
@@ -60,12 +93,7 @@ public partial class FishingController : Node
         {
             case State.Idle: UpdateIdle(dt); break;
             case State.Duel: UpdateDuel(dt); break;
-            case State.Carrying: UpdateCarrying(); break;
-        }
-
-        if (FishingLine.Velocity != Vector3.Zero)
-        {
-            Camera.Shake(MoveShake);
+            case State.Carrying: UpdateCarrying(dt); break;
         }
     }
 
@@ -74,11 +102,19 @@ public partial class FishingController : Node
         _timer = Water.OverlapsBody(FishingLine.Bait) ? _timer + dt : 0f;
         if (_timer < BiteDelay)
         {
+            Vector2 move = _moveInput * HorizontalSpeed;
+            float vertical = (_leftClickPressed ? -VerticalSpeed : ReleasedVerticalSpeed) * VerticalSpeed;
+
+            Vector3 previous = FishingLine.GetPosition();
+            Vector3 next = previous + new Vector3(0, vertical, move.Y) * dt;
+            next.Y = Mathf.Clamp(next.Y, MinHeight, MaxHeight);
+        
+            FishingLine.SetPosition(next);
+            
             return;
         }
 
         FishingLine.Hook(Catch.Create(CatchTable.Pick()));
-        FishingInput.CanMove = false;
         _gauge = 0f;
         _timer = DuelDuration;
         _state = State.Duel;
@@ -89,25 +125,23 @@ public partial class FishingController : Node
     {
         Catch hooked = FishingLine.HookedCatch;
 
-        // The catch "clicks" Tension times per second against the player's clicks (see OnInteract).
-        _gauge = Mathf.Clamp(_gauge - ClickPower * hooked.Data.Tension * dt, -GaugeLimit, GaugeLimit);
-
-        // 0 when the player dominates, 1 when the catch does.
-        float catchAdvantage = (GaugeLimit - _gauge) / (2f * GaugeLimit);
-        Camera.Shake(DuelShake * catchAdvantage);
+        Camera.Shake(DuelShake);
 
         _timer -= dt;
-        if (_timer > 0f)
+        if (_timer > 0f && _gauge < GaugeLimit)
         {
             return;
         }
 
         UnlockLine();
-        if (_gauge > 0f)
+        
+        if (_gauge >= GaugeLimit)
         {
             _state = State.Carrying;
             return;
         }
+        
+        _gauge = Mathf.Clamp(_gauge - ClickPower * hooked.Data.Tension * dt, 0, GaugeLimit);
 
         Catch escaped = FishingLine.Unhook();
         escaped.QueueFree();
@@ -115,19 +149,21 @@ public partial class FishingController : Node
     }
 
     // The catch itself (not the anchor, the rope swings) is released as soon as it enters the drop zone.
-    private void UpdateCarrying()
+    private void UpdateCarrying(float dt)
     {
-        if (DropZone.OverlapsBody(FishingLine.HookedCatch))
-        {
-            Sell();
-        }
+        Vector2 move = _moveInput * HorizontalSpeed;
+
+        Vector3 previous = FishingLine.GetPosition();
+        Vector3 next = previous + new Vector3(0, ReleasedVerticalSpeed, move.Y) * dt;
+        next.Y = Mathf.Clamp(next.Y, MinHeight, MaxHeight);
+        
+        FishingLine.SetPosition(next);
     }
 
-    private void Sell()
+    private void Drop()
     {
         Catch sold = FishingLine.Unhook();
         Money += sold.Data.Value;
-        sold.QueueFree();
         Camera.Shake(SellShake);
         ReturnToIdle();
     }

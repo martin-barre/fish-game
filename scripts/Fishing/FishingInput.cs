@@ -16,25 +16,7 @@ public partial class FishingInput : Node
     public static bool CanMove { get; set; } = true;
 
     // WASD on the horizontal plane: X = right, Y = toward the camera (W = away from it).
-    public static Vector2 Move =>
-        CanMove && Engine.GetProcessFrames() - _moveFrame <= 1 ? _move : Vector2.Zero;
-
-    // Right click held = raise the line, left click held = lower it.
-    public static float LineAxis
-    {
-        get
-        {
-            if (!CanMove)
-            {
-                return 0f;
-            }
-
-            float axis = 0f;
-            if (Godot.Input.IsActionPressed("RightClick")) axis += 1f;
-            if (Godot.Input.IsActionPressed("LeftClick")) axis -= 1f;
-            return axis;
-        }
-    }
+    public static Vector2 Move => CanMove && Engine.GetProcessFrames() - _moveFrame <= 1 ? _move : Vector2.Zero;
 
     private static Vector2 _move;
     private static ulong _moveFrame;
@@ -59,8 +41,8 @@ public partial class FishingInput : Node
             return;
         }
 
-        InputManager.UnindWASDAction(OnWasd);
-        InputManager.UnindMouseButtonPressedAction(OnMouseButtonPressed);
+        InputManager.UnbindWASDAction(OnWasd);
+        InputManager.UnbindMouseButtonPressedAction(OnMouseButtonPressed);
         InputManager.UnbindMouseDeltaAction(OnMouseDelta);
     }
 
@@ -71,11 +53,11 @@ public partial class FishingInput : Node
         _moveFrame = Engine.GetProcessFrames();
     }
 
-    private static void OnMouseButtonPressed(bool rightClick)
+    private static void OnMouseButtonPressed(MouseButton mouseButton)
     {
         // InputManager can report the same click several times in one frame (one per input event).
         ulong frame = Engine.GetProcessFrames();
-        if (rightClick || frame == _lastInteractFrame)
+        if (mouseButton == MouseButton.Right || frame == _lastInteractFrame)
         {
             return;
         }
@@ -84,7 +66,7 @@ public partial class FishingInput : Node
         Interacted?.Invoke();
     }
 
-    private static void OnMouseButtonHeld(bool rightClick) { }
+    private static void OnMouseButtonHeld(MouseButton mouseButton) { }
 
     private static void OnMouseDelta(Vector2 delta) { }
 }

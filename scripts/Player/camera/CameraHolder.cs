@@ -31,9 +31,9 @@ public partial class CameraHolder : Node3D
 
 	private Tween m_yRotationTween;
 	private Tween m_positionTween;
-	public void HandleClickEvent(bool rightClick)
+	public void HandleClickEvent(MouseButton button)
 	{
-		if (rightClick)
+		if (button == MouseButton.Right)
 		{
 			RightClickBehavior();
 			return;
