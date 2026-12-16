@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="fish-game"
-run/main_scene="uid://3kiu3ov4yigu"
+run/main_scene="uid://bp3xh4urxpsgu"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 

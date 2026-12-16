@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://sq5qki6akndg"]
+
+[ext_resource type="Texture2D" uid="uid://wrskjwyd1mfl" path="res://Assets/_Graph/VFXs/T_pixel_bubble.png" id="1_rtroe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dxhsk"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_rtroe")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_al7qv"]
+_data = [Vector2(0, 0.013274431), 0.0, 0.0, 0, 0, Vector2(0.15211268, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_nir3j"]
+curve = SubResource("Curve_al7qv")
+
+[sub_resource type="Gradient" id="Gradient_5l5s3"]
+colors = PackedColorArray(0.8392157, 0.7764706, 0.47058824, 1, 0.64858526, 0.6403187, 0.49981773, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3brue"]
+gradient = SubResource("Gradient_5l5s3")
+
+[sub_resource type="Curve" id="Curve_uin0u"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5066667), -1.5777781, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_g17lb"]
+curve = SubResource("Curve_uin0u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7o2v6"]
+emission_shape_offset = Vector3(0, 0.01, 0)
+emission_shape_scale = Vector3(0.2, 0, 0.2)
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.049999997
+initial_velocity_max = 0.099999994
+gravity = Vector3(0, 0, 0)
+damping_min = 0.010000001
+damping_max = 0.020000001
+scale_min = 0.04
+scale_max = 0.06
+scale_curve = SubResource("CurveTexture_g17lb")
+color_ramp = SubResource("GradientTexture1D_3brue")
+alpha_curve = SubResource("CurveTexture_nir3j")
+turbulence_noise_strength = 0.0
+turbulence_noise_scale = 2.56
+
+[sub_resource type="QuadMesh" id="QuadMesh_64yuw"]
+
+[node name="vfx_garlicsteam" type="Node3D" unique_id=90233721]
+
+[node name="garlicbubble" type="GPUParticles3D" parent="." unique_id=816629913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9136346, 0, 0.42219815)
+material_override = SubResource("StandardMaterial3D_dxhsk")
+amount = 6
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_7o2v6")
+draw_pass_1 = SubResource("QuadMesh_64yuw")
