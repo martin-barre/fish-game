@@ -25,6 +25,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="fish-game"
 
+[fmod]
+
+banks/import/bank_directory="res://banks/Desktop"
+
 [input]
 
 Left={

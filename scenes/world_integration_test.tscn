@@ -677,7 +677,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2)
 
 [node name="msh_wall2" parent="." unique_id=599294914 instance=ExtResource("10_uhs2w")]
-transform = Transform3D(-0.99999994, 0, 0, 0, 1, 0, 0, 0, -0.99999994, -1.753, 0, 0)
+transform = Transform3D(-0.99999994, 0, 0, 0, 1, 0, 0, 0, -0.99999994, -2, 0, 0)
 
 [editable path="CameraTest2"]
 [editable path="CameraTest"]
