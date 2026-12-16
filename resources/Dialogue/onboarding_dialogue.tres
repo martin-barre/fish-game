@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="DialogueSequence" format=3 uid="uid://br0bue5i6b143"]
+[gd_resource type="Resource" format=3 uid="uid://br0bue5i6b143"]
 
 [ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="1_dline"]
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="2_dseq"]
@@ -51,4 +51,4 @@ TriggerKnock = true
 [resource]
 script = ExtResource("2_dseq")
 Id = "onboarding"
-Lines = Array[ExtResource("1_dline")]([SubResource("Resource_ob0"), SubResource("Resource_ob1"), SubResource("Resource_j7ex8"), SubResource("Resource_ob2"), SubResource("Resource_5pajh"), SubResource("Resource_ob3"), SubResource("Resource_ob4"), SubResource("Resource_ob5")])
+Lines = [SubResource("Resource_ob0"), SubResource("Resource_ob1"), SubResource("Resource_j7ex8"), SubResource("Resource_ob2"), SubResource("Resource_5pajh"), SubResource("Resource_ob3"), SubResource("Resource_ob4"), SubResource("Resource_ob5")]

@@ -4,22 +4,31 @@
 [ext_resource type="Texture2D" uid="uid://dy4jgkywbd6yp" path="res://_Art/texture/texture_01.png" id="2_qixtg"]
 [ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://_Art/materials/M_RedGrid.tres" id="3_nt65e"]
 [ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://_Art/texture/pixelarteffect.gdshader" id="4_bhmdk"]
+[ext_resource type="PackedScene" uid="uid://dvojcrm7yb7e7" path="res://_Art/mesh/msh_chair.fbx" id="5_rqnht"]
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="5_s5y6v"]
 [ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/FishingController.cs" id="6_407ns"]
+[ext_resource type="PackedScene" uid="uid://b75routw5ecpw" path="res://_Art/mesh/msh_right-handle.fbx" id="6_srvxn"]
+[ext_resource type="PackedScene" uid="uid://dbac4e8k166mm" path="res://_Art/mesh/msh_left-handle.fbx" id="7_sqtar"]
 [ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="7_w3w6i"]
+[ext_resource type="PackedScene" uid="uid://dhykru3qg6hp1" path="res://_Art/mesh/props/msh_screen_02.fbx" id="8_67d6o"]
 [ext_resource type="PackedScene" uid="uid://u18iiqf56alp" path="res://prefabs/fishing_line.tscn" id="8_pv71h"]
+[ext_resource type="PackedScene" uid="uid://ckmj67xiv6xi0" path="res://_Art/mesh/props/msh_screen_01.fbx" id="9_5vu4g"]
 [ext_resource type="PackedScene" path="res://prefabs/ui/money_screen.tscn" id="9_m6b5a"]
 [ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://prefabs/ui/duel_gauge_screen.tscn" id="10_mesn4"]
+[ext_resource type="PackedScene" uid="uid://qsxxbx2rad2l" path="res://_Art/mesh/props/msh_pipe-tiny-curve.fbx" id="10_s6y8e"]
 [ext_resource type="PackedScene" uid="uid://04hady7arkk3" path="res://prefabs/fishing_leds.tscn" id="11_525vb"]
+[ext_resource type="PackedScene" uid="uid://bxsk71644exba" path="res://_Art/mesh/props/msh_pipe-tiny.fbx" id="11_s1tv7"]
 [ext_resource type="PackedScene" uid="uid://dlemuusgy345h" path="res://_Art/mesh/msh_machine-arm.fbx" id="12_qixtg"]
 [ext_resource type="Script" uid="uid://buh1bytyg6n2j" path="res://scripts/Dialogue/DialogueDoor.cs" id="13_mesn4"]
+[ext_resource type="Script" uid="uid://bvvtshekhydad" path="res://scripts/Common/LightFlicking.gd" id="14_25e7j"]
 [ext_resource type="Script" uid="uid://cx0c7pe0njph3" path="res://scripts/Dialogue/DialogueBox.cs" id="14_525vb"]
 [ext_resource type="Script" uid="uid://dg0n57dmx62xt" path="res://scripts/Dialogue/DialogueController.cs" id="15_25e7j"]
-[ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="16_t4x03"]
+[ext_resource type="Shader" uid="uid://b7dbhyr26vny8" path="res://_Art/texture/seaeffect.gdshader" id="15_t4x03"]
 [ext_resource type="Resource" uid="uid://br0bue5i6b143" path="res://resources/Dialogue/onboarding_dialogue.tres" id="17_ucu43"]
 [ext_resource type="Resource" uid="uid://xp4p6k1fpj2f" path="res://resources/Dialogue/first_horror_dialogue.tres" id="18_cuhxg"]
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
+[ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_28f34"]
 shader = ExtResource("4_bhmdk")
@@ -194,6 +203,54 @@ _data = {
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_37dvx"]
 size = Vector3(1.6, 2.2, 0.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vrqbj"]
+shader = ExtResource("4_bhmdk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_gm2mb"]
+size = Vector2(1280, 720)
+center_offset = Vector3(640, 360, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q53c7"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jhs7r"]
+noise = SubResource("FastNoiseLite_q53c7")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a1hch"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_28f34"]
+noise = SubResource("FastNoiseLite_a1hch")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ltp5q"]
+render_priority = 0
+shader = ExtResource("15_t4x03")
+shader_parameter/primary_color = Color(0, 0, 0.42745098, 1)
+shader_parameter/roughness = 0.05
+shader_parameter/normalmap_a = SubResource("NoiseTexture2D_jhs7r")
+shader_parameter/normalmap_b = SubResource("NoiseTexture2D_28f34")
+shader_parameter/normalmap_a_strength = 1.08
+shader_parameter/normalmap_b_strength = -0.27
+shader_parameter/movement_direction = Vector2(0.16, 0.25)
+shader_parameter/movement_strength = 0.02
+shader_parameter/uv_scale = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3v6uj"]
+material = SubResource("ShaderMaterial_ltp5q")
+size = Vector2(38.05, 47.98)
+
+[sub_resource type="Environment" id="Environment_rqnht"]
+fog_enabled = true
+fog_light_color = Color(0.38431373, 0.5058824, 0.69803923, 1)
+fog_light_energy = 0.02
+fog_density = 0.1
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_gi_inject = 0.47
+volumetric_fog_length = 17.45
+volumetric_fog_sky_affect = 0.217
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p5dy6"]
 shader = ExtResource("4_bhmdk")
@@ -428,7 +485,48 @@ _data = {
 &"typewrite": SubResource("Animation_typewrite")
 }
 
+[sub_resource type="BoxMesh" id="BoxMesh_t4x03"]
+
 [node name="Gameplay" type="Node3D" unique_id=1060376364]
+
+[node name="Meshes" type="Node" parent="." unique_id=625311319]
+
+[node name="Screens" type="Node" parent="Meshes" unique_id=1945547029]
+
+[node name="msh_screen_02" parent="Meshes/Screens" unique_id=111470377 instance=ExtResource("8_67d6o")]
+transform = Transform3D(0.5880128, 0.86552405, -1.7562777, 0.009207236, 1.8325244, 0.9061831, 1.9579476, -0.26855233, 0.5231856, 0.876691, -0.50296736, -0.4440089)
+
+[node name="msh_screen_01" parent="Meshes/Screens" unique_id=1814795031 instance=ExtResource("9_5vu4g")]
+transform = Transform3D(1.3528084, -0.44845745, -1.6147032, 0.006168833, 2.076481, -0.57154024, 1.6758118, 0.35437602, 1.3055819, 0.6177786, -0.18217465, -1.480675)
+
+[node name="Pipes" type="Node" parent="Meshes" unique_id=896650357]
+
+[node name="msh_pipe-tiny-curve" parent="Meshes/Pipes" unique_id=402137758 instance=ExtResource("10_s6y8e")]
+transform = Transform3D(2.8933449, 0, -2.8933449, 0, 4.0918074, 0, 2.8933449, 0, 2.8933449, 1.1147331, 1.14253, 1.8492246)
+
+[node name="msh_pipe-tiny" parent="Meshes/Pipes" unique_id=1640777885 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, -1.953169, 1.990698)
+
+[node name="msh_pipe-tiny2" parent="Meshes/Pipes" unique_id=852938655 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, -1.1792443, 1.990698)
+
+[node name="msh_pipe-tiny3" parent="Meshes/Pipes" unique_id=681412574 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, -0.40531957, 1.990698)
+
+[node name="msh_pipe-tiny4" parent="Meshes/Pipes" unique_id=908709686 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, 0.3686051, 1.990698)
+
+[node name="msh_pipe-tiny5" parent="Meshes/Pipes" unique_id=884540877 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 1.4642185, 1.68591, -1.3789208)
+
+[node name="msh_pipe-tiny6" parent="Meshes/Pipes" unique_id=974057550 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 0.6902939, 1.68591, -1.3789208)
+
+[node name="msh_pipe-tiny7" parent="Meshes/Pipes" unique_id=2023489538 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, -0.08363086, 1.6859099, -1.3789208)
+
+[node name="msh_pipe-tiny8" parent="Meshes/Pipes" unique_id=1376664235 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, -0.8575555, 1.6859099, -1.3789208)
 
 [node name="PixelShader" type="MeshInstance2D" parent="." unique_id=1556991201]
 texture_filter = 1
@@ -447,11 +545,6 @@ light_specular = 10.18
 spot_range = 12.674
 spot_attenuation = 1.24
 spot_angle = 28.29
-
-[node name="Light_Center" type="OmniLight3D" parent="Room" unique_id=965253556]
-transform = Transform3D(0.14285715, 0, 0, 0, 0.14285715, 0, 0, 0, 0.14285715, -0.0032338975, 0.049272787, 1.3304609e-10)
-light_color = Color(0.9530961, 0.7766788, 0.533537, 1)
-light_energy = 3.5
 
 [node name="Roof" type="CSGMesh3D" parent="Room" unique_id=665144806]
 transform = Transform3D(-1.6018201e-07, 0, -0.92125416, 0, 0.035839945, 0, 0.9831902, 0, -1.5009135e-07, 0.021734776, 0.29884893, 0.16303271)
@@ -475,12 +568,14 @@ material = ExtResource("3_nt65e")
 
 [node name="Screen_1" type="CSGMesh3D" parent="Room" unique_id=206925476]
 transform = Transform3D(-0.015821837, -0.021874798, -0.087738834, -0.0054916763, 0.11134402, 0.0029426995, 0.012729462, 0.02084657, -0.107783765, 0.12942354, 0.005229703, -0.1646342)
+visible = false
 material_override = SubResource("StandardMaterial3D_cuhxg")
 mesh = SubResource("BoxMesh_ucu43")
 material = SubResource("StandardMaterial3D_vrqbj")
 
 [node name="Screen_2" type="CSGMesh3D" parent="Room" unique_id=1106711013]
 transform = Transform3D(-0.016429735, 0.029030796, -0.03195856, 0.006700686, 0.07899622, -0.0061849165, 0.0042283367, -0.012383257, -0.11437771, 0.16302308, -0.061485786, -0.0376981)
+visible = false
 mesh = SubResource("BoxMesh_ucu43")
 material = SubResource("StandardMaterial3D_vrqbj")
 
@@ -627,6 +722,18 @@ m_inputManager = NodePath("../InputManager")
 [node name="CameraHolder" parent="CameraSystem" index="1" unique_id=1369929120]
 m_roomDistance = 0.4
 
+[node name="msh_chair" parent="CameraSystem/CameraHolder" index="0" unique_id=1793145831 instance=ExtResource("5_rqnht")]
+transform = Transform3D(1.7040946, 0, 0, 0, 1.7040946, 0, 0, 0, 1.7040946, -0.0026483834, -1.905513, 0.20818287)
+
+[node name="msh_right-handle" parent="CameraSystem/CameraHolder" index="1" unique_id=327732055 instance=ExtResource("6_srvxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334369, -0.7611687, -0.32811517)
+
+[node name="msh_left-handle" parent="CameraSystem/CameraHolder" index="2" unique_id=698973067 instance=ExtResource("7_sqtar")]
+transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.5610708, -0.7467265, -0.40952826)
+
+[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="0" unique_id=1944928239]
+transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
+
 [node name="CollisionShape3D" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="0" unique_id=118590072]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.656613e-08, 0, 1.0554652)
 
@@ -642,7 +749,8 @@ light_energy = 0.3
 visible = false
 
 [node name="Shop" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="2" unique_id=42448130]
-transform = Transform3D(-0.23550923, 0, -1.7484555e-07, 0, 0.26367235, 0, 4.1177742e-08, 0, -1, -0.011367931, -0.020587713, 0.8976157)
+transform = Transform3D(-0.60289925, 0, -4.4760128e-07, 0, 0.67499626, 0, 1.0541425e-07, 0, -2.559981, -0.011367917, -0.020587713, 1.1455307)
+m_debugStartMoney = 0
 
 [node name="MeshInstance3D" parent="CameraSystem/Area3D" parent_id_path=PackedInt32Array(692509052, 22244694) index="1" unique_id=598735186]
 visible = false
@@ -672,7 +780,6 @@ FocusArea = NodePath("../CameraSystem/Area3D")
 
 [node name="FishingLine" parent="." unique_id=2097421638 instance=ExtResource("8_pv71h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2.9999998)
-RopeLength = 1.605
 
 [node name="ControlsMemo" type="Node3D" parent="." unique_id=970269757]
 transform = Transform3D(0.09062448, 0.0022670918, -0.99588263, -0.024997396, 0.9996875, 0, 0.9955714, 0.024894474, 0.09065281, 1.41577, 0.17263758, 0.39487344)
@@ -709,7 +816,7 @@ line_spacing = 10.0
 shape = SubResource("BoxShape3D_t4x03")
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=274955689]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.5, -8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.569376, -8)
 mesh = SubResource("BoxMesh_rqnht")
 
 [node name="Box" type="MeshInstance3D" parent="." unique_id=1676216281]
@@ -727,11 +834,11 @@ texture = SubResource("ViewportTexture_cuhxg")
 FishingController = NodePath("../FishingController")
 
 [node name="FishingLeds" parent="." unique_id=922655476 node_paths=PackedStringArray("FishingController") instance=ExtResource("11_525vb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -6.0859118)
 FishingController = NodePath("../FishingController")
 
 [node name="msh_machine-arm" parent="." unique_id=2019405170 instance=ExtResource("12_qixtg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -7.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.185911)
 
 [node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
@@ -807,6 +914,45 @@ shape = SubResource("BoxShape3D_37dvx")
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
 layer = 2
 
+[node name="Ambiance_Process" type="Node" parent="PostProcessLayer" unique_id=1676495561]
+
+[node name="Lights" type="Node" parent="PostProcessLayer/Ambiance_Process" unique_id=625213580]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=1245496697]
+transform = Transform3D(0.9759149, 0.2073397, -0.06782609, 0.19602606, -0.6970392, 0.6897175, 0.095728375, -0.68640125, -0.72089493, 3.640458, 0, -18.008297)
+light_color = Color(0.59415144, 0.70900977, 0.9569569, 1)
+light_energy = 0.75
+
+[node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+light_energy = 2.25
+omni_attenuation = -0.19
+script = ExtResource("14_25e7j")
+base_energy = 2.25
+bulb_intensity_range = 0.088
+bulb_flicker_chance = 0.175
+
+[node name="Light_Grue_1" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=183735764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3434975, 0.8380593, -8.094212)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+
+[node name="Light_Grue_2" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=1286795104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2685733, 0.8380593, -8.094212)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+
+[node name="PixelArt_Effect" type="MeshInstance2D" parent="PostProcessLayer/Ambiance_Process" unique_id=401398532]
+texture_filter = 1
+material = SubResource("ShaderMaterial_vrqbj")
+mesh = SubResource("QuadMesh_gm2mb")
+
+[node name="Sea" type="MeshInstance3D" parent="PostProcessLayer/Ambiance_Process" unique_id=261308619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2539332, -11.934755)
+mesh = SubResource("PlaneMesh_3v6uj")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="PostProcessLayer/Ambiance_Process" unique_id=1645415786]
+environment = SubResource("Environment_rqnht")
+
 [node name="MeshInstance2D" type="MeshInstance2D" parent="PostProcessLayer" unique_id=1869786606]
 material = SubResource("ShaderMaterial_p5dy6")
 mesh = SubResource("QuadMesh_o7tkd")
@@ -822,7 +968,7 @@ InteractionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
 InputManager = NodePath("../../InputManager")
 Door = NodePath("../../DoorDialogueRig")
 DialogueBox = NodePath("..")
-Sequences = Array[ExtResource("16_t4x03")]([ExtResource("17_ucu43"), ExtResource("18_cuhxg")])
+Sequences = [ExtResource("17_ucu43"), ExtResource("18_cuhxg")]
 CameraShakePlayer = NodePath("CameraShakePlayer")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")
@@ -905,5 +1051,23 @@ color = Color(0, 0, 0, 1)
 [node name="IntroFadePlayer" type="AnimationPlayer" parent="DialogueUI" unique_id=1776768167]
 libraries/ = SubResource("AnimationLibrary_ww381")
 autoplay = &"intro_fade_in"
+
+[node name="Center2" type="CSGMesh3D" parent="." unique_id=1588023681]
+transform = Transform3D(-1.0766757e-07, 0, -0.5354177, 0, 0.083136655, 0, 0.6608586, 0, -8.7230674e-08, -0.022242576, 1.9394, 0.011551619)
+material_override = ExtResource("22_25e7j")
+mesh = SubResource("BoxMesh_t4x03")
+material = ExtResource("22_25e7j")
+
+[node name="Center3" type="CSGMesh3D" parent="." unique_id=1912564064]
+transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, -1.281739, 1.5881116, -8.025705)
+material_override = ExtResource("22_25e7j")
+mesh = SubResource("BoxMesh_t4x03")
+material = ExtResource("22_25e7j")
+
+[node name="Center4" type="CSGMesh3D" parent="." unique_id=2090087518]
+transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, 1.2710202, 1.5655997, -8.025705)
+material_override = ExtResource("22_25e7j")
+mesh = SubResource("BoxMesh_t4x03")
+material = ExtResource("22_25e7j")
 
 [editable path="CameraSystem"]
