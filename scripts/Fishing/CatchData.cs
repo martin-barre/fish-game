@@ -14,7 +14,7 @@ public partial class CatchData : Resource
     // Force de la prise pendant le duel : elle "clique" Tension fois par seconde contre le joueur
     [Export] public float Tension { get; set; } = 1f;
     
-    // Argent rapporté quand la prise est déposée dans la DropZone
+    // Score rapporté quand la prise lâchée touche la boîte
     [Export] public int Value { get; set; } = 10;
 
     // TODO - Change Placeholder

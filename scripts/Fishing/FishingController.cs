@@ -3,82 +3,121 @@ using Godot;
 
 namespace FishGame.Fishing;
 
-// Fishing controller
-// bait in the water -> a catch bites -> click duel -> bring it to the drop zone -> money
+// Boucle de pêche : appât dans l'eau -> une prise mord -> duel de clics -> on lâche la prise au-dessus de la boîte -> score.
+// La canne se déplace sur l'axe Z (W/S) pendant les trois phases. Aucune physique Godot :
+// l'eau et la boîte sont des zones définies par la boîte englobante de leur mesh.
 public partial class FishingController : Node
 {
     private enum State { Idle, Duel, Carrying }
-    
+
+    [Export] public InputManager InputManager { get; set; }
     [Export] public FishingLine FishingLine { get; set; }
-    [Export] public Area3D Water { get; set; }
-    [Export] public Area3D DropZone { get; set; }
+    [Export] public MeshInstance3D Water { get; set; }
+    [Export] public MeshInstance3D Box { get; set; }
     [Export] public CatchTable CatchTable { get; set; }
     [Export] public ShakeCamera Camera { get; set; }
 
-    // ---------- Réglages du gameplay ----------
-
-    // Temps (en secondes) que l'appât doit passer dans l'eau avant qu'une prise morde
+    // Temps (s) que l'appât doit passer dans l'eau avant qu'une prise morde
     [Export] public float BiteDelay { get; set; } = 5f;
-    
-    // Durée (en secondes) du duel de clics
+
+    // Durée (s) du duel : la jauge doit atteindre GaugeLimit avant la fin, sinon la prise s'échappe
     [Export] public float DuelDuration { get; set; } = 5f;
-    
-    // Limite de la jauge du duel : elle va de -GaugeLimit (la prise domine) à +GaugeLimit (le joueur domine)
-    [Export] public float GaugeLimit { get; set; } = 5f;
-    
-    // Points de jauge que vaut un clic, pour le joueur (+) comme pour la prise (-)
+    [Export] public float GaugeLimit { get; set; } = 1f;
+
+    // Jauge gagnée par clic ; la prise en retire ClickPower * Tension par seconde
     [Export] public float ClickPower { get; set; } = 0.1f;
-    
-    // Intensité du shake screen (en mètres)
-    [Export] public float MoveShake { get; set; } = 0.015f;
+
+    // Intensité du shake (m)
     [Export] public float BiteShake { get; set; } = 0.09f;
     [Export] public float DuelShake { get; set; } = 0.09f;
-    [Export] public float SellShake { get; set; } = 0.03f;
+    [Export] public float ScoreShake { get; set; } = 0.03f;
 
-    // Argent total
-    public int Money { get; private set; }
+    // Déplacement de la canne (m/s)
+    [Export] public float HorizontalSpeed { get; set; } = 5f;
+    [Export] public float DescendSpeed { get; set; } = 4f;
+    [Export] public float RiseSpeed { get; set; } = 1.4f;
+    [Export] public float MinHeight { get; set; } = 4f;
+    [Export] public float MaxHeight { get; set; } = 10f;
+
+    // Chute d'une prise lâchée (m/s²)
+    [Export] public float Gravity { get; set; } = 9.8f;
+
+    public int Score { get; private set; }
 
     private State _state = State.Idle;
     private float _timer;
     private float _gauge;
+    private Vector2 _moveInput;
+    private bool _clickHeld;
 
-    public override void _Ready() => FishingInput.Interacted += OnInteract;
-    public override void _ExitTree() => FishingInput.Interacted -= OnInteract;
+    private Catch _falling;
+    private float _fallSpeed;
 
-    private void OnInteract()
+    public override void _Ready()
     {
-        if (_state == State.Duel)
-        {
-            _gauge = Mathf.Min(_gauge + ClickPower, GaugeLimit);
-        }
+        InputManager.BindWASDAction(OnWASD);
+        InputManager.BindMouseButtonPressedAction(OnMouseButtonPressed);
+        InputManager.BindMouseButtonReleasedAction(OnMouseButtonReleased);
     }
 
-    public override void _PhysicsProcess(double delta)
+    public override void _ExitTree()
+    {
+        InputManager.UnbindWASDAction(OnWASD);
+        InputManager.UnbindMouseButtonPressedAction(OnMouseButtonPressed);
+        InputManager.UnbindMouseButtonReleasedAction(OnMouseButtonReleased);
+    }
+
+    private void OnWASD(Vector2 input) => _moveInput = input;
+
+    private void OnMouseButtonPressed(MouseButton button)
+    {
+        if (button != MouseButton.Left) return;
+        _clickHeld = true;
+
+        if (_state == State.Duel) _gauge += ClickPower;
+        else if (_state == State.Carrying && FishingLine.Anchor.GlobalPosition.Y >= MaxHeight) Release();
+    }
+
+    private void OnMouseButtonReleased(MouseButton button)
+    {
+        if (button == MouseButton.Left) _clickHeld = false;
+    }
+
+    public override void _Process(double delta)
     {
         float dt = (float)delta;
         switch (_state)
         {
-            case State.Idle: UpdateIdle(dt); break;
-            case State.Duel: UpdateDuel(dt); break;
-            case State.Carrying: UpdateCarrying(); break;
+            case State.Idle:
+                MoveLine(_clickHeld ? -DescendSpeed : RiseSpeed, dt);
+                UpdateIdle(dt);
+                break;
+            case State.Duel:
+                MoveLine(0f, dt);
+                UpdateDuel(dt);
+                break;
+            case State.Carrying:
+                MoveLine(RiseSpeed, dt);
+                break;
         }
 
-        if (FishingLine.Velocity != Vector3.Zero)
-        {
-            Camera.Shake(MoveShake);
-        }
+        UpdateFalling(dt);
+    }
+
+    // W/S : la canne avance/recule sur l'axe Z uniquement
+    private void MoveLine(float verticalSpeed, float dt)
+    {
+        Vector3 next = FishingLine.Anchor.GlobalPosition + new Vector3(0f, verticalSpeed, -_moveInput.Y * HorizontalSpeed) * dt;
+        next.Y = Mathf.Clamp(next.Y, MinHeight, MaxHeight);
+        FishingLine.Anchor.GlobalPosition = next;
     }
 
     private void UpdateIdle(float dt)
     {
-        _timer = Water.OverlapsBody(FishingLine.Bait) ? _timer + dt : 0f;
-        if (_timer < BiteDelay)
-        {
-            return;
-        }
+        _timer = Contains(Water, FishingLine.Bait.GlobalPosition) ? _timer + dt : 0f;
+        if (_timer < BiteDelay) return;
 
         FishingLine.Hook(Catch.Create(CatchTable.Pick()));
-        FishingInput.CanMove = false;
         _gauge = 0f;
         _timer = DuelDuration;
         _state = State.Duel;
@@ -87,56 +126,63 @@ public partial class FishingController : Node
 
     private void UpdateDuel(float dt)
     {
-        Catch hooked = FishingLine.HookedCatch;
-
-        // The catch "clicks" Tension times per second against the player's clicks (see OnInteract).
-        _gauge = Mathf.Clamp(_gauge - ClickPower * hooked.Data.Tension * dt, -GaugeLimit, GaugeLimit);
-
-        // 0 when the player dominates, 1 when the catch does.
-        float catchAdvantage = (GaugeLimit - _gauge) / (2f * GaugeLimit);
-        Camera.Shake(DuelShake * catchAdvantage);
-
+        Camera.Shake(DuelShake);
+        _gauge = Mathf.Max(_gauge - ClickPower * FishingLine.HookedCatch.Data.Tension * dt, 0f);
         _timer -= dt;
-        if (_timer > 0f)
-        {
-            return;
-        }
 
-        UnlockLine();
-        if (_gauge > 0f)
+        if (_gauge >= GaugeLimit)
         {
             _state = State.Carrying;
+        }
+        else if (_timer <= 0f)
+        {
+            FishingLine.Unhook().QueueFree();
+            ResetToIdle();
+        }
+    }
+
+    private void Release()
+    {
+        _falling = FishingLine.Unhook();
+        _fallSpeed = 0f;
+        ResetToIdle();
+    }
+
+    // La prise lâchée tombe : si elle touche la boîte elle rapporte son score, sinon elle reste au sol.
+    private void UpdateFalling(float dt)
+    {
+        if (_falling == null) return;
+
+        _fallSpeed += Gravity * dt;
+        Vector3 position = _falling.GlobalPosition + Vector3.Down * _fallSpeed * dt;
+
+        if (Contains(Box, position))
+        {
+            Score += _falling.Data.Value;
+            _falling.QueueFree();
+            _falling = null;
+            Camera.Shake(ScoreShake);
             return;
         }
 
-        Catch escaped = FishingLine.Unhook();
-        escaped.QueueFree();
-        ReturnToIdle();
-    }
-
-    // The catch itself (not the anchor, the rope swings) is released as soon as it enters the drop zone.
-    private void UpdateCarrying()
-    {
-        if (DropZone.OverlapsBody(FishingLine.HookedCatch))
+        float ground = _falling.Data.Size / 2f;
+        if (position.Y <= ground)
         {
-            Sell();
+            position.Y = ground;
+            _falling.GlobalPosition = position;
+            _falling = null;
+            return;
         }
+
+        _falling.GlobalPosition = position;
     }
 
-    private void Sell()
-    {
-        Catch sold = FishingLine.Unhook();
-        Money += sold.Data.Value;
-        sold.QueueFree();
-        Camera.Shake(SellShake);
-        ReturnToIdle();
-    }
+    private static bool Contains(MeshInstance3D zone, Vector3 point) =>
+        (zone.GlobalTransform * zone.GetAabb()).HasPoint(point);
 
-    private void ReturnToIdle()
+    private void ResetToIdle()
     {
         _timer = 0f;
         _state = State.Idle;
     }
-
-    private static void UnlockLine() => FishingInput.CanMove = true;
 }
