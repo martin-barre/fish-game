@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://dw6jpk1jeomna"]
 
+[ext_resource type="Texture2D" uid="uid://b4wmieu3m2tqv" path="res://_Art/ui/icone_vitesse_grue.png" id="1_1q01k"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
-[ext_resource type="Texture2D" uid="uid://di041v1var2u" path="res://_Art/ui/icone puissance grue.png" id="3_icon"]
 
 [sub_resource type="Resource" id="Resource_stat"]
 script = ExtResource("2_stat")
@@ -15,4 +15,4 @@ Name = "Crane Speed 2"
 Cost = 5000
 Stat = SubResource("Resource_stat")
 Value = 4.0
-LogoImage = ExtResource("3_icon")
+LogoImage = ExtResource("1_1q01k")
