@@ -1,4 +1,4 @@
-[gd_resource type="Resource" format=3 uid="uid://xp4p6k1fpj2f"]
+[gd_resource type="Resource" script_class="DialogueSequence" format=3 uid="uid://xp4p6k1fpj2f"]
 
 [ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="1_dline"]
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="2_dseq"]
@@ -34,4 +34,4 @@ TriggerKnock = true
 [resource]
 script = ExtResource("2_dseq")
 Id = "first_horror_fish"
-Lines = [SubResource("Resource_line0"), SubResource("Resource_line1"), SubResource("Resource_line2"), SubResource("Resource_line3"), SubResource("Resource_line4")]
+Lines = Array[ExtResource("1_dline")]([SubResource("Resource_line0"), SubResource("Resource_line1"), SubResource("Resource_line2"), SubResource("Resource_line3"), SubResource("Resource_line4")])
