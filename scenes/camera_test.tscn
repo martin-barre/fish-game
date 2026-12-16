@@ -3,28 +3,30 @@
 [ext_resource type="Script" uid="uid://tkirqt8sl477" path="res://scripts/Player/Player.cs" id="1_6hmdl"]
 [ext_resource type="Script" uid="uid://bqdvot3pef46d" path="res://scripts/Player/camera/CameraHolder.cs" id="1_eych3"]
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="3_3pev5"]
+[ext_resource type="PackedScene" uid="uid://47eotaqxtgfl" path="res://scenes/Shop.tscn" id="3_br5go"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6hmdl"]
 data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_fcenb"]
 
-[node name="CameraTest" type="Node3D" unique_id=692509052 node_paths=PackedStringArray("m_cameraHolder", "m_inputManager")]
+[node name="CameraTest" type="Node3D" unique_id=692509052 node_paths=PackedStringArray("m_cameraHolder", "m_inputManager", "m_shop")]
 script = ExtResource("1_6hmdl")
-m_roomFOV = 60.0
-m_cockpitFOV = 80.0
 m_cameraHolder = NodePath("CameraHolder")
 m_inputManager = NodePath("Node")
+m_roomFOV = 60.0
+m_cockpitFOV = 80.0
+m_shop = NodePath("Area3D2/Shop")
 
 [node name="Origin" type="Node3D" parent="." unique_id=149095974]
 
 [node name="CameraHolder" type="Node3D" parent="." unique_id=1369929120 node_paths=PackedStringArray("m_cameraNode", "m_interactionRay", "m_originalPosition")]
 script = ExtResource("1_eych3")
-m_cameraSensitivity = 0.2
-m_roomDistance = 0.5
 m_cameraNode = NodePath("Camera3D")
+m_cameraSensitivity = 0.2
 m_interactionRay = NodePath("Camera3D/RayCast3D")
 m_originalPosition = NodePath("../Origin")
+m_roomDistance = 0.5
 
 [node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1018311519]
 near = 0.001
@@ -40,7 +42,7 @@ debug_shape_custom_color = Color(1, 0, 0, 0.32941177)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.16052333, 0, 0.023343503)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=118590072]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.9115548e-08, 0, -0.88958156)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.3527613e-08, 0, -0.7668873)
 shape = SubResource("ConcavePolygonShape3D_6hmdl")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D2" unique_id=512650263]
@@ -56,6 +58,11 @@ mesh = SubResource("PlaneMesh_fcenb")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Area3D2/MeshInstance3D/MeshInstance3D" unique_id=1986236400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63583916, 0)
+
+[node name="Shop" parent="Area3D2" unique_id=42448130 node_paths=PackedStringArray("m_interactionRay") instance=ExtResource("3_br5go")]
+transform = Transform3D(0.23550923, 0, 8.742278e-08, 0, 0.26367235, 0, -2.0588871e-08, 0, 1, -0.011368001, -0.020587713, -0.5995766)
+m_interactionRay = NodePath("../../CameraHolder/Camera3D/RayCast3D")
+m_debugStartMoney = 1000000000
 
 [node name="Area3D" type="Area3D" parent="." unique_id=22244694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15846351)
@@ -77,6 +84,8 @@ mesh = SubResource("PlaneMesh_fcenb")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Area3D/MeshInstance3D/MeshInstance3D" unique_id=1916098768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63583916, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Area3D" unique_id=411914972]
 
 [node name="Node" type="Node" parent="." unique_id=2073893493]
 script = ExtResource("3_3pev5")

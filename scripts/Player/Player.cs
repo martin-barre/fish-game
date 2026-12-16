@@ -8,6 +8,9 @@ public partial class Player : Node
 	[Export] private InputManager m_inputManager;
 	[Export] private float m_roomFOV;
 	[Export] private float m_cockpitFOV;
+	[Export] private Shop m_shop;
+
+	public PlayerStats Stats { get; } = new PlayerStats();
 
 	private PlayerState m_currentPlayerState = PlayerState.Cockpit;
 
@@ -15,6 +18,7 @@ public partial class Player : Node
 	{
 		BindEvents();
 		m_cameraHolder.Init();
+		m_shop?.Init(Stats);
 	}
 
 	public override void _Process(double delta) 

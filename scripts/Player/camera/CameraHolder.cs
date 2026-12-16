@@ -10,6 +10,7 @@ public partial class CameraHolder : Node3D
 	// holder movement
 	[Export] private Node3D m_originalPosition;
 	[Export] private float m_roomDistance;
+	[Export] private float m_roomLookAngle = 20f;
 
 
 	private BVCamera m_currentCamera;
@@ -87,7 +88,7 @@ public partial class CameraHolder : Node3D
 			m_yRotationTween.TweenProperty(this, "rotation:y", targetYaw, 1f);
 			m_positionTween.TweenProperty(this, "position", Position + lookDir * m_roomDistance, 1f);
 			
-			m_currentCamera = new RoomCamera(m_cameraNode, GetTree());
+			m_currentCamera = new RoomCamera(m_cameraNode, GetTree(), m_roomLookAngle);
 		}
 	}
 
