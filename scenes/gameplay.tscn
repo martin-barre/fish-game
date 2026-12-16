@@ -29,7 +29,7 @@
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
 [ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
-[ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="25_3v6uj"]
+[ext_resource type="FmodBank" uid="uid://ckxm5uj01x04g" path="res://banks/Desktop/Master.bank" id="30_3v6uj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_28f34"]
 shader = ExtResource("4_bhmdk")
@@ -765,11 +765,11 @@ script = ExtResource("5_s5y6v")
 
 [node name="FishingController" type="Node" parent="." unique_id=941801149 node_paths=PackedStringArray("InputManager", "FishingLine", "Water", "Box", "CameraShake", "Player", "FocusArea")]
 script = ExtResource("6_407ns")
+CatchTable = ExtResource("7_w3w6i")
 InputManager = NodePath("../InputManager")
 FishingLine = NodePath("../FishingLine")
 Water = NodePath("../WaterArea")
 Box = NodePath("../Box")
-CatchTable = ExtResource("7_w3w6i")
 CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
 Player = NodePath("../CameraSystem")
 FocusArea = NodePath("../CameraSystem/Area3D")
@@ -963,11 +963,11 @@ TypewriterPlayer = NodePath("TypewriterPlayer")
 
 [node name="DialogueController" type="Node" parent="DialogueUI" unique_id=1777541025 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueBox", "CameraShakePlayer", "ClickTimer", "CooldownTimer", "ExitTimer")]
 script = ExtResource("15_25e7j")
+Sequences = [ExtResource("17_ucu43"), ExtResource("18_cuhxg")]
 InteractionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
 InputManager = NodePath("../../InputManager")
 Door = NodePath("../../DoorDialogueRig")
 DialogueBox = NodePath("..")
-Sequences = Array[ExtResource("25_3v6uj")]([ExtResource("17_ucu43"), ExtResource("18_cuhxg")])
 CameraShakePlayer = NodePath("CameraShakePlayer")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")
@@ -1068,5 +1068,10 @@ transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.1392
 material_override = ExtResource("22_25e7j")
 mesh = SubResource("BoxMesh_t4x03")
 material = ExtResource("22_25e7j")
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=953751647]
+banks = Array[FmodBank]([ExtResource("30_3v6uj")])
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=1848196736]
 
 [editable path="CameraSystem"]
