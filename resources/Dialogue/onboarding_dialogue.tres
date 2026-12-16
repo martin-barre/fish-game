@@ -26,7 +26,7 @@ CharactersPerSecond = 27.0
 
 [sub_resource type="Resource" id="Resource_5pajh"]
 script = ExtResource("1_dline")
-Text = "Finally, You can [color=#c23326] left click[/color] to drop your fishes in your bucket..
+Text = "Finally, You can [color=#c23326] left click[/color] to drop your fishes in your bucket.
 "
 metadata/_custom_type_script = "uid://bc3006fgv1oin"
 
