@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://dyqo4gxmk0otf"]
+
+[ext_resource type="Texture2D" uid="uid://d3a37fmh0beqv" path="res://Assets/_Graph/VFXs/T_pixel_splash2.png" id="1_i2w3i"]
+
+[sub_resource type="Curve" id="Curve_64yuw"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.21848741, 1), 0.0, 0.0, 0, 0, Vector2(0.7535014, 0.9778761), 0.0, 0.0, 0, 0, Vector2(0.9971989, 0), -4.120816, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_h4l8r"]
+curve = SubResource("Curve_64yuw")
+
+[sub_resource type="Gradient" id="Gradient_h4l8r"]
+offsets = PackedFloat32Array(0, 0.38557994, 1)
+colors = PackedColorArray(0.76, 0.76, 0.76, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h4l8r"]
+gradient = SubResource("Gradient_h4l8r")
+
+[sub_resource type="Curve" id="Curve_1l2t8"]
+_data = [Vector2(0, 0), 0.0, 6.698108, 0, 0, Vector2(0.32869083, 0.9118942), 0.45620126, 0.45620126, 0, 0, Vector2(1, 0), -3.159293, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_1l2t8"]
+curve = SubResource("Curve_1l2t8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3j7gw"]
+particle_flag_rotate_y = true
+emission_shape_scale = Vector3(0.5, 0, 0.5)
+emission_shape = 1
+emission_sphere_radius = 0.1
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 0.29999998
+initial_velocity_max = 0.39999998
+gravity = Vector3(0, -0.8, 0)
+scale_min = 0.049999997
+scale_max = 0.14999999
+scale_curve = SubResource("CurveTexture_1l2t8")
+color_ramp = SubResource("GradientTexture1D_h4l8r")
+alpha_curve = SubResource("CurveTexture_h4l8r")
+collision_mode = 1
+collision_friction = 0.53
+collision_bounce = 0.0
+sub_emitter_mode = 3
+sub_emitter_amount_at_collision = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1l2t8"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.80784315, 0.08235294, 0.19215687, 1)
+albedo_texture = ExtResource("1_i2w3i")
+texture_filter = 2
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_1l2t8"]
+material = SubResource("StandardMaterial3D_1l2t8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4l8r"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.80784315, 0.08235294, 0.19215687, 1)
+albedo_texture = ExtResource("1_i2w3i")
+texture_filter = 2
+billboard_keep_scale = true
+
+[sub_resource type="Curve" id="Curve_h4l8r"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1092437, 0.99557525), 0.0, 0.0, 0, 0, Vector2(0.9971989, 0), -3.1592958, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_64yuw"]
+curve = SubResource("Curve_h4l8r")
+
+[sub_resource type="Gradient" id="Gradient_w3dop"]
+offsets = PackedFloat32Array(0, 0.38557994, 1)
+colors = PackedColorArray(0.76, 0.76, 0.76, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wngxg"]
+gradient = SubResource("Gradient_w3dop")
+
+[sub_resource type="Curve" id="Curve_7tv8t"]
+_data = [Vector2(0, 0), 0.0, 8.249265, 0, 0, Vector2(0.064425774, 0.98230094), 0.27876136, 0.27876136, 0, 0, Vector2(0.75630254, 0.95575225), -0.32909307, -0.32909307, 0, 0, Vector2(1, 0), -7.3716965, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_dxhsk"]
+curve = SubResource("Curve_7tv8t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sfsvr"]
+particle_flag_rotate_y = true
+emission_shape_offset = Vector3(0, 0.005, 0)
+emission_shape_scale = Vector3(0.1, 0, 0.1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 0.3
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 1, 0)
+spread = 20.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.02
+scale_max = 0.04
+scale_curve = SubResource("CurveTexture_dxhsk")
+color_ramp = SubResource("GradientTexture1D_wngxg")
+alpha_curve = SubResource("CurveTexture_64yuw")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_64yuw"]
+
+[node name="vfx_bloodsplash" type="Node3D" unique_id=2143626116]
+
+[node name="bloodburst" type="GPUParticles3D" parent="." unique_id=227887868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.017, 0)
+amount = 10
+sub_emitter = NodePath("../bloodstain")
+speed_scale = 1.2
+explosiveness = 0.96
+trail_lifetime = 1.8
+process_material = SubResource("ParticleProcessMaterial_3j7gw")
+draw_pass_1 = SubResource("QuadMesh_1l2t8")
+
+[node name="bloodstain" type="GPUParticles3D" parent="." unique_id=2141477098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016917408, 0)
+material_override = SubResource("StandardMaterial3D_h4l8r")
+amount = 20
+explosiveness = 0.96
+trail_lifetime = 1.8
+process_material = SubResource("ParticleProcessMaterial_sfsvr")
+draw_pass_1 = SubResource("PlaneMesh_64yuw")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="." unique_id=4810970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.049785525, 0)
+size = Vector3(0.5, 0.1, 0.5)
