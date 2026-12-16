@@ -20,9 +20,9 @@ public partial class Player : Node
 		return focused != null && target != null && (focused == target || target.IsAncestorOf(focused));
 	}
 
-    public PlayerStats GetPlayerStats() {
-        return Stats;
-    }
+	public PlayerStats GetPlayerStats() {
+		return Stats;
+	}
 
 	private PlayerState m_currentPlayerState = PlayerState.Cockpit;
 

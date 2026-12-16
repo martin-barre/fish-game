@@ -1,4 +1,4 @@
-[gd_resource type="Resource" format=3 uid="uid://ii5fh2s7d607"]
+[gd_resource type="Resource" script_class="CatchTable" format=3 uid="uid://ii5fh2s7d607"]
 
 [ext_resource type="Script" uid="uid://btjw4jmyq4rgk" path="res://scripts/Fishing/CatchData.cs" id="1_n5tyw"]
 [ext_resource type="Script" uid="uid://o5wf8pdgdsiq" path="res://scripts/Fishing/CatchTable.cs" id="2_dwb3s"]
@@ -83,4 +83,4 @@ Model = ExtResource("3_cube")
 
 [resource]
 script = ExtResource("2_dwb3s")
-Entries = [SubResource("Resource_h324u"), SubResource("Resource_fm7wc"), SubResource("Resource_6ct7k"), SubResource("Resource_tcovu"), SubResource("Resource_pcp0x"), SubResource("Resource_6toqo"), SubResource("Resource_tvf0x"), SubResource("Resource_nnjil"), SubResource("Resource_xc7eo"), SubResource("Resource_7lyh0")]
+Entries = Array[ExtResource("1_n5tyw")]([SubResource("Resource_h324u"), SubResource("Resource_fm7wc"), SubResource("Resource_6ct7k"), SubResource("Resource_tcovu"), SubResource("Resource_pcp0x"), SubResource("Resource_6toqo"), SubResource("Resource_tvf0x"), SubResource("Resource_nnjil"), SubResource("Resource_xc7eo"), SubResource("Resource_7lyh0")])

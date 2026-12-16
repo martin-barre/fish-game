@@ -9,13 +9,14 @@ public partial class CatchTable : Resource
 {
     [Export] public Array<CatchData> Entries { get; set; } = [];
 
-    // Pick a random weighted random draw
-    public CatchData Pick()
+    public CatchData Pick(float spawnRateScaling = 0f)
     {
-        float roll = GD.Randf() * Entries.Sum(entry => entry.SpawnWeight);
+        float averageValue = GetAverageValue();
+        float totalWeight = Entries.Sum(entry => GetScaledWeight(entry, averageValue, spawnRateScaling));
+        float roll = GD.Randf() * totalWeight;
         foreach (CatchData entry in Entries)
         {
-            roll -= entry.SpawnWeight;
+            roll -= GetScaledWeight(entry, averageValue, spawnRateScaling);
             if (roll < 0f)
             {
                 return entry;
@@ -23,5 +24,25 @@ public partial class CatchTable : Resource
         }
 
         return Entries.Last();
+    }
+
+    private float GetAverageValue()
+    {
+        float totalWeight = Entries.Sum(entry => entry.SpawnWeight);
+
+        if (totalWeight <= 0f)
+        {
+            return 1f;
+        }
+
+        float weightedValueSum = Entries.Sum(entry => entry.SpawnWeight * entry.Value);
+
+        return Mathf.Max(weightedValueSum / totalWeight, 1f);
+    }
+
+    private static float GetScaledWeight(CatchData entry, float averageValue, float spawnRateScaling)
+    {
+        float valueRatio = Mathf.Max(entry.Value, 1) / averageValue;
+        return entry.SpawnWeight * Mathf.Pow(valueRatio, spawnRateScaling);
     }
 }

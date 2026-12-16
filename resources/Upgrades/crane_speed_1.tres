@@ -1,4 +1,4 @@
-[gd_resource type="Resource" format=3 uid="uid://c0pir1txayxyl"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://c0pir1txayxyl"]
 
 [ext_resource type="Texture2D" uid="uid://b4wmieu3m2tqv" path="res://_Art/ui/icone_vitesse_grue.png" id="1_hmfqu"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]

@@ -57,6 +57,7 @@ public partial class FishingController : Node
     private float _duelTimer;
     private float _gauge;
     private float _moveLock;
+    private float m_autoClickTimer;
 
     private Vector2 _moveInput;
     private bool _clickHeld;
@@ -120,7 +121,7 @@ public partial class FishingController : Node
         _clickHeld = true;
         if (!Active) return;
 
-        if (_state == State.Duel) _gauge += Player.GetPlayerStats().GetClickPower();
+        if (_state == State.Duel) DuelClick();
         else if (_state == State.Carrying && FishingLine.RopeLength <= _minLength) Release();
     }
 
@@ -147,9 +148,10 @@ public partial class FishingController : Node
 
     private void StartDuel()
     {
-        FishingLine.Hook(Catch.Create(CatchTable.Pick()));
+        FishingLine.Hook(Catch.Create(CatchTable.Pick(Player.GetPlayerStats().SetFishSpawnScaling())));
         _gauge = 0f;
         _duelTimer = DuelDuration;
+        m_autoClickTimer = 0f;
         _state = State.Duel;
         CameraShake?.Shake(BiteShake);
     }
@@ -159,6 +161,7 @@ public partial class FishingController : Node
         CameraShake?.Shake(DuelShake);
         _gauge = Mathf.Max(_gauge - ClickPower * FishingLine.HookedCatch.Data.Tension * dt, 0f);
         _duelTimer -= dt;
+        UpdateAutoClick(dt);
 
         if (_gauge >= GaugeLimit)
         {
@@ -166,6 +169,24 @@ public partial class FishingController : Node
             DuelEnded?.Invoke(true);
         }
         else if (_duelTimer <= 0f) LoseCatch();
+    }
+
+    private void DuelClick() {
+        _gauge += Player.GetPlayerStats().GetClickPower();
+    }
+
+    private void UpdateAutoClick(float dt) {
+        float autoClicksPerSecond = Player.GetPlayerStats().GetBonusAutoClicksPerSecond();
+        if (autoClicksPerSecond <= 0f) {
+            return;
+        }
+
+        float clickInterval = 1f / autoClicksPerSecond;
+        m_autoClickTimer += dt;
+        while (m_autoClickTimer >= clickInterval) {
+            m_autoClickTimer -= clickInterval;
+            DuelClick();
+        }
     }
 
     private void LoseCatch()

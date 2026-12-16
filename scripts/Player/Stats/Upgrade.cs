@@ -41,7 +41,7 @@ public enum BaseStat {
     SellingMult,
     FishSpeedMult,
     BonusAutoClick,
-    HorrorScaling,
+    FishSpawnRate,
     Net,
     NONE
 }

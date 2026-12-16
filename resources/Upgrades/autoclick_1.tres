@@ -1,4 +1,4 @@
-[gd_resource type="Resource" format=3 uid="uid://c0cawtetff1kt"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://c0cawtetff1kt"]
 
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]

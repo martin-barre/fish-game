@@ -57,7 +57,7 @@ public class PlayerStats {
             BaseStat.SellingMult => m_sellingMult,
             BaseStat.FishSpeedMult => m_fishingSpeedMult,
             BaseStat.BonusAutoClick => m_bonusAutoClicksPerSecond,
-            BaseStat.HorrorScaling => m_horrorScaling,
+            BaseStat.FishSpawnRate => m_horrorScaling,
             BaseStat.Net => m_net,
             _ => 0f,
         };
@@ -123,7 +123,7 @@ public class PlayerStats {
             case BaseStat.SellingMult: SetSellingMult(upgrade.Value); break;
             case BaseStat.FishSpeedMult: SetFishingSpeedMult(upgrade.Value); break;
             case BaseStat.BonusAutoClick: SetBonusAutoClicksPerSecond(upgrade.Value); break;
-            case BaseStat.HorrorScaling: SetHorrorScaling(upgrade.Value); break;
+            case BaseStat.FishSpawnRate: SetFishSpawnScaling(upgrade.Value); break;
             case BaseStat.Net: SetNet(upgrade.Value); break;
         }
         Changed?.Invoke();
@@ -162,7 +162,7 @@ public class PlayerStats {
         return m_bonusAutoClicksPerSecond;
     }
 
-    public float GetHorrorScaling() {
+    public float SetFishSpawnScaling() {
         return m_horrorScaling;
     }
 
@@ -194,7 +194,7 @@ public class PlayerStats {
         m_bonusAutoClicksPerSecond = newAutoClickPerSecond;
     }
 
-    public void SetHorrorScaling(float newHorrorScaling) {
+    public void SetFishSpawnScaling(float newHorrorScaling) {
         m_horrorScaling = newHorrorScaling;
     }
 
