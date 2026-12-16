@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://tkirqt8sl477" path="res://scripts/Player/Player.cs" id="1_6hmdl"]
 [ext_resource type="Script" uid="uid://bqdvot3pef46d" path="res://scripts/Player/camera/CameraHolder.cs" id="1_eych3"]
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="3_3pev5"]
-[ext_resource type="PackedScene" uid="uid://47eotaqxtgfl" path="res://scenes/Shop.tscn" id="3_br5go"]
+[ext_resource type="PackedScene" uid="uid://47eotaqxtgfl" path="res://prefabs/ui/Shop.tscn" id="3_br5go"]
+[ext_resource type="Script" uid="uid://c3y3nw3n6bcwt" path="res://scripts/Common/CameraShake.cs" id="4_shake"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6hmdl"]
 data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
@@ -37,6 +38,10 @@ hit_back_faces = false
 collide_with_areas = true
 collide_with_bodies = false
 debug_shape_custom_color = Color(1, 0, 0, 0.32941177)
+
+[node name="CameraShake" type="Node" parent="CameraHolder/Camera3D"]
+script = ExtResource("4_shake")
+MaxOffset = 0.01
 
 [node name="Area3D2" type="Area3D" parent="." unique_id=1657605486]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.16052333, 0, 0.023343503)

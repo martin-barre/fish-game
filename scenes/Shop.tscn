@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://47eotaqxtgfl"]
+[gd_scene format=3 uid="uid://b5meyblstp2bm"]
 
 [ext_resource type="Script" uid="uid://lh1brjcye5a2" path="res://scripts/Player/Stats/Shop.cs" id="1_shop"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="2_upgrade"]

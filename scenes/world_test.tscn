@@ -4,6 +4,13 @@
 [ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://_Art/texture/pixelarteffect.gdshader" id="4_63fu1"]
 [ext_resource type="Texture2D" uid="uid://dy4jgkywbd6yp" path="res://_Art/texture/texture_01.png" id="4_ob026"]
 [ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://_Art/materials/M_RedGrid.tres" id="5_4lv6h"]
+[ext_resource type="Script" uid="uid://bx2necnyisoec" path="res://scripts/Fishing/FishingLine.cs" id="5_i6uhy"]
+[ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="5_voen0"]
+[ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/FishingController.cs" id="6_voen0"]
+[ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="7_4bo10"]
+[ext_resource type="PackedScene" path="res://prefabs/ui/money_screen.tscn" id="9_4bo10"]
+[ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://prefabs/ui/duel_gauge_screen.tscn" id="10_gauge"]
+[ext_resource type="PackedScene" uid="uid://04hady7arkk3" path="res://prefabs/fishing_leds.tscn" id="11_leds"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ltp5q"]
 size = Vector3(0.08660889, 0.07543945, 0.20361328)
@@ -37,6 +44,42 @@ size = Vector2(1280, 720)
 center_offset = Vector3(640, 360, 0)
 
 [sub_resource type="BoxMesh" id="BoxMesh_hw24b"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_d357a"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6qtqi"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_c6qvj"]
+radius = 0.3
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.2, 0.4, 0.45, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a1hch"]
+material = SubResource("StandardMaterial3D_water")
+size = Vector3(16, 5, 16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emm6f"]
+transparency = 1
+albedo_color = Color(1, 0.9647059, 0.38039216, 0.47058824)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q53c7"]
+material = SubResource("StandardMaterial3D_emm6f")
+size = Vector3(2, 2, 2)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6qtqi"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_c6qvj"]
+viewport_path = NodePath("SubViewport")
 
 [node name="WorldTest" type="Node3D" unique_id=903399324]
 
@@ -522,11 +565,13 @@ material = SubResource("StandardMaterial3D_hw24b")
 
 [node name="CSGMesh3D25" type="CSGMesh3D" parent="Room_3/Grue" unique_id=2031753734]
 transform = Transform3D(2.4817464e-09, -0.016177207, -1.0037637e-08, 0, -7.0712836e-10, 0.22963455, -0.012877275, -3.1177203e-09, -2.9802322e-08, 0.0001755646, 0.10494463, -0.8223185)
+visible = false
 mesh = SubResource("BoxMesh_63fu1")
 material = SubResource("StandardMaterial3D_hw24b")
 
 [node name="CSGMesh3D26" type="CSGMesh3D" parent="Room_3/Grue" unique_id=787447460]
 transform = Transform3D(8.231768e-09, -0.09166059, -1.0037637e-08, 0, -4.006611e-09, 0.22963455, -0.042712953, -1.76651e-08, -2.9802322e-08, 0.00017557298, -0.072148085, -0.8223185)
+visible = false
 mesh = SubResource("BoxMesh_63fu1")
 material = SubResource("StandardMaterial3D_hw24b")
 
@@ -538,6 +583,60 @@ mesh = SubResource("QuadMesh_qeq5k")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=914880280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6097798, 0.14203477)
 mesh = SubResource("BoxMesh_hw24b")
+
+[node name="InputManager" type="Node" parent="." unique_id=1579029273]
+script = ExtResource("5_voen0")
+
+[node name="FishingController" type="Node" parent="." unique_id=650959683 node_paths=PackedStringArray("InputManager", "FishingLine", "Water", "Box", "CameraShake", "Player", "FocusArea")]
+script = ExtResource("6_voen0")
+InputManager = NodePath("../InputManager")
+FishingLine = NodePath("../FishingLine")
+Water = NodePath("../Water")
+Box = NodePath("../Box")
+CatchTable = ExtResource("7_4bo10")
+CameraShake = NodePath("../CameraTest2/CameraHolder/Camera3D/CameraShake")
+Player = NodePath("../CameraTest2")
+FocusArea = NodePath("../CameraTest2/Area3D")
+
+[node name="FishingLine" type="Node3D" parent="." unique_id=451835571 node_paths=PackedStringArray("Anchor", "Bait", "Rope")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2.9999998)
+script = ExtResource("5_i6uhy")
+Anchor = NodePath("Anchor")
+Bait = NodePath("Bait")
+Rope = NodePath("Rope")
+
+[node name="Anchor" type="MeshInstance3D" parent="FishingLine" unique_id=1128474770]
+mesh = SubResource("SphereMesh_d357a")
+
+[node name="Rope" type="MeshInstance3D" parent="FishingLine" unique_id=615965800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5038085, -2.3841858e-07)
+mesh = SubResource("CylinderMesh_6qtqi")
+
+[node name="Bait" type="MeshInstance3D" parent="FishingLine" unique_id=1356374412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9999999, 0)
+mesh = SubResource("SphereMesh_c6qvj")
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=640939419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.5, -8)
+mesh = SubResource("BoxMesh_a1hch")
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=2100958920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, -3)
+mesh = SubResource("BoxMesh_q53c7")
+
+[node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_4bo10")]
+transform = Transform3D(0.6281288, -0.20822544, -0.7497308, 0.0028642798, 0.9641411, -0.2653747, 0.77810407, 0.16454205, 0.60620135, 0.8496214, 0.02657652, -1.099169)
+texture = SubResource("ViewportTexture_6qtqi")
+Player = NodePath("../CameraTest2")
+
+[node name="DuelGaugeScreen" parent="." unique_id=1847263051 node_paths=PackedStringArray("FishingController") instance=ExtResource("10_gauge")]
+transform = Transform3D(0.8848101, -0.037867744, -0.46441066, -0.07138062, 0.97391164, -0.21540877, 0.4604519, 0.22374585, 0.85902375, 0.27005735, -0.0070648436, -1.3600373)
+texture = SubResource("ViewportTexture_c6qvj")
+FishingController = NodePath("../FishingController")
+
+[node name="FishingLeds" parent="." unique_id=101798629 node_paths=PackedStringArray("FishingController") instance=ExtResource("11_leds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8000001, -5.4)
+FishingController = NodePath("../FishingController")
 
 [editable path="CameraTest2"]
 [editable path="CameraTest"]

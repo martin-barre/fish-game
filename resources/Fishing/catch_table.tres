@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://btjw4jmyq4rgk" path="res://scripts/Fishing/CatchData.cs" id="1_n5tyw"]
 [ext_resource type="Script" uid="uid://o5wf8pdgdsiq" path="res://scripts/Fishing/CatchTable.cs" id="2_dwb3s"]
+[ext_resource type="PackedScene" path="res://resources/Fishing/catch_cube.tscn" id="3_cube"]
 
 [sub_resource type="Resource" id="Resource_h324u"]
 script = ExtResource("1_n5tyw")
@@ -9,8 +10,7 @@ Name = "Small fish"
 SpawnWeight = 38.0
 Tension = 2.0
 Value = 20
-Size = 0.25
-Color = Color(0.55, 0.65, 0.45, 1)
+Model = ExtResource("3_cube")
 
 [sub_resource type="Resource" id="Resource_fm7wc"]
 script = ExtResource("1_n5tyw")
@@ -18,8 +18,7 @@ Name = "Medium fish"
 SpawnWeight = 22.0
 Tension = 3.0
 Value = 40
-Size = 0.4
-Color = Color(0.6, 0.45, 0.3, 1)
+Model = ExtResource("3_cube")
 
 [sub_resource type="Resource" id="Resource_6ct7k"]
 script = ExtResource("1_n5tyw")
@@ -27,15 +26,13 @@ Name = "Large fish"
 SpawnWeight = 4.0
 Tension = 4.0
 Value = 100
-Size = 0.6
-Color = Color(0.7, 0.7, 0.4, 1)
+Model = ExtResource("3_cube")
 
 [sub_resource type="Resource" id="Resource_tcovu"]
 script = ExtResource("1_n5tyw")
 Name = "Small object"
 SpawnWeight = 19.0
-Size = 0.25
-Color = Color(0.3, 0.45, 0.25, 1)
+Model = ExtResource("3_cube")
 
 [sub_resource type="Resource" id="Resource_pcp0x"]
 script = ExtResource("1_n5tyw")
@@ -43,8 +40,7 @@ Name = "Medium object"
 SpawnWeight = 11.0
 Tension = 1.5
 Value = 30
-Size = 0.4
-Color = Color(0.45, 0.4, 0.3, 1)
+Model = ExtResource("3_cube")
 
 [sub_resource type="Resource" id="Resource_6toqo"]
 script = ExtResource("1_n5tyw")
@@ -52,16 +48,14 @@ Name = "Large object"
 SpawnWeight = 4.0
 Tension = 3.0
 Value = 50
-Size = 0.6
-Color = Color(0.6, 0.55, 0.35, 1)
+Model = ExtResource("3_cube")
 
 [sub_resource type="Resource" id="Resource_tvf0x"]
 script = ExtResource("1_n5tyw")
 Name = "Small horror fish"
 Tension = 8.0
 Value = 150
-Size = 0.25
-Color = Color(0.6, 0.5, 0.9, 1)
+Model = ExtResource("3_cube")
 
 [sub_resource type="Resource" id="Resource_nnjil"]
 script = ExtResource("1_n5tyw")
@@ -69,8 +63,7 @@ Name = "Medium horror fish"
 SpawnWeight = 0.5
 Tension = 9.0
 Value = 300
-Size = 0.4
-Color = Color(0.2, 0.9, 0.9, 1)
+Model = ExtResource("3_cube")
 
 [sub_resource type="Resource" id="Resource_xc7eo"]
 script = ExtResource("1_n5tyw")
@@ -78,8 +71,7 @@ Name = "Large horror fish"
 SpawnWeight = 0.3
 Tension = 12.0
 Value = 600
-Size = 0.6
-Color = Color(0.9, 0.3, 0.3, 1)
+Model = ExtResource("3_cube")
 
 [sub_resource type="Resource" id="Resource_7lyh0"]
 script = ExtResource("1_n5tyw")
@@ -87,8 +79,7 @@ Name = "Horror object"
 SpawnWeight = 0.2
 Tension = 20.0
 Value = 1000
-Size = 0.5
-Color = Color(0.5, 0.2, 0.9, 1)
+Model = ExtResource("3_cube")
 
 [resource]
 script = ExtResource("2_dwb3s")
