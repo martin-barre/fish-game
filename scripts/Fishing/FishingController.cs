@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using FishGame.Common;
 using Godot;
 
@@ -41,9 +41,9 @@ public partial class FishingController : Node
     [Export] public float SellShake { get; set; } = 0.6f;
     [Export] public float MoveShake { get; set; } = 0.45f;
     [Export] public float ReelShake { get; set; } = 0.3f;
-    
+
     public bool Active { get; private set; } = true;
-    
+
     public event Action<bool> DuelEnded;
 
     public bool InDuel => _state == State.Duel;
@@ -110,7 +110,7 @@ public partial class FishingController : Node
                 break;
         }
     }
-    
+
     private void OnWASD(Vector2 input) => _moveInput = input;
 
     private void OnMouseButtonPressed(MouseButton button)
@@ -120,7 +120,7 @@ public partial class FishingController : Node
         _clickHeld = true;
         if (!Active) return;
 
-        if (_state == State.Duel) _gauge += ClickPower;
+        if (_state == State.Duel) _gauge += Player.GetPlayerStats().GetClickPower();
         else if (_state == State.Carrying && FishingLine.RopeLength <= _minLength) Release();
     }
 
@@ -128,7 +128,7 @@ public partial class FishingController : Node
     {
         if (button == MouseButton.Left) _clickHeld = false;
     }
-    
+
     // Leaving focus mid-duel loses the catch; other states freeze
     private void SetActive(bool active)
     {
@@ -142,7 +142,7 @@ public partial class FishingController : Node
     private void UpdateIdle(float dt)
     {
         _biteTimer = Contains(Water, FishingLine.Bait.GlobalPosition) ? _biteTimer + dt : 0f;
-        if (_biteTimer >= BiteDelay) StartDuel();
+        if (_biteTimer >= Player.GetPlayerStats().GetFishingSpeedMult() * BiteDelay) StartDuel();
     }
 
     private void StartDuel()
@@ -199,7 +199,7 @@ public partial class FishingController : Node
         }
 
         Vector3 anchor = FishingLine.Anchor.GlobalPosition;
-        float z = Mathf.Clamp(anchor.Z - _moveInput.Y * HorizontalSpeed * dt, _startZ - MaxDistance, _startZ);
+        float z = Mathf.Clamp(anchor.Z - _moveInput.Y * (Player.GetPlayerStats().GetCraneSpeedMult() * HorizontalSpeed) * dt, _startZ - MaxDistance, _startZ);
         bool moved = !Mathf.IsEqualApprox(z, anchor.Z);
         anchor.Z = z;
         FishingLine.Anchor.GlobalPosition = anchor;
@@ -228,7 +228,7 @@ public partial class FishingController : Node
 
         if (inBox)
         {
-            Player?.Stats.AddMoney(_falling.Data.Value);
+            Player?.Stats.AddMoney(Mathf.FloorToInt(_falling.Data.Value * Player.GetPlayerStats().GetSellingMult()));
             CameraShake?.Shake(SellShake);
         }
 
