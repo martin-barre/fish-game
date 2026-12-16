@@ -15,6 +15,8 @@ public partial class CameraHolder : Node3D
 
 	private BVCamera m_currentCamera;
 
+	public Node3D FocusedTarget { get; private set; }
+
 	public void Init()
 	{
 		m_currentCamera = new CockpitCamera(m_cameraNode, GetTree(), m_interactionRay);
@@ -47,6 +49,7 @@ public partial class CameraHolder : Node3D
 		if (m_currentCamera is RoomCamera rc)
 		{
 			m_currentCamera = new CockpitCamera(m_cameraNode, GetTree(), m_interactionRay);
+			FocusedTarget = null;
 
 			m_positionTween?.Kill();
 			m_positionTween = CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
@@ -89,6 +92,9 @@ public partial class CameraHolder : Node3D
 			m_positionTween.TweenProperty(this, "position", Position + lookDir * m_roomDistance, 1f);
 			
 			m_currentCamera = new RoomCamera(m_cameraNode, GetTree(), m_roomLookAngle);
+
+			Node3D target = hit as Node3D;
+			m_positionTween.Finished += () => FocusedTarget = target;
 		}
 	}
 

@@ -10,7 +10,16 @@ public partial class Player : Node
 	[Export] private float m_cockpitFOV;
 	[Export] private Shop m_shop;
 
-	public PlayerStats Stats { get; } = new PlayerStats();
+	public PlayerStats Stats { get; } = new();
+
+	public Node3D FocusedTarget => m_cameraHolder.FocusedTarget;
+
+	// True if focused on target or one of its children
+	public bool IsFocusedOn(Node target)
+	{
+		Node3D focused = FocusedTarget;
+		return focused != null && target != null && (focused == target || target.IsAncestorOf(focused));
+	}
 
 	private PlayerState m_currentPlayerState = PlayerState.Cockpit;
 
