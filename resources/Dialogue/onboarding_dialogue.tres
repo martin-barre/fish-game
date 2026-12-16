@@ -9,22 +9,27 @@ Text = "psst… fresh meat… don’t touch anything and listen."
 
 [sub_resource type="Resource" id="Resource_ob1"]
 script = ExtResource("1_dline")
-Text = "[color=#c23326]left click[/color] to start interacting with."
+Text = "in front of you,there is the pit with your fishing crane.Use [color=#c23326]left click[/color] to start interacting with your fishing crane. You can stop at any moment with a simple [color=#c23326]right click[/color].
+"
 CharactersPerSecond = 27.0
 
 [sub_resource type="Resource" id="Resource_j7ex8"]
 script = ExtResource("1_dline")
-Text = "in front of you, the pit with your fishing crane.  [color=#c23326]Z[/color] to push the line forward. [color=#c23326]hold left click[/color] to drop the bait,"
+Text = " Use [color=#c23326]Z[/color] to send the line in the fishing area. [color=#c23326]hold left click[/color] to drop the bait in the sea. "
 metadata/_custom_type_script = "uid://bc3006fgv1oin"
 
 [sub_resource type="Resource" id="Resource_ob2"]
 script = ExtResource("1_dline")
-Text = "[color=#c23326]spam left click[/color] when it pulls, wait for it to go up then pull the line back with [color=#c23326]S[/color] to your bin and drop everything with [color=#c23326]left click[/color]. "
+Text = "[color=#c23326]spam left click[/color] when it pulls, wait for it to go up then pull the line back with [color=#c23326]S[/color] to your bin and drop everything with [color=#c23326]left click[/color]. 
+
+[color=#c23326]spam left click[/color]  when something bite to try to pull it back. wait for it to go up then use [color=#c23326]S[/color] to drag the line back. Finally, You can [color=#c23326] left click[/color] to drop everything in your bucket.
+"
 CharactersPerSecond = 27.0
 
 [sub_resource type="Resource" id="Resource_5pajh"]
 script = ExtResource("1_dline")
-Text = "quit any interaction with [color=#c23326]right click[/color]"
+Text = "look at this screen, everything you sell earns you [color=#c23326]money[/color]  and will be spent to pay back your debt. Until it’s paid, you'll stay chained here.
+"
 metadata/_custom_type_script = "uid://bc3006fgv1oin"
 
 [sub_resource type="Resource" id="Resource_ob3"]
@@ -34,7 +39,8 @@ CharactersPerSecond = 26.0
 
 [sub_resource type="Resource" id="Resource_ob4"]
 script = ExtResource("1_dline")
-Text = "to your left, [color=#c23326]the upgrade screen[/color]. that’s where you upgrade your crane and your net."
+Text = "look at your left. This is the [color=#c23326]upgrade screen[/color].That's where you buy fishing stuff for… you know… fishing
+"
 CharactersPerSecond = 27.0
 
 [sub_resource type="Resource" id="Resource_ob5"]
