@@ -674,17 +674,17 @@ FocusArea = NodePath("../CameraSystem/Area3D")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2.9999998)
 RopeLength = 1.605
 
-[node name="ControlsMemo" type="Node3D" parent="FishingLine" unique_id=970269757]
-transform = Transform3D(0.09062448, 0.0022670918, -0.99588263, -0.024997396, 0.9996875, 0, 0.9955714, 0.024894474, 0.09065281, 1.41577, -2.1418266, 3.8662739)
+[node name="ControlsMemo" type="Node3D" parent="." unique_id=970269757]
+transform = Transform3D(0.09062448, 0.0022670918, -0.99588263, -0.024997396, 0.9996875, 0, 0.9955714, 0.024894474, 0.09065281, 1.41577, 0.17263758, 0.39487344)
 
-[node name="BackingMesh" type="MeshInstance3D" parent="FishingLine/ControlsMemo" unique_id=285379795]
+[node name="BackingMesh" type="MeshInstance3D" parent="ControlsMemo" unique_id=285379795]
 mesh = SubResource("BoxMesh_mesn4")
 
-[node name="PaperMesh" type="MeshInstance3D" parent="FishingLine/ControlsMemo" unique_id=1172330175]
+[node name="PaperMesh" type="MeshInstance3D" parent="ControlsMemo" unique_id=1172330175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 mesh = SubResource("BoxMesh_525vb")
 
-[node name="MemoLabel" type="Label3D" parent="FishingLine/ControlsMemo" unique_id=546917810]
+[node name="MemoLabel" type="Label3D" parent="ControlsMemo" unique_id=546917810]
 transform = Transform3D(0.91364604, 0, 0, -1.8626451e-09, 1.1741129, 2.3283064e-10, 7.450581e-09, 0, 0.92000026, 0, 0, 0.025000095)
 pixel_size = 0.0022
 shaded = true
@@ -703,9 +703,9 @@ font_size = 24
 outline_size = 0
 line_spacing = 10.0
 
-[node name="InteractArea" type="Area3D" parent="FishingLine/ControlsMemo" unique_id=1327149186]
+[node name="InteractArea" type="Area3D" parent="ControlsMemo" unique_id=1327149186]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLine/ControlsMemo/InteractArea" unique_id=37425895]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ControlsMemo/InteractArea" unique_id=37425895]
 shape = SubResource("BoxShape3D_t4x03")
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=274955689]
