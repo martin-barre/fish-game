@@ -14,12 +14,15 @@ public partial class Player : Node
 
 	public Node3D FocusedTarget => m_cameraHolder.FocusedTarget;
 
-	// True if focused on target or one of its children
 	public bool IsFocusedOn(Node target)
 	{
 		Node3D focused = FocusedTarget;
 		return focused != null && target != null && (focused == target || target.IsAncestorOf(focused));
 	}
+
+    public PlayerStats GetPlayerStats() {
+        return Stats;
+    }
 
 	private PlayerState m_currentPlayerState = PlayerState.Cockpit;
 
@@ -30,8 +33,8 @@ public partial class Player : Node
 		m_shop?.Init(Stats);
 	}
 
-	public override void _Process(double delta) 
-	{ 
+	public override void _Process(double delta)
+	{
 		m_cameraHolder.Process(delta);
 	}
 
