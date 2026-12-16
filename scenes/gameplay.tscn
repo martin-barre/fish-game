@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
 [ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
+[ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="25_3v6uj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_28f34"]
 shader = ExtResource("4_bhmdk")
@@ -73,18 +74,13 @@ size = Vector3(0.86, 1.06, 0.02)
 [sub_resource type="SystemFont" id="SystemFont_25e7j"]
 font_names = PackedStringArray("Courier New")
 font_weight = 950
+subpixel_positioning = 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
 size = Vector3(0.95, 1.15, 0.12)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
-transparency = 1
-cull_mode = 2
-albedo_color = Color(0.2, 0.4, 0.45, 0.55)
-
-[sub_resource type="BoxMesh" id="BoxMesh_rqnht"]
-material = SubResource("StandardMaterial3D_water")
-size = Vector3(16, 5, 16)
+[sub_resource type="BoxShape3D" id="BoxShape3D_w1hta"]
+size = Vector3(15, 5, 15)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emm6f"]
 transparency = 1
@@ -94,10 +90,10 @@ albedo_color = Color(1, 0.9647059, 0.38039216, 0.47058824)
 material = SubResource("StandardMaterial3D_emm6f")
 size = Vector3(2, 2, 2)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_ucu43"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_3v6uj"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_cuhxg"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_rqnht"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3v6uj"]
@@ -240,7 +236,7 @@ shader_parameter/uv_scale = 1.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_3v6uj"]
 material = SubResource("ShaderMaterial_ltp5q")
-size = Vector2(38.05, 47.98)
+size = Vector2(100, 100)
 
 [sub_resource type="Environment" id="Environment_rqnht"]
 fog_enabled = true
@@ -771,7 +767,7 @@ script = ExtResource("5_s5y6v")
 script = ExtResource("6_407ns")
 InputManager = NodePath("../InputManager")
 FishingLine = NodePath("../FishingLine")
-Water = NodePath("../Water")
+Water = NodePath("../WaterArea")
 Box = NodePath("../Box")
 CatchTable = ExtResource("7_w3w6i")
 CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
@@ -815,9 +811,12 @@ line_spacing = 10.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ControlsMemo/InteractArea" unique_id=37425895]
 shape = SubResource("BoxShape3D_t4x03")
 
-[node name="Water" type="MeshInstance3D" parent="." unique_id=274955689]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.569376, -8)
-mesh = SubResource("BoxMesh_rqnht")
+[node name="WaterArea" type="Area3D" parent="." unique_id=269498396]
+transform = Transform3D(1, -6.207301e-11, 7.450581e-09, -2.3283064e-10, 1.0000001, -1.8626451e-09, 7.450581e-09, -3.6283154e-10, 1.0000001, 0, -5.5000005, -8.000001)
+
+[node name="WaterCollider" type="CollisionShape3D" parent="WaterArea" unique_id=137164276]
+transform = Transform3D(1, 6.2073006e-11, -7.4505797e-09, 2.328284e-10, 0.9999999, 1.8626447e-09, -7.4505797e-09, 3.6283584e-10, 0.9999999, -7.1054274e-15, 4.7683716e-07, 9.536743e-07)
+shape = SubResource("BoxShape3D_w1hta")
 
 [node name="Box" type="MeshInstance3D" parent="." unique_id=1676216281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, -3)
@@ -825,12 +824,12 @@ mesh = SubResource("BoxMesh_srvxn")
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.6281288, -0.20822544, -0.7497308, 0.0028642798, 0.9641411, -0.2653747, 0.77810407, 0.16454205, 0.60620135, 0.8496214, 0.02657652, -1.099169)
-texture = SubResource("ViewportTexture_ucu43")
+texture = SubResource("ViewportTexture_3v6uj")
 Player = NodePath("../CameraSystem")
 
 [node name="DuelGaugeScreen" parent="." unique_id=1847263051 node_paths=PackedStringArray("FishingController") instance=ExtResource("10_mesn4")]
 transform = Transform3D(0.8848101, -0.037867744, -0.46441066, -0.07138062, 0.97391164, -0.21540877, 0.4604519, 0.22374585, 0.85902375, 0.27005735, -0.0070648436, -1.3600373)
-texture = SubResource("ViewportTexture_cuhxg")
+texture = SubResource("ViewportTexture_rqnht")
 FishingController = NodePath("../FishingController")
 
 [node name="FishingLeds" parent="." unique_id=922655476 node_paths=PackedStringArray("FishingController") instance=ExtResource("11_525vb")]
@@ -947,7 +946,7 @@ material = SubResource("ShaderMaterial_vrqbj")
 mesh = SubResource("QuadMesh_gm2mb")
 
 [node name="Sea" type="MeshInstance3D" parent="PostProcessLayer/Ambiance_Process" unique_id=261308619]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2539332, -11.934755)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.254, -50)
 mesh = SubResource("PlaneMesh_3v6uj")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="PostProcessLayer/Ambiance_Process" unique_id=1645415786]
@@ -968,7 +967,7 @@ InteractionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
 InputManager = NodePath("../../InputManager")
 Door = NodePath("../../DoorDialogueRig")
 DialogueBox = NodePath("..")
-Sequences = [ExtResource("17_ucu43"), ExtResource("18_cuhxg")]
+Sequences = Array[ExtResource("25_3v6uj")]([ExtResource("17_ucu43"), ExtResource("18_cuhxg")])
 CameraShakePlayer = NodePath("CameraShakePlayer")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")

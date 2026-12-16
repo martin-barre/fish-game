@@ -5,7 +5,7 @@ using Godot;
 namespace FishGame.Fishing;
 
 // Fishing loop: bait in water -> bite -> click duel -> drop the catch on the box -> money.
-// The rod moves along Z (W/S). No physics: water and box are mesh AABBs.
+// The rod moves along Z (W/S). No physics: water and box are AABB zones (mesh, or an Area3D's box shapes).
 public partial class FishingController : Node
 {
     private enum State { Idle, Duel, Carrying }
@@ -13,7 +13,7 @@ public partial class FishingController : Node
     [ExportGroup("References")]
     [Export] public InputManager InputManager { get; set; }
     [Export] public FishingLine FishingLine { get; set; }
-    [Export] public MeshInstance3D Water { get; set; }
+    [Export] public Node3D Water { get; set; } // Area3D (box shapes) or MeshInstance3D
     [Export] public MeshInstance3D Box { get; set; }
     [Export] public CatchTable CatchTable { get; set; }
     [Export] public CameraShake CameraShake { get; set; }
@@ -236,7 +236,20 @@ public partial class FishingController : Node
         _falling = null;
     }
 
-    private static Aabb Zone(MeshInstance3D mesh) => mesh.GlobalTransform * mesh.GetAabb();
+    private static Aabb Zone(Node3D node)
+    {
+        if (node is MeshInstance3D mesh) return mesh.GlobalTransform * mesh.GetAabb();
 
-    private static bool Contains(MeshInstance3D mesh, Vector3 point) => Zone(mesh).HasPoint(point);
+        // Area3D: merge the AABBs of its enabled box collision shapes
+        Aabb? zone = null;
+        foreach (Node child in node.GetChildren())
+        {
+            if (child is not CollisionShape3D { Disabled: false, Shape: BoxShape3D box } shape) continue;
+            Aabb world = shape.GlobalTransform * new Aabb(-box.Size / 2f, box.Size);
+            zone = zone?.Merge(world) ?? world;
+        }
+        return zone ?? new Aabb(node.GlobalPosition, Vector3.Zero);
+    }
+
+    private static bool Contains(Node3D node, Vector3 point) => Zone(node).HasPoint(point);
 }
