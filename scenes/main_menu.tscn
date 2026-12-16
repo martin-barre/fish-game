@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5ssayfhyl1e3"]
 
 [ext_resource type="Script" uid="uid://b5trivds2wmaa" path="res://scripts/Menu/MainMenu.cs" id="1_menu_script"]
-[ext_resource type="PackedScene" uid="uid://d2yu6ycrja65" path="res://scenes/dialogue_scene.tscn" id="2_7b55j"]
+[ext_resource type="PackedScene" uid="uid://dpepwd1glk6rm" path="res://scenes/gameplay.tscn" id="2_7b55j"]
 [ext_resource type="Shader" uid="uid://qv6k6ppxtvum" path="res://resources/Menu/pit_water.gdshader" id="2_water_shader"]
 [ext_resource type="Texture2D" uid="uid://dy4jgkywbd6yp" path="res://_Art/texture/texture_01.png" id="3_tex01"]
 [ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://_Art/materials/M_RedGrid.tres" id="4_flqon"]
