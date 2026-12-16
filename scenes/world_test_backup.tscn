@@ -608,22 +608,28 @@ transform = Transform3D(0.9759149, 0.20733967, -0.067826085, 0.19602606, -0.6970
 light_color = Color(0.59415144, 0.70900977, 0.9569569, 1)
 light_energy = 0.5
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=157242629]
+environment = SubResource("Environment_qeq5k")
+
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1562190315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14556885, -0.78567755, -11.132778)
 visible = false
 size = Vector3(6.216675, 6.135745, 8.115845)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=157242629]
-environment = SubResource("Environment_qeq5k")
-
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1582660591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.659703)
+visible = false
 light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
 omni_attenuation = -0.19
 script = ExtResource("8_bx6rn")
 bulb_intensity_range = 0.127
 bulb_flicker_chance = 0.175
 bulb_smooth_speed = 5.099
+
+[node name="Light_Center" type="OmniLight3D" parent="." unique_id=1112582872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013113022, 0.30052063, -0.006794274)
+light_color = Color(0.9530961, 0.7766788, 0.533537, 1)
+light_energy = 5.5
 
 [node name="PixelArt_Effect" type="MeshInstance2D" parent="." unique_id=665752722]
 texture_filter = 1
