@@ -1,19 +1,22 @@
-﻿using Godot;
+using Godot;
 
 namespace FishGame.Fishing;
 
-public partial class Catch : RigidBody3D
+public partial class Catch : Node3D
 {
-    public CatchData Data { get; private set; }
+	public CatchData Data { get; private set; }
 
-    public static Catch Create(CatchData data)
-    {
-        Vector3 size = Vector3.One * data.Size;
-        StandardMaterial3D material = new() { AlbedoColor = data.Color };
+	public static Catch Create(CatchData data)
+	{
+		Catch result = new() { Data = data, Name = data.Name };
 
-        Catch result = new() { Data = data, Name = data.Name };
-        result.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = size } });
-        result.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size, Material = material } });
-        return result;
-    }
+		if (data.Model == null)
+		{
+			GD.PushError($"CatchData \"{data.Name}\" n'a pas de Model.");
+			return result;
+		}
+
+		result.AddChild(data.Model.Instantiate<Node3D>());
+		return result;
+	}
 }

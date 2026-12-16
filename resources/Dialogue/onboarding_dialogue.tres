@@ -1,0 +1,54 @@
+[gd_resource type="Resource" format=3 uid="uid://br0bue5i6b143"]
+
+[ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="1_dline"]
+[ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="2_dseq"]
+
+[sub_resource type="Resource" id="Resource_ob0"]
+script = ExtResource("1_dline")
+Text = "psst… fresh meat… don’t touch anything and listen."
+
+[sub_resource type="Resource" id="Resource_ob1"]
+script = ExtResource("1_dline")
+Text = "in front of you,there is the pit with your fishing crane.Use [color=#c23326]left click[/color] to start interacting with your fishing crane.
+"
+CharactersPerSecond = 27.0
+
+[sub_resource type="Resource" id="Resource_j7ex8"]
+script = ExtResource("1_dline")
+Text = " Use [color=#c23326]Z[/color] to send the line in the fishing area. [color=#c23326]hold left click[/color] to drop the bait in the sea. "
+metadata/_custom_type_script = "uid://bc3006fgv1oin"
+
+[sub_resource type="Resource" id="Resource_ob2"]
+script = ExtResource("1_dline")
+Text = "[color=#c23326]spam left click[/color]  when something bite to try to pull it back. wait for it to go up then use [color=#c23326]S[/color] to drag the line back. 
+"
+CharactersPerSecond = 27.0
+
+[sub_resource type="Resource" id="Resource_5pajh"]
+script = ExtResource("1_dline")
+Text = "Finally, You can [color=#c23326] left click[/color] to drop your fishes in your bucket.
+"
+metadata/_custom_type_script = "uid://bc3006fgv1oin"
+
+[sub_resource type="Resource" id="Resource_ob3"]
+script = ExtResource("1_dline")
+Text = "look at the screens, everything you sell earns you [color=#c23326]money[/color] and pays off your debt. until it’s paid, you stay chained here."
+CharactersPerSecond = 26.0
+
+[sub_resource type="Resource" id="Resource_ob4"]
+script = ExtResource("1_dline")
+Text = "look at your left. This is the [color=#c23326]upgrade screen[/color].That's where you buy fishing stuff for… you know… fishing
+"
+CharactersPerSecond = 27.0
+
+[sub_resource type="Resource" id="Resource_ob5"]
+script = ExtResource("1_dline")
+Text = "You can exit interacting at any moment with a simple [color=#c23326]right click[/color]. so fish… or you’ll end up like the others, swallowed up by the [shake rate=24 level=12][color=#c23326]bukvrak…[/color][/shake]  "
+CharactersPerSecond = 23.0
+CameraShake = 0.035
+TriggerKnock = true
+
+[resource]
+script = ExtResource("2_dseq")
+Id = "onboarding"
+Lines = [SubResource("Resource_ob0"), SubResource("Resource_ob1"), SubResource("Resource_j7ex8"), SubResource("Resource_ob2"), SubResource("Resource_5pajh"), SubResource("Resource_ob3"), SubResource("Resource_ob4"), SubResource("Resource_ob5")]

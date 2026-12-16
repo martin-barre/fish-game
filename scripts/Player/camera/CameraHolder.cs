@@ -10,9 +10,12 @@ public partial class CameraHolder : Node3D
 	// holder movement
 	[Export] private Node3D m_originalPosition;
 	[Export] private float m_roomDistance;
+	[Export] private float m_roomLookAngle = 20f;
 
 
 	private BVCamera m_currentCamera;
+
+	public Node3D FocusedTarget { get; private set; }
 
 	public void Init()
 	{
@@ -31,9 +34,9 @@ public partial class CameraHolder : Node3D
 
 	private Tween m_yRotationTween;
 	private Tween m_positionTween;
-	public void HandleClickEvent(bool rightClick)
+	public void HandleClickEvent(MouseButton button)
 	{
-		if (rightClick)
+		if (button == MouseButton.Right)
 		{
 			RightClickBehavior();
 			return;
@@ -46,6 +49,7 @@ public partial class CameraHolder : Node3D
 		if (m_currentCamera is RoomCamera rc)
 		{
 			m_currentCamera = new CockpitCamera(m_cameraNode, GetTree(), m_interactionRay);
+			FocusedTarget = null;
 
 			m_positionTween?.Kill();
 			m_positionTween = CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
@@ -87,7 +91,10 @@ public partial class CameraHolder : Node3D
 			m_yRotationTween.TweenProperty(this, "rotation:y", targetYaw, 1f);
 			m_positionTween.TweenProperty(this, "position", Position + lookDir * m_roomDistance, 1f);
 			
-			m_currentCamera = new RoomCamera(m_cameraNode, GetTree());
+			m_currentCamera = new RoomCamera(m_cameraNode, GetTree(), m_roomLookAngle);
+
+			Node3D target = hit as Node3D;
+			m_positionTween.Finished += () => FocusedTarget = target;
 		}
 	}
 

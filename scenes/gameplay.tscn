@@ -1,21 +1,1073 @@
 [gd_scene format=3 uid="uid://dpepwd1glk6rm"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_37tqn"]
+[ext_resource type="PackedScene" uid="uid://ba2xm2dbnq5gb" path="res://scenes/camera_test.tscn" id="1_ctvyo"]
+[ext_resource type="Texture2D" uid="uid://dy4jgkywbd6yp" path="res://_Art/texture/texture_01.png" id="2_qixtg"]
+[ext_resource type="Material" uid="uid://cmjjdj3i826yi" path="res://_Art/materials/M_RedGrid.tres" id="3_nt65e"]
+[ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://_Art/texture/pixelarteffect.gdshader" id="4_bhmdk"]
+[ext_resource type="PackedScene" uid="uid://dvojcrm7yb7e7" path="res://_Art/mesh/msh_chair.fbx" id="5_rqnht"]
+[ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="5_s5y6v"]
+[ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/FishingController.cs" id="6_407ns"]
+[ext_resource type="PackedScene" uid="uid://b75routw5ecpw" path="res://_Art/mesh/msh_right-handle.fbx" id="6_srvxn"]
+[ext_resource type="PackedScene" uid="uid://dbac4e8k166mm" path="res://_Art/mesh/msh_left-handle.fbx" id="7_sqtar"]
+[ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="7_w3w6i"]
+[ext_resource type="PackedScene" uid="uid://dhykru3qg6hp1" path="res://_Art/mesh/props/msh_screen_02.fbx" id="8_67d6o"]
+[ext_resource type="PackedScene" uid="uid://u18iiqf56alp" path="res://prefabs/fishing_line.tscn" id="8_pv71h"]
+[ext_resource type="PackedScene" uid="uid://ckmj67xiv6xi0" path="res://_Art/mesh/props/msh_screen_01.fbx" id="9_5vu4g"]
+[ext_resource type="PackedScene" path="res://prefabs/ui/money_screen.tscn" id="9_m6b5a"]
+[ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://prefabs/ui/duel_gauge_screen.tscn" id="10_mesn4"]
+[ext_resource type="PackedScene" uid="uid://qsxxbx2rad2l" path="res://_Art/mesh/props/msh_pipe-tiny-curve.fbx" id="10_s6y8e"]
+[ext_resource type="PackedScene" uid="uid://04hady7arkk3" path="res://prefabs/fishing_leds.tscn" id="11_525vb"]
+[ext_resource type="PackedScene" uid="uid://bxsk71644exba" path="res://_Art/mesh/props/msh_pipe-tiny.fbx" id="11_s1tv7"]
+[ext_resource type="PackedScene" uid="uid://dlemuusgy345h" path="res://_Art/mesh/msh_machine-arm.fbx" id="12_qixtg"]
+[ext_resource type="Script" uid="uid://buh1bytyg6n2j" path="res://scripts/Dialogue/DialogueDoor.cs" id="13_mesn4"]
+[ext_resource type="Script" uid="uid://bvvtshekhydad" path="res://scripts/Common/LightFlicking.gd" id="14_25e7j"]
+[ext_resource type="Script" uid="uid://cx0c7pe0njph3" path="res://scripts/Dialogue/DialogueBox.cs" id="14_525vb"]
+[ext_resource type="Script" uid="uid://dg0n57dmx62xt" path="res://scripts/Dialogue/DialogueController.cs" id="15_25e7j"]
+[ext_resource type="Shader" uid="uid://b7dbhyr26vny8" path="res://_Art/texture/seaeffect.gdshader" id="15_t4x03"]
+[ext_resource type="Resource" uid="uid://br0bue5i6b143" path="res://resources/Dialogue/onboarding_dialogue.tres" id="17_ucu43"]
+[ext_resource type="Resource" uid="uid://xp4p6k1fpj2f" path="res://resources/Dialogue/first_horror_dialogue.tres" id="18_cuhxg"]
+[ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
+[ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
+[ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_w1hta"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_28f34"]
+shader = ExtResource("4_bhmdk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_3v6uj"]
+size = Vector2(1280, 720)
+center_offset = Vector3(640, 360, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25e7j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t4x03"]
+albedo_texture = ExtResource("2_qixtg")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ucu43"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cuhxg"]
+albedo_texture = ExtResource("2_qixtg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vrqbj"]
+albedo_texture = ExtResource("2_qixtg")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_gm2mb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memo_board"]
+albedo_color = Color(0.11, 0.1, 0.09, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_mesn4"]
+material = SubResource("StandardMaterial3D_memo_board")
+size = Vector3(0.95, 1.15, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memo_paper"]
+albedo_color = Color(0.67, 0.63, 0.5, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_525vb"]
+material = SubResource("StandardMaterial3D_memo_paper")
+size = Vector3(0.86, 1.06, 0.02)
+
+[sub_resource type="SystemFont" id="SystemFont_25e7j"]
+font_names = PackedStringArray("Courier New")
+font_weight = 950
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
+size = Vector3(0.95, 1.15, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.2, 0.4, 0.45, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rqnht"]
+material = SubResource("StandardMaterial3D_water")
+size = Vector3(16, 5, 16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emm6f"]
+transparency = 1
+albedo_color = Color(1, 0.9647059, 0.38039216, 0.47058824)
+
+[sub_resource type="BoxMesh" id="BoxMesh_srvxn"]
+material = SubResource("StandardMaterial3D_emm6f")
+size = Vector3(2, 2, 2)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ucu43"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_cuhxg"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="BoxMesh" id="BoxMesh_3v6uj"]
+material = ExtResource("3_nt65e")
+size = Vector3(1.021, 0.331, 0.093)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4bo10"]
+shading_mode = 0
+albedo_color = Color(0.01, 0.01, 0.01, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sqtar"]
+material = SubResource("StandardMaterial3D_4bo10")
+size = Vector3(1.0357239, 0.37830812, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qtqi"]
+albedo_color = Color(0.88, 0.85, 0.72, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.75, 0.7, 0.5, 1)
+emission_energy_multiplier = 1.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_67d6o"]
+material = SubResource("StandardMaterial3D_6qtqi")
+radius = 0.064
+height = 0.115
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q53c7"]
+shading_mode = 0
+albedo_color = Color(0.02, 0.01, 0.01, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5vu4g"]
+material = SubResource("StandardMaterial3D_q53c7")
+radius = 0.025
+height = 0.036
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukqcy"]
+albedo_color = Color(0.5, 0.08, 0.06, 1)
+emission_enabled = true
+emission = Color(0.85, 0.1, 0.06, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s6y8e"]
+material = SubResource("StandardMaterial3D_ukqcy")
+top_radius = 0.075
+bottom_radius = 0.09
+height = 0.16
+
+[sub_resource type="Animation" id="Animation_alarm_blink"]
+resource_name = "alarm_blink"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Alarm/AlarmLight:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 6.5, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_hatch_open"]
+resource_name = "hatch_open"
+length = 0.85
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HatchShutter:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.28, 0.85),
+"transitions": PackedFloat32Array(0.5, 1, 0.35, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0.07), Vector3(0.11, 0, 0.07), Vector3(0.11, 0, 0.07), Vector3(1.05, 0, 0.07)]
+}
+
+[sub_resource type="Animation" id="Animation_knock"]
+resource_name = "knock"
+length = 0.54
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:z")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.035, 0.12, 0.195, 0.23, 0.315, 0.39, 0.425, 0.51),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [3.6, 3.565, 3.6, 3.6, 3.565, 3.6, 3.6, 3.565, 3.6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s1tv7"]
+_data = {
+&"alarm_blink": SubResource("Animation_alarm_blink"),
+&"hatch_open": SubResource("Animation_hatch_open"),
+&"knock": SubResource("Animation_knock")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_37dvx"]
+size = Vector3(1.6, 2.2, 0.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vrqbj"]
+shader = ExtResource("4_bhmdk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_gm2mb"]
+size = Vector2(1280, 720)
+center_offset = Vector3(640, 360, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q53c7"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jhs7r"]
+noise = SubResource("FastNoiseLite_q53c7")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a1hch"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_28f34"]
+noise = SubResource("FastNoiseLite_a1hch")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ltp5q"]
+render_priority = 0
+shader = ExtResource("15_t4x03")
+shader_parameter/primary_color = Color(0, 0, 0.42745098, 1)
+shader_parameter/roughness = 0.05
+shader_parameter/normalmap_a = SubResource("NoiseTexture2D_jhs7r")
+shader_parameter/normalmap_b = SubResource("NoiseTexture2D_28f34")
+shader_parameter/normalmap_a_strength = 1.08
+shader_parameter/normalmap_b_strength = -0.27
+shader_parameter/movement_direction = Vector2(0.16, 0.25)
+shader_parameter/movement_strength = 0.02
+shader_parameter/uv_scale = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3v6uj"]
+material = SubResource("ShaderMaterial_ltp5q")
+size = Vector2(38.05, 47.98)
+
+[sub_resource type="Environment" id="Environment_rqnht"]
+fog_enabled = true
+fog_light_color = Color(0.38431373, 0.5058824, 0.69803923, 1)
+fog_light_energy = 0.02
+fog_density = 0.1
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_gi_inject = 0.47
+volumetric_fog_length = 17.45
+volumetric_fog_sky_affect = 0.217
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p5dy6"]
+shader = ExtResource("4_bhmdk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_o7tkd"]
+size = Vector2(1280, 720)
+center_offset = Vector3(640, 360, 0)
+
+[sub_resource type="Animation" id="Animation_camera_shake"]
+resource_name = "camera_shake"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:h_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.04, -0.035, 0.025, -0.015, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:v_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.035, 0.03, -0.02, 0.015, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_81iov"]
+_data = {
+&"camera_shake": SubResource("Animation_camera_shake")
+}
+
+[sub_resource type="Animation" id="Animation_look_door"]
+resource_name = "look_door"
+length = 0.95
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CameraSystem/CameraHolder:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../CameraSystem/CameraHolder:rotation:y")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.5707964, 3.1415927]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:rotation:x")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.04, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_look_grue"]
+resource_name = "look_grue"
+length = 0.95
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CameraSystem/CameraHolder:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0.5), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../CameraSystem/CameraHolder:rotation:y")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.1415927, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:rotation:x")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.02]
+}
+
+[sub_resource type="Animation" id="Animation_look_screens"]
+resource_name = "look_screens"
+length = 0.95
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CameraSystem/CameraHolder:rotation:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.93]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:rotation:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.02, -0.07]
+}
+
+[sub_resource type="Animation" id="Animation_look_shop"]
+resource_name = "look_shop"
+length = 0.95
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CameraSystem/CameraHolder:rotation:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.93, 1.5707964]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:rotation:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.07, -0.04]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_slt2r"]
+_data = {
+&"look_door": SubResource("Animation_look_door"),
+&"look_grue": SubResource("Animation_look_grue"),
+&"look_screens": SubResource("Animation_look_screens"),
+&"look_shop": SubResource("Animation_look_shop")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yjd84"]
+shader = ExtResource("20_gm2mb")
+shader_parameter/float_speed = 1.6
+shader_parameter/float_amplitude = 1.5
+shader_parameter/shake_speed = 18.0
+shader_parameter/shake_amplitude = 0.7
+
+[sub_resource type="SystemFont" id="SystemFont_wexui"]
+font_names = PackedStringArray("Courier New", "Consolas", "Monospace")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="Animation" id="Animation_intro_fade_in"]
+resource_name = "intro_fade_in"
+length = 1.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("IntroFadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_typewrite"]
+resource_name = "typewrite"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogueLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ww381"]
+_data = {
+&"intro_fade_in": SubResource("Animation_intro_fade_in"),
+&"typewrite": SubResource("Animation_typewrite")
+}
+
+[sub_resource type="BoxMesh" id="BoxMesh_t4x03"]
 
 [node name="Gameplay" type="Node3D" unique_id=1060376364]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=276270155]
-transform = Transform3D(0.70710677, 0.5, -0.50000006, 0, 0.7071068, 0.70710677, 0.7071068, -0.49999997, 0.5, 0, 20, 0)
+[node name="Meshes" type="Node" parent="." unique_id=625311319]
 
-[node name="Plane" type="MeshInstance3D" parent="." unique_id=849436060]
-transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
-mesh = SubResource("PlaneMesh_37tqn")
+[node name="Screens" type="Node" parent="Meshes" unique_id=1945547029]
 
-[node name="Cube" type="MeshInstance3D" parent="." unique_id=884688831]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("BoxMesh_w1hta")
+[node name="msh_screen_02" parent="Meshes/Screens" unique_id=111470377 instance=ExtResource("8_67d6o")]
+transform = Transform3D(0.5880128, 0.86552405, -1.7562777, 0.009207236, 1.8325244, 0.9061831, 1.9579476, -0.26855233, 0.5231856, 0.876691, -0.50296736, -0.4440089)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=699137282]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 5, 5)
+[node name="msh_screen_01" parent="Meshes/Screens" unique_id=1814795031 instance=ExtResource("9_5vu4g")]
+transform = Transform3D(1.3528084, -0.44845745, -1.6147032, 0.006168833, 2.076481, -0.57154024, 1.6758118, 0.35437602, 1.3055819, 0.6177786, -0.18217465, -1.480675)
+
+[node name="Pipes" type="Node" parent="Meshes" unique_id=896650357]
+
+[node name="msh_pipe-tiny-curve" parent="Meshes/Pipes" unique_id=402137758 instance=ExtResource("10_s6y8e")]
+transform = Transform3D(2.8933449, 0, -2.8933449, 0, 4.0918074, 0, 2.8933449, 0, 2.8933449, 1.1147331, 1.14253, 1.8492246)
+
+[node name="msh_pipe-tiny" parent="Meshes/Pipes" unique_id=1640777885 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, -1.953169, 1.990698)
+
+[node name="msh_pipe-tiny2" parent="Meshes/Pipes" unique_id=852938655 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, -1.1792443, 1.990698)
+
+[node name="msh_pipe-tiny3" parent="Meshes/Pipes" unique_id=681412574 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, -0.40531957, 1.990698)
+
+[node name="msh_pipe-tiny4" parent="Meshes/Pipes" unique_id=908709686 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, 0.3686051, 1.990698)
+
+[node name="msh_pipe-tiny5" parent="Meshes/Pipes" unique_id=884540877 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 1.4642185, 1.68591, -1.3789208)
+
+[node name="msh_pipe-tiny6" parent="Meshes/Pipes" unique_id=974057550 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 0.6902939, 1.68591, -1.3789208)
+
+[node name="msh_pipe-tiny7" parent="Meshes/Pipes" unique_id=2023489538 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, -0.08363086, 1.6859099, -1.3789208)
+
+[node name="msh_pipe-tiny8" parent="Meshes/Pipes" unique_id=1376664235 instance=ExtResource("11_s1tv7")]
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, -0.8575555, 1.6859099, -1.3789208)
+
+[node name="PixelShader" type="MeshInstance2D" parent="." unique_id=1556991201]
+texture_filter = 1
+material = SubResource("ShaderMaterial_28f34")
+mesh = SubResource("QuadMesh_3v6uj")
+
+[node name="Room" type="CSGCombiner3D" parent="." unique_id=65480938]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Room" unique_id=1244315727]
+transform = Transform3D(0.14285715, 0, 0, 0, -6.2444863e-09, 0.14285715, 0, -0.14285715, -6.2444863e-09, 0, 0.5775125, 0.00022860937)
+visible = false
+light_color = Color(0.7112833, 0.46207422, 0.29847574, 1)
+light_energy = 9.375
+light_specular = 10.18
+spot_range = 12.674
+spot_attenuation = 1.24
+spot_angle = 28.29
+
+[node name="Roof" type="CSGMesh3D" parent="Room" unique_id=665144806]
+transform = Transform3D(-1.6018201e-07, 0, -0.92125416, 0, 0.035839945, 0, 0.9831902, 0, -1.5009135e-07, 0.021734776, 0.29884893, 0.16303271)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="Center" type="CSGMesh3D" parent="Room" unique_id=1644237142]
+transform = Transform3D(-3.3389306e-08, 0, -0.20182437, 0, 0.019802859, 0, 0.20494209, 0, -3.2881363e-08, 0, -0.2673723, 0)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="Ground" type="CSGMesh3D" parent="Room" unique_id=332320821]
+transform = Transform3D(-1.2845142e-07, 0, -0.67411023, 0, 0.01980286, 0, 0.78842944, 0, -1.09826495e-07, 0, -0.28639212, 0.15396425)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="Upgrade_Screen" type="CSGMesh3D" parent="Room" unique_id=370979230]
+transform = Transform3D(0.027640518, -0.016932605, 0, 0.0025487072, 0.1836327, 0, 0, 0, 0.22959608, -0.30507135, -0.020188004, -0.0007395822)
+mesh = SubResource("BoxMesh_ucu43")
+material = ExtResource("3_nt65e")
+
+[node name="Screen_1" type="CSGMesh3D" parent="Room" unique_id=206925476]
+transform = Transform3D(-0.015821837, -0.021874798, -0.087738834, -0.0054916763, 0.11134402, 0.0029426995, 0.012729462, 0.02084657, -0.107783765, 0.12942354, 0.005229703, -0.1646342)
+visible = false
+material_override = SubResource("StandardMaterial3D_cuhxg")
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_vrqbj")
+
+[node name="Screen_2" type="CSGMesh3D" parent="Room" unique_id=1106711013]
+transform = Transform3D(-0.016429735, 0.029030796, -0.03195856, 0.006700686, 0.07899622, -0.0061849165, 0.0042283367, -0.012383257, -0.11437771, 0.16302308, -0.061485786, -0.0376981)
+visible = false
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_vrqbj")
+
+[node name="Walls" type="CSGCombiner3D" parent="Room" unique_id=671459660]
+
+[node name="Arbre_Mecs" type="CSGCombiner3D" parent="Room/Walls" unique_id=1112846906]
+
+[node name="CSGMesh3D8" type="CSGMesh3D" parent="Room/Walls/Arbre_Mecs" unique_id=2000658410]
+transform = Transform3D(0.0029063497, 0.028083391, 0.009011199, -0.014245202, 0.011479531, 0.00015852784, -0.002773167, -0.029535959, 0.00862965, 0.14209506, 0.023351671, -0.17744833)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D9" type="CSGMesh3D" parent="Room/Walls/Arbre_Mecs" unique_id=1122463086]
+transform = Transform3D(0.00958707, -0.00026988942, 0.009661369, 0.00029952533, 0.14279896, -0.00023262978, -0.010188846, 0.003943938, 0.0090839155, 0.15929158, 0.100008935, -0.19392732)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="Room/Walls/Arbre_Mecs" unique_id=565373220]
+transform = Transform3D(0.010359324, -0.06221311, -0.006792665, 0.00057202944, 0.11279122, -0.008121266, 0.0093899565, 0.06176449, 0.007988642, 0.12543899, 0.23211725, -0.15708713)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D10" type="CSGMesh3D" parent="Room/Walls/Arbre_Mecs" unique_id=1153246715]
+transform = Transform3D(0.0006109806, 0.040136397, 0.0039410195, -0.014708098, 0.0030402087, -0.001068273, -0.0015367946, -0.013139864, 0.011790878, 0.19839104, -0.050343473, -0.042547654)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Room/Walls" unique_id=1627252381]
+transform = Transform3D(0.08000001, 0, 0, 0, 0.5973325, 0, 0, 0, 0.36, -0.4175796, 0.018102646, -0.0078063034)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D15" type="CSGMesh3D" parent="Room/Walls" unique_id=477236351]
+transform = Transform3D(0.14606851, 0, 0, 0, 0.14785737, 0, 0, 0, 0.2749605, -0.3042442, -0.20663494, -0.0079790205)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D16" type="CSGMesh3D" parent="Room/Walls" unique_id=784276732]
+transform = Transform3D(0.14606851, 0, 0, 0, 0.22071859, 0, 0, 0, 0.26772436, -0.3042442, 0.20640963, -0.004360944)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="Room/Walls" unique_id=937874055]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.5973325, 0, 0, 0, 0.14400001, -0.30514064, 0.018102646, -0.20950715)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="Room/Walls" unique_id=183420377]
+transform = Transform3D(-8.742277e-09, 0, -0.6, 0, 0.5973325, 0, 0.19999999, 0, -2.6226834e-08, 0.013931721, 0.018102646, 0.6385998)
+mesh = SubResource("BoxMesh_gm2mb")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="Room/Walls" unique_id=647443275]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.5973325, 0, 0, 0, 0.60000014, 0.30527592, 0.018102646, 5.9604645e-08)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="Room/Walls" unique_id=508159327]
+transform = Transform3D(0.16491374, 0, 0, 0, 0.5973325, 0, 0, 0, 0.17049892, -0.2875976, 0.018102646, 0.2147507)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D13" type="CSGMesh3D" parent="Room/Walls" unique_id=47730560]
+transform = Transform3D(-0.13999997, 0, 0, 0, 0.59733236, 0, 5.2154063e-09, 0, -0.25789285, 0.24387985, 0.018102705, 0.4289465)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D18" type="CSGMesh3D" parent="Room/Walls" unique_id=1986896488]
+transform = Transform3D(-0.13999997, 0, 0, 0, 0.59733236, 0, 5.2154063e-09, 0, -0.25789285, -0.23534197, 0.018102705, 0.4289465)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D27" type="CSGMesh3D" parent="Room/Walls" unique_id=539855457]
+transform = Transform3D(-2.1585015e-08, 0, -0.6189429, 0, 0.119466506, 0, 0.11200018, 0, -7.385318e-09, -0.021222584, 0.25703567, -0.32112285)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="Room/Walls" unique_id=1898723747]
+transform = Transform3D(0.106479995, 0, 0, 0, 0.5973325, 0, 0, 0, 0.043200005, -0.42329443, 0.018102646, 0.15110123)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="Room/Walls" unique_id=396594694]
+transform = Transform3D(0.106479995, 0, 0, 0, 0.5973325, 0, 0, 0, 0.043200005, -0.43696094, 0.018102646, -0.15982312)
+mesh = SubResource("BoxMesh_ucu43")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D28" type="CSGMesh3D" parent="Room/Walls" unique_id=745242147]
+transform = Transform3D(-2.1585008e-08, 0, -0.66040885, 0, 0.11946651, 0, 0.11200019, 0, -7.880097e-09, 0.0041225106, -0.32604933, -0.21535271)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="Door" type="CSGCombiner3D" parent="Room" unique_id=1328057545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0017062128, 0, 0.2613341)
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="Room/Door" unique_id=1082346600]
+transform = Transform3D(-2.6226832e-09, 0, -0.25106382, 0, 0.41813272, 0, 0.06, 0, -1.0974348e-08, 0.001316607, -0.07235186, 0.28660834)
+material_override = ExtResource("3_nt65e")
+mesh = SubResource("BoxMesh_gm2mb")
+material = ExtResource("3_nt65e")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="Room/Door" unique_id=801139702]
+transform = Transform3D(-2.622683e-09, 0, -0.050212763, 0, 0.41813272, 0, 0.059999995, 0, -2.1948694e-09, 0.15179288, -0.07235186, 0.28099674)
+mesh = SubResource("BoxMesh_gm2mb")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D13" type="CSGMesh3D" parent="Room/Door" unique_id=533613961]
+transform = Transform3D(-2.622683e-09, 0, -0.050212763, 0, 0.41813272, 0, 0.059999995, 0, -2.1948694e-09, -0.14716381, -0.07235186, 0.28099674)
+mesh = SubResource("BoxMesh_gm2mb")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D18" type="CSGMesh3D" parent="Room/Door" unique_id=705753038]
+transform = Transform3D(5.409668e-16, 0.34890804, 2.1948698e-09, 2.6226834e-09, -1.5251253e-08, 0.050212763, 0.059999995, 0, -2.1948698e-09, 0.0024452507, 0.16182089, 0.28099674)
+mesh = SubResource("BoxMesh_gm2mb")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="Grue" type="CSGCombiner3D" parent="Room" unique_id=453596237]
+
+[node name="Pipes" type="CSGCombiner3D" parent="Room/Grue" unique_id=1808248554]
+
+[node name="CSGMesh3D14" type="CSGMesh3D" parent="Room/Grue/Pipes" unique_id=1716953633]
+transform = Transform3D(-0.012599998, 0, 0, 4.693866e-10, -1.8277158e-08, -0.012894637, -2.051754e-17, -0.4181326, 5.6364247e-10, 0.28911334, 0.24902241, 0.09414525)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D17" type="CSGMesh3D" parent="Room/Grue/Pipes" unique_id=584238591]
+transform = Transform3D(-0.0126, 0, 0, -4.1035084e-17, -0.08362653, 1.1272852e-09, -4.693866e-10, 7.3108617e-09, 0.012894639, 0.28911334, 0.2044573, 0.21781221)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D19" type="CSGMesh3D" parent="Room/Grue/Pipes" unique_id=1088618497]
+transform = Transform3D(-0.0126, 0, 0, -4.1035084e-17, -0.08362653, 1.1272852e-09, -4.693866e-10, 7.3108617e-09, 0.012894639, 0.28911334, 0.27606833, -0.122199446)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CSGMesh3D20" type="CSGMesh3D" parent="Room/Grue/Pipes" unique_id=573474599]
+transform = Transform3D(-0.034708783, 0, 0, -1.1303792e-16, -0.5877695, 3.100067e-09, -1.2930028e-09, 5.1384447e-08, 0.03546062, -0.20954603, -0.009770349, -0.17354433)
+mesh = SubResource("BoxMesh_25e7j")
+material = SubResource("StandardMaterial3D_t4x03")
+
+[node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("m_inputManager") instance=ExtResource("1_ctvyo")]
+m_inputManager = NodePath("../InputManager")
+
+[node name="CameraHolder" parent="CameraSystem" index="1" unique_id=1369929120]
+m_roomDistance = 0.4
+
+[node name="msh_chair" parent="CameraSystem/CameraHolder" index="0" unique_id=1793145831 instance=ExtResource("5_rqnht")]
+transform = Transform3D(1.7040946, 0, 0, 0, 1.7040946, 0, 0, 0, 1.7040946, -0.0026483834, -1.905513, 0.20818287)
+
+[node name="msh_right-handle" parent="CameraSystem/CameraHolder" index="1" unique_id=327732055 instance=ExtResource("6_srvxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334369, -0.7611687, -0.32811517)
+
+[node name="msh_left-handle" parent="CameraSystem/CameraHolder" index="2" unique_id=698973067 instance=ExtResource("7_sqtar")]
+transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.5610708, -0.7467265, -0.40952826)
+
+[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="0" unique_id=1944928239]
+transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="0" unique_id=118590072]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.656613e-08, 0, 1.0554652)
+
+[node name="MeshInstance3D" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="1" unique_id=512650263]
+visible = false
+
+[node name="OmniLight3D" parent="CameraSystem/Area3D2/MeshInstance3D" index="0" unique_id=1819247955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022637278, 0.45629364, 9.313226e-10)
+light_color = Color(0.9530961, 0.7766788, 0.533537, 1)
+light_energy = 0.3
+
+[node name="OmniLight3D" parent="CameraSystem/Area3D2/MeshInstance3D/MeshInstance3D" parent_id_path=PackedInt32Array(692509052, 844265633) index="0" unique_id=1986236400]
+visible = false
+
+[node name="Shop" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="2" unique_id=42448130]
+transform = Transform3D(-0.60289925, 0, -4.4760128e-07, 0, 0.67499626, 0, 1.0541425e-07, 0, -2.559981, -0.011367917, -0.020587713, 1.1455307)
+m_debugStartMoney = 0
+
+[node name="MeshInstance3D" parent="CameraSystem/Area3D" parent_id_path=PackedInt32Array(692509052, 22244694) index="1" unique_id=598735186]
+visible = false
+
+[node name="OmniLight3D" parent="CameraSystem/Area3D/MeshInstance3D" index="0" unique_id=493016318]
+visible = false
+
+[node name="MeshInstance3D" parent="CameraSystem/Area3D/MeshInstance3D" index="1" unique_id=879087928]
+visible = false
+
+[node name="OmniLight3D" parent="CameraSystem/Area3D/MeshInstance3D/MeshInstance3D" index="0" unique_id=1916098768]
+visible = false
+
+[node name="InputManager" type="Node" parent="." unique_id=1231753534]
+script = ExtResource("5_s5y6v")
+
+[node name="FishingController" type="Node" parent="." unique_id=941801149 node_paths=PackedStringArray("InputManager", "FishingLine", "Water", "Box", "CameraShake", "Player", "FocusArea")]
+script = ExtResource("6_407ns")
+InputManager = NodePath("../InputManager")
+FishingLine = NodePath("../FishingLine")
+Water = NodePath("../Water")
+Box = NodePath("../Box")
+CatchTable = ExtResource("7_w3w6i")
+CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
+Player = NodePath("../CameraSystem")
+FocusArea = NodePath("../CameraSystem/Area3D")
+
+[node name="FishingLine" parent="." unique_id=2097421638 instance=ExtResource("8_pv71h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2.9999998)
+
+[node name="ControlsMemo" type="Node3D" parent="." unique_id=970269757]
+transform = Transform3D(0.09062448, 0.0022670918, -0.99588263, -0.024997396, 0.9996875, 0, 0.9955714, 0.024894474, 0.09065281, 1.41577, 0.17263758, 0.39487344)
+
+[node name="BackingMesh" type="MeshInstance3D" parent="ControlsMemo" unique_id=285379795]
+mesh = SubResource("BoxMesh_mesn4")
+
+[node name="PaperMesh" type="MeshInstance3D" parent="ControlsMemo" unique_id=1172330175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("BoxMesh_525vb")
+
+[node name="MemoLabel" type="Label3D" parent="ControlsMemo" unique_id=546917810]
+transform = Transform3D(0.91364604, 0, 0, -1.8626451e-09, 1.1741129, 2.3283064e-10, 7.450581e-09, 0, 0.92000026, 0, 0, 0.025000095)
+pixel_size = 0.0022
+shaded = true
+modulate = Color(0.11, 0.09, 0.08, 1)
+text = "MEMO CONTROLS
+
+LOOK : Mouse
+INTERACT : Left Click
+EXIT : Right Click
+DROP BAIT : Hold Left Click
+FIGHT FISH : Spam Left Click
+CRANE : Z / S
+"
+font = SubResource("SystemFont_25e7j")
+font_size = 24
+outline_size = 0
+line_spacing = 10.0
+
+[node name="InteractArea" type="Area3D" parent="ControlsMemo" unique_id=1327149186]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ControlsMemo/InteractArea" unique_id=37425895]
+shape = SubResource("BoxShape3D_t4x03")
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=274955689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.569376, -8)
+mesh = SubResource("BoxMesh_rqnht")
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=1676216281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, -3)
+mesh = SubResource("BoxMesh_srvxn")
+
+[node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
+transform = Transform3D(0.6281288, -0.20822544, -0.7497308, 0.0028642798, 0.9641411, -0.2653747, 0.77810407, 0.16454205, 0.60620135, 0.8496214, 0.02657652, -1.099169)
+texture = SubResource("ViewportTexture_ucu43")
+Player = NodePath("../CameraSystem")
+
+[node name="DuelGaugeScreen" parent="." unique_id=1847263051 node_paths=PackedStringArray("FishingController") instance=ExtResource("10_mesn4")]
+transform = Transform3D(0.8848101, -0.037867744, -0.46441066, -0.07138062, 0.97391164, -0.21540877, 0.4604519, 0.22374585, 0.85902375, 0.27005735, -0.0070648436, -1.3600373)
+texture = SubResource("ViewportTexture_cuhxg")
+FishingController = NodePath("../FishingController")
+
+[node name="FishingLeds" parent="." unique_id=922655476 node_paths=PackedStringArray("FishingController") instance=ExtResource("11_525vb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -6.0859118)
+FishingController = NodePath("../FishingController")
+
+[node name="msh_machine-arm" parent="." unique_id=2019405170 instance=ExtResource("12_qixtg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.185911)
+
+[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
+script = ExtResource("13_mesn4")
+InteractionArea = NodePath("InteractionArea")
+Eyes = NodePath("DoorEyes")
+AlarmLight = NodePath("Alarm/AlarmLight")
+AlarmPlayer = NodePath("AlarmPlayer")
+HatchPlayer = NodePath("HatchPlayer")
+KnockPlayer = NodePath("KnockPlayer")
+
+[node name="HatchShutter" type="MeshInstance3D" parent="DoorDialogueRig" unique_id=795867023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06999993)
+mesh = SubResource("BoxMesh_3v6uj")
+
+[node name="DarkBg" type="MeshInstance3D" parent="DoorDialogueRig" unique_id=572444743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007492015, -0.01701051, -0.024540901)
+mesh = SubResource("BoxMesh_sqtar")
+
+[node name="DoorEyes" type="Node3D" parent="DoorDialogueRig" unique_id=2051575416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
+
+[node name="LeftEye" type="MeshInstance3D" parent="DoorDialogueRig/DoorEyes" unique_id=787910575]
+transform = Transform3D(1.3891221, 0, 0, 0, 2.7091997, 0, 1.4210855e-14, 0, 0.72, -0.13000007, 0, 0)
+mesh = SubResource("SphereMesh_67d6o")
+
+[node name="LeftPupil" type="MeshInstance3D" parent="DoorDialogueRig/DoorEyes/LeftEye" unique_id=2016972262]
+transform = Transform3D(0.524751, 0, 1.0658141e-14, 0, 1.5339986, 0, 0, 0, 1, -3.7252903e-08, 0, 0.05499983)
+mesh = SubResource("SphereMesh_5vu4g")
+
+[node name="RightEye" type="MeshInstance3D" parent="DoorDialogueRig/DoorEyes" unique_id=1053351811]
+transform = Transform3D(1.0927914, 0, 0, 0, 1.2777305, 0, -7.1054274e-15, 0, 0.72, 0.13, 0, 0)
+mesh = SubResource("SphereMesh_67d6o")
+
+[node name="RightPupil" type="MeshInstance3D" parent="DoorDialogueRig/DoorEyes/RightEye" unique_id=1105637472]
+transform = Transform3D(0.40140313, 0, 5.3290705e-15, 0, 0.5696527, 0, -4.973799e-14, 0, 0.44224927, -0.0005715117, 0, 0.05499983)
+mesh = SubResource("SphereMesh_5vu4g")
+
+[node name="EyeGlowLight" type="OmniLight3D" parent="DoorDialogueRig/DoorEyes" unique_id=543170953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+light_color = Color(0.85, 0.82, 0.55, 1)
+light_energy = 0.0
+omni_range = 1.2
+
+[node name="Alarm" type="Node3D" parent="DoorDialogueRig" unique_id=473939253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0.12)
+
+[node name="BeaconMesh" type="MeshInstance3D" parent="DoorDialogueRig/Alarm" unique_id=2043164853]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_s6y8e")
+
+[node name="AlarmLight" type="OmniLight3D" parent="DoorDialogueRig/Alarm" unique_id=795488171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.25)
+light_color = Color(0.95, 0.14, 0.08, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="AlarmPlayer" type="AnimationPlayer" parent="DoorDialogueRig" unique_id=693293104]
+libraries/ = SubResource("AnimationLibrary_s1tv7")
+
+[node name="HatchPlayer" type="AnimationPlayer" parent="DoorDialogueRig" unique_id=1376389280]
+libraries/ = SubResource("AnimationLibrary_s1tv7")
+
+[node name="KnockPlayer" type="AnimationPlayer" parent="DoorDialogueRig" unique_id=885709991]
+libraries/ = SubResource("AnimationLibrary_s1tv7")
+
+[node name="InteractionArea" type="Area3D" parent="DoorDialogueRig" unique_id=667166965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0.08)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorDialogueRig/InteractionArea" unique_id=1364257753]
+shape = SubResource("BoxShape3D_37dvx")
+
+[node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
+layer = 2
+
+[node name="Ambiance_Process" type="Node" parent="PostProcessLayer" unique_id=1676495561]
+
+[node name="Lights" type="Node" parent="PostProcessLayer/Ambiance_Process" unique_id=625213580]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=1245496697]
+transform = Transform3D(0.9759149, 0.2073397, -0.06782609, 0.19602606, -0.6970392, 0.6897175, 0.095728375, -0.68640125, -0.72089493, 3.640458, 0, -18.008297)
+light_color = Color(0.59415144, 0.70900977, 0.9569569, 1)
+light_energy = 0.75
+
+[node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+light_energy = 2.25
+omni_attenuation = -0.19
+script = ExtResource("14_25e7j")
+base_energy = 2.25
+bulb_intensity_range = 0.088
+bulb_flicker_chance = 0.175
+
+[node name="Light_Grue_1" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=183735764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3434975, 0.8380593, -8.094212)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+
+[node name="Light_Grue_2" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=1286795104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2685733, 0.8380593, -8.094212)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+
+[node name="PixelArt_Effect" type="MeshInstance2D" parent="PostProcessLayer/Ambiance_Process" unique_id=401398532]
+texture_filter = 1
+material = SubResource("ShaderMaterial_vrqbj")
+mesh = SubResource("QuadMesh_gm2mb")
+
+[node name="Sea" type="MeshInstance3D" parent="PostProcessLayer/Ambiance_Process" unique_id=261308619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2539332, -11.934755)
+mesh = SubResource("PlaneMesh_3v6uj")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="PostProcessLayer/Ambiance_Process" unique_id=1645415786]
+environment = SubResource("Environment_rqnht")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="PostProcessLayer" unique_id=1869786606]
+material = SubResource("ShaderMaterial_p5dy6")
+mesh = SubResource("QuadMesh_o7tkd")
+
+[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1439629301 node_paths=PackedStringArray("Label", "TypewriterPlayer")]
+script = ExtResource("14_525vb")
+Label = NodePath("DialogueLabel")
+TypewriterPlayer = NodePath("TypewriterPlayer")
+
+[node name="DialogueController" type="Node" parent="DialogueUI" unique_id=1777541025 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueBox", "CameraShakePlayer", "ClickTimer", "CooldownTimer", "ExitTimer")]
+script = ExtResource("15_25e7j")
+InteractionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
+InputManager = NodePath("../../InputManager")
+Door = NodePath("../../DoorDialogueRig")
+DialogueBox = NodePath("..")
+Sequences = [ExtResource("17_ucu43"), ExtResource("18_cuhxg")]
+CameraShakePlayer = NodePath("CameraShakePlayer")
+ClickTimer = NodePath("ClickTimer")
+CooldownTimer = NodePath("CooldownTimer")
+ExitTimer = NodePath("ExitTimer")
+
+[node name="CameraShakePlayer" type="AnimationPlayer" parent="DialogueUI/DialogueController" unique_id=737391950]
+libraries/ = SubResource("AnimationLibrary_81iov")
+
+[node name="ClickTimer" type="Timer" parent="DialogueUI/DialogueController" unique_id=1654998699]
+wait_time = 0.22
+one_shot = true
+
+[node name="CooldownTimer" type="Timer" parent="DialogueUI/DialogueController" unique_id=1970626608]
+wait_time = 1.05
+one_shot = true
+
+[node name="ExitTimer" type="Timer" parent="DialogueUI/DialogueController" unique_id=72404326]
+wait_time = 0.55
+one_shot = true
+
+[node name="OnboardingController" type="Node" parent="DialogueUI" unique_id=1746542155 node_paths=PackedStringArray("DialogueController", "CameraHolder", "InteractionRay", "InputManager", "CameraAnimPlayer", "PrepareTimer", "ZoomTimer")]
+script = ExtResource("19_vrqbj")
+DialogueController = NodePath("../DialogueController")
+CameraHolder = NodePath("../../CameraSystem/CameraHolder")
+InteractionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
+InputManager = NodePath("../../InputManager")
+CameraAnimPlayer = NodePath("CameraAnimPlayer")
+PrepareTimer = NodePath("PrepareTimer")
+ZoomTimer = NodePath("ZoomTimer")
+
+[node name="CameraAnimPlayer" type="AnimationPlayer" parent="DialogueUI/OnboardingController" unique_id=190846717]
+libraries/ = SubResource("AnimationLibrary_slt2r")
+
+[node name="PrepareTimer" type="Timer" parent="DialogueUI/OnboardingController" unique_id=628290094]
+wait_time = 0.02
+one_shot = true
+autostart = true
+
+[node name="ZoomTimer" type="Timer" parent="DialogueUI/OnboardingController" unique_id=2137767218]
+wait_time = 0.14
+one_shot = true
+autostart = true
+
+[node name="DialogueLabel" type="RichTextLabel" parent="DialogueUI" unique_id=1063963873]
+visible = false
+material = SubResource("ShaderMaterial_yjd84")
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -155.0
+offset_right = 380.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.83, 0.79, 0.66, 0.96)
+theme_override_colors/font_outline_color = Color(0.02, 0.015, 0.015, 0.96)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = SubResource("SystemFont_wexui")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="TypewriterPlayer" type="AnimationPlayer" parent="DialogueUI" unique_id=523403550]
+libraries/ = SubResource("AnimationLibrary_ww381")
+
+[node name="IntroFadeOverlay" type="ColorRect" parent="DialogueUI" unique_id=1327154168]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="IntroFadePlayer" type="AnimationPlayer" parent="DialogueUI" unique_id=1776768167]
+libraries/ = SubResource("AnimationLibrary_ww381")
+autoplay = &"intro_fade_in"
+
+[node name="Center2" type="CSGMesh3D" parent="." unique_id=1588023681]
+transform = Transform3D(-1.0766757e-07, 0, -0.5354177, 0, 0.083136655, 0, 0.6608586, 0, -8.7230674e-08, -0.022242576, 1.9394, 0.011551619)
+material_override = ExtResource("22_25e7j")
+mesh = SubResource("BoxMesh_t4x03")
+material = ExtResource("22_25e7j")
+
+[node name="Center3" type="CSGMesh3D" parent="." unique_id=1912564064]
+transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, -1.281739, 1.5881116, -8.025705)
+material_override = ExtResource("22_25e7j")
+mesh = SubResource("BoxMesh_t4x03")
+material = ExtResource("22_25e7j")
+
+[node name="Center4" type="CSGMesh3D" parent="." unique_id=2090087518]
+transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, 1.2710202, 1.5655997, -8.025705)
+material_override = ExtResource("22_25e7j")
+mesh = SubResource("BoxMesh_t4x03")
+material = ExtResource("22_25e7j")
+
+[editable path="CameraSystem"]
