@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode skip_vertex_transform, unshaded;
 
-const vec2 target_resolution = vec2(1000.0, 1000.0);
+const vec2 target_resolution = vec2(600.0, 600.0);
 const float colors_per_channel = 8.0;
 
 uniform sampler2D screen_texture: hint_screen_texture, filter_nearest; 
