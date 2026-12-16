@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bm558n33jitw4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gauge_frame"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.447, 0.878, 0.31, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_track"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gauge_fill"]
+resource_local_to_scene = true
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="DuelGaugeUI" type="Control" unique_id=1415926535]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 144.0
+offset_bottom = 400.0
+
+[node name="GaugeFrame" type="Panel" parent="." unique_id=903617284]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gauge_frame")
+
+[node name="Gauge" type="ProgressBar" parent="GaugeFrame" unique_id=1630492817]
+self_modulate = Color(0.447, 0.878, 0.31, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_track")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gauge_fill")
+max_value = 1.0
+step = 0.0
+value = 0.5
+fill_mode = 3
+show_percentage = false
+
+[node name="GaugeFrame2" type="Panel" parent="." unique_id=273543418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 112.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gauge_frame")
+
+[node name="Gauge" type="ProgressBar" parent="GaugeFrame2" unique_id=2064935897]
+self_modulate = Color(0.447, 0.878, 0.31, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_gauge_fill")
+max_value = 1.0
+step = 0.0
+value = 0.5
+fill_mode = 3
+show_percentage = false

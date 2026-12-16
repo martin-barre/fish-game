@@ -5,22 +5,18 @@ namespace FishGame.Fishing;
 [GlobalClass]
 public partial class CatchData : Resource
 {
-    // Nom de la prise
+    // Display name
     [Export] public string Name { get; set; } = "Catch";
 
-    // Chance relative d'être tirée au sort
+    // Relative pick chance
     [Export] public float SpawnWeight { get; set; } = 1f;
 
-    // Force de la prise pendant le duel : elle "clique" Tension fois par seconde contre le joueur
+    // Strength during the duel
     [Export] public float Tension { get; set; } = 1f;
     
-    // Score rapporté quand la prise lâchée touche la boîte
+    // Sell value
     [Export] public int Value { get; set; } = 10;
 
-    // TODO - Change Placeholder
-    // Taille (m) du cube qui représente la prise.
-    [Export] public float Size { get; set; } = 0.3f;
-    
-    // Couleur du cube qui représente la prise.
-    [Export] public Color Color { get; set; } = Colors.White;
+    // 3D model
+    [Export] public PackedScene Model { get; set; }
 }

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cxgsr0x0ffgg8"]
+
+[ext_resource type="Script" uid="uid://prseq6g2uc1h" path="res://scripts/Fishing/DuelGaugeScreen.cs" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bm558n33jitw4" path="res://scenes/ui/duel_gauge_screen_ui.tscn" id="2_ui"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_screen"]
+viewport_path = NodePath("SubViewport")
+
+[node name="DuelGaugeScreen" type="Sprite3D" unique_id=1847263051 node_paths=PackedStringArray("Viewport", "Gauge", "TimerBar")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+pixel_size = 0.00075
+texture_filter = 1
+texture = SubResource("ViewportTexture_screen")
+script = ExtResource("1_script")
+Viewport = NodePath("SubViewport")
+Gauge = NodePath("SubViewport/DuelGaugeUI/GaugeFrame/Gauge")
+TimerBar = NodePath("SubViewport/DuelGaugeUI/GaugeFrame2/Gauge")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1203948571]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(144, 400)
+render_target_update_mode = 4
+
+[node name="DuelGaugeUI" parent="SubViewport" unique_id=1415926535 instance=ExtResource("2_ui")]
