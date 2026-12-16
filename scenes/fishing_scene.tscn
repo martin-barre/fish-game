@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://cq7qh73yn5sge"]
+[gd_scene format=3 uid="uid://dswc4rrhm1cgm"]
 
 [ext_resource type="Script" uid="uid://bx2necnyisoec" path="res://scripts/Fishing/FishingLine.cs" id="2_emm6f"]
-[ext_resource type="Script" uid="uid://c3y3nw3n6bcwt" path="res://scripts/Common/ShakeCamera.cs" id="4_shake"]
+[ext_resource type="Script" uid="uid://c3y3nw3n6bcwt" path="res://scripts/Common/CameraShake.cs" id="4_shake"]
 [ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/FishingController.cs" id="5_controller"]
 [ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="6_table"]
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="7_input_manager"]
@@ -49,7 +49,10 @@ mesh = SubResource("PlaneMesh_ifjx2")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=1129875693]
 transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 10, 10)
+
+[node name="CameraShake" type="Node" parent="Camera" unique_id=999888707]
 script = ExtResource("4_shake")
+MaxOffset = 0.1
 
 [node name="FishingLine" type="Node3D" parent="." unique_id=1024596118 node_paths=PackedStringArray("Anchor", "Bait", "Rope")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
@@ -61,7 +64,7 @@ Rope = NodePath("Rope")
 [node name="Anchor" type="MeshInstance3D" parent="FishingLine" unique_id=1024596119]
 mesh = SubResource("SphereMesh_anchor")
 
-[node name="Rope" type="MeshInstance3D" parent="FishingLine"]
+[node name="Rope" type="MeshInstance3D" parent="FishingLine" unique_id=1496725296]
 mesh = SubResource("CylinderMesh_rope")
 
 [node name="Bait" type="MeshInstance3D" parent="FishingLine" unique_id=1049670974]
@@ -69,21 +72,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.3, 0)
 mesh = SubResource("SphereMesh_bait")
 
 [node name="Box" type="MeshInstance3D" parent="." unique_id=1477203653]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_x15ge")
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=1477203654]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -4.5)
 mesh = SubResource("BoxMesh_water")
 
-[node name="FishingController" type="Node" parent="." unique_id=1477203655 node_paths=PackedStringArray("InputManager", "FishingLine", "Water", "Box", "Camera")]
+[node name="FishingController" type="Node" parent="." unique_id=1477203655 node_paths=PackedStringArray("InputManager", "FishingLine", "Water", "Box", "CameraShake")]
 script = ExtResource("5_controller")
-CatchTable = ExtResource("6_table")
+InputManager = NodePath("../InputManager")
 FishingLine = NodePath("../FishingLine")
 Water = NodePath("../Water")
 Box = NodePath("../Box")
-InputManager = NodePath("../InputManager")
-Camera = NodePath("../Camera")
+CatchTable = ExtResource("6_table")
+CameraShake = NodePath("../Camera/CameraShake")
 
 [node name="InputManager" type="Node" parent="." unique_id=1477203657]
 script = ExtResource("7_input_manager")
