@@ -2,56 +2,47 @@
 
 namespace FishGame.Fishing;
 
-// The fishing line
-// The player moves the anchor, the rope is simulated by Godot
+// Ligne de pêche sans physique : l'appât suit l'ancre avec un léger retard
+// et la corde est un cylindre étiré entre les deux.
 public partial class FishingLine : Node3D
 {
-    [Export] public AnimatableBody3D Anchor { get; set; }
-    [Export] public RigidBody3D Bait { get; set; }
-    [Export] public float BaitRadius { get; set; } = 0.3f;
-    [Export] public float HorizontalSpeed { get; set; } = 5f;
-    [Export] public float VerticalSpeed { get; set; } = 3f;
-    [Export] public float MinHeight { get; set; } = 4f;
-    [Export] public float MaxHeight { get; set; } = 10f;
+    [Export] public Node3D Anchor { get; set; }
+    [Export] public Node3D Bait { get; set; }
+    [Export] public MeshInstance3D Rope { get; set; }
 
-    public Vector3 Velocity { get; private set; }
+    // Longueur de la corde (m)
+    [Export] public float Length { get; set; } = 3.3f;
+
+    // Vitesse à laquelle l'appât rattrape l'ancre : plus c'est bas, plus il se balance
+    [Export] public float Follow { get; set; } = 5f;
+
+    [Export] public float BaitRadius { get; set; } = 0.3f;
+
     public Catch HookedCatch { get; private set; }
 
-    private PinJoint3D _catchJoint;
-
-    public override void _PhysicsProcess(double delta)
+    public override void _Process(double delta)
     {
-        Vector2 move = FishingInput.Move * HorizontalSpeed;
-        float vertical = FishingInput.LineAxis * VerticalSpeed;
+        Vector3 target = Anchor.GlobalPosition + Vector3.Down * Length;
+        Bait.GlobalPosition = Bait.GlobalPosition.Lerp(target, Mathf.Min(Follow * (float)delta, 1f));
 
-        Vector3 previous = Anchor.GlobalPosition;
-        Vector3 next = previous + new Vector3(move.X, vertical, move.Y) * (float)delta;
-        next.Y = Mathf.Clamp(next.Y, MinHeight, MaxHeight);
-
-        Anchor.GlobalPosition = next;
-        Velocity = (next - previous) / (float)delta;
+        // Cylindre de hauteur 1 : centré entre l'ancre et l'appât, orienté et étiré sur Y
+        Vector3 rope = Bait.GlobalPosition - Anchor.GlobalPosition;
+        Basis basis = new Basis(new Quaternion(Vector3.Down, rope.Normalized())) * Basis.FromScale(new Vector3(1f, rope.Length(), 1f));
+        Rope.GlobalTransform = new Transform3D(basis, Anchor.GlobalPosition + rope / 2f);
     }
 
-    public void Hook(Catch hookedCatch)
+    public void Hook(Catch fish)
     {
-        Vector3 hookPoint = Bait.GlobalPosition + Vector3.Down * BaitRadius;
-        AddChild(hookedCatch);
-        hookedCatch.GlobalPosition = hookPoint + Vector3.Down * hookedCatch.Data.Size;
-
-        _catchJoint = new PinJoint3D();
-        AddChild(_catchJoint);
-        _catchJoint.GlobalPosition = hookPoint;
-        _catchJoint.NodeA = Bait.GetPath();
-        _catchJoint.NodeB = hookedCatch.GetPath();
-
-        HookedCatch = hookedCatch;
+        Bait.AddChild(fish);
+        fish.Position = Vector3.Down * (BaitRadius + fish.Data.Size / 2f);
+        HookedCatch = fish;
     }
 
     public Catch Unhook()
     {
-        _catchJoint.QueueFree();
-        Catch unhooked = HookedCatch;
+        Catch fish = HookedCatch;
+        fish.Reparent(this);
         HookedCatch = null;
-        return unhooked;
+        return fish;
     }
 }
