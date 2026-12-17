@@ -24,13 +24,16 @@ public partial class Player : Node
 		return Stats;
 	}
 
-	private PlayerState m_currentPlayerState = PlayerState.Cockpit;
-
 	public override void _Ready()
 	{
 		BindEvents();
 		m_cameraHolder.Init();
 		m_shop?.Init(Stats);
+	}
+
+	public override void _ExitTree()
+	{
+		m_cameraHolder.FocusChanged -= OnFocusChanged;
 	}
 
 	public override void _Process(double delta)
@@ -46,37 +49,13 @@ public partial class Player : Node
 	private void BindEvents()
 	{
 		m_inputManager.BindMouseDeltaAction(m_cameraHolder.HandleMouseMotionEvent);
-		m_inputManager.BindMouseButtonPressedAction(ClickEvent);
+		m_inputManager.BindMouseButtonPressedAction(m_cameraHolder.HandleClickEvent);
+		m_cameraHolder.FocusChanged += OnFocusChanged;
 	}
 
-	private void ClickEvent(MouseButton button)
+	// The FOV follows the actual view: a click that hits nothing changes nothing
+	private void OnFocusChanged(bool focused)
 	{
-		m_cameraHolder.HandleClickEvent(button);
-		if (m_currentPlayerState == PlayerState.Cockpit && button != MouseButton.Right)
-		{
-			SwitchState(PlayerState.Fishing);
-		} else if (m_currentPlayerState == PlayerState.Fishing && button == MouseButton.Right)
-		{
-			SwitchState(PlayerState.Cockpit);
-		}
+		m_cameraHolder.ChangeFOV(focused ? m_roomFOV : m_cockpitFOV);
 	}
-
-	private void SwitchState(PlayerState newState)
-	{
-		m_currentPlayerState = newState;
-		if (newState == PlayerState.Cockpit)
-		{
-			m_cameraHolder.ChangeFOV(m_cockpitFOV);
-		} else
-		{
-			m_cameraHolder.ChangeFOV(m_roomFOV);
-		}
-	}
-}
-
-public enum PlayerState
-{
-	Cockpit,
-	Fishing,
-	NONE
 }

@@ -21,6 +21,7 @@ public partial class OnboardingController : Node
 	[Export] public Timer ZoomTimer { get; set; }
 
 	private bool _running;
+	private Tween _cameraTween;
 
 	public override void _Ready()
 	{
@@ -73,8 +74,7 @@ public partial class OnboardingController : Node
 		if (InteractionRay != null) InteractionRay.ForceRaycastUpdate();
 		if (CameraHolder is CameraHolder holder)
 		{
-			holder.HandleClickEvent(MouseButton.Left);
-			holder.ChangeFOV(60f);
+			holder.HandleClickEvent(MouseButton.Left); // the player sets the zoomed FOV
 			InputManager?.UnbindMouseDeltaAction(holder.HandleMouseMotionEvent);
 		}
 
@@ -90,7 +90,32 @@ public partial class OnboardingController : Node
 		string anim = LineAnimations[index];
 		if (!string.IsNullOrEmpty(anim) && CameraAnimPlayer != null)
 		{
-			CameraAnimPlayer.Play(anim);
+			PlayCameraMove(anim);
+		}
+	}
+
+	// Les anims caméra servent de poses cibles : on tween depuis la pose actuelle vers la dernière clé
+	// de chaque piste, avec le même ease que les transitions de CameraHolder. Pas de saut si le joueur
+	// passe une phrase avant la fin du mouvement, ni si le zoom d'entrée n'était pas fini.
+	private void PlayCameraMove(string animName)
+	{
+		if (!CameraAnimPlayer.HasAnimation(animName)) return;
+		Animation anim = CameraAnimPlayer.GetAnimation(animName);
+		Node root = CameraAnimPlayer.GetNode(CameraAnimPlayer.RootNode);
+
+		(CameraHolder as CameraHolder)?.StopTransition();
+		_cameraTween?.Kill();
+		_cameraTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+
+		for (int track = 0; track < anim.GetTrackCount(); track++)
+		{
+			int lastKey = anim.TrackGetKeyCount(track) - 1;
+			if (anim.TrackGetType(track) != Animation.TrackType.Value || lastKey < 0) continue;
+
+			// "../../CameraSystem/CameraHolder:rotation:y" -> le nœud et la propriété "rotation:y"
+			Godot.Collections.Array target = root.GetNodeAndResource(anim.TrackGetPath(track));
+			if (target[0].As<Node>() is not Node node) continue;
+			_cameraTween.TweenProperty(node, target[2].AsNodePath(), anim.TrackGetKeyValue(track, lastKey), anim.Length);
 		}
 	}
 

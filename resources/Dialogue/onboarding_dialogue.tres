@@ -9,7 +9,7 @@ Text = "psst… fresh meat… don’t touch anything and listen."
 
 [sub_resource type="Resource" id="Resource_ob1"]
 script = ExtResource("1_dline")
-Text = "in front of you,there is the pit with your fishing crane.Use [color=#c23326]left click[/color] to start interacting with your fishing crane.
+Text = "in front of you,there is the pit with your fishing rig.Use [color=#c23326]left click[/color] to start interacting with your fishing rig.
 "
 CharactersPerSecond = 27.0
 
