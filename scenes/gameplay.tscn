@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dbac4e8k166mm" path="res://_Art/mesh/msh_left-handle.fbx" id="7_sqtar"]
 [ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="8_28f34"]
 [ext_resource type="PackedScene" uid="uid://dhykru3qg6hp1" path="res://_Art/mesh/props/msh_screen_02.fbx" id="8_67d6o"]
+[ext_resource type="PackedScene" path="res://prefabs/fishing_manager.tscn" id="8_manager"]
 [ext_resource type="PackedScene" uid="uid://ckmj67xiv6xi0" path="res://_Art/mesh/props/msh_screen_01.fbx" id="9_5vu4g"]
 [ext_resource type="PackedScene" path="res://prefabs/ui/money_screen.tscn" id="9_m6b5a"]
 [ext_resource type="Material" uid="uid://bgst3k6yg1m2u" path="res://_Art/texture/Arm/M_Arm.tres" id="10_3v6uj"]
@@ -21,22 +22,12 @@
 [ext_resource type="Script" uid="uid://cx0c7pe0njph3" path="res://scripts/Dialogue/DialogueBox.cs" id="14_525vb"]
 [ext_resource type="Script" uid="uid://dg0n57dmx62xt" path="res://scripts/Dialogue/DialogueController.cs" id="15_25e7j"]
 [ext_resource type="Shader" uid="uid://b7dbhyr26vny8" path="res://_Art/texture/seaeffect.gdshader" id="15_t4x03"]
-[ext_resource type="Script" uid="uid://chsobans0dxwt" path="res://scripts/Fishing/FishingManager.cs" id="17_p5dy6"]
 [ext_resource type="Resource" uid="uid://br0bue5i6b143" path="res://resources/Dialogue/onboarding_dialogue.tres" id="17_ucu43"]
 [ext_resource type="Resource" uid="uid://xp4p6k1fpj2f" path="res://resources/Dialogue/first_horror_dialogue.tres" id="18_cuhxg"]
-[ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/Core/FishingController.cs" id="18_o7tkd"]
-[ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="19_81iov"]
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
-[ext_resource type="PackedScene" uid="uid://u18iiqf56alp" path="res://prefabs/fishing_rig.tscn" id="20_slt2r"]
-[ext_resource type="Script" uid="uid://deb0ykm0skt0u" path="res://scripts/Fishing/World/Bucket.cs" id="21_yjd84"]
 [ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
-[ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://prefabs/ui/duel_gauge_screen.tscn" id="22_wexui"]
-[ext_resource type="Script" uid="uid://sinpjyi0ebu1" path="res://scripts/Fishing/Feedback/FishingAudio.cs" id="23_ww381"]
-[ext_resource type="Script" uid="uid://cm44h7ul8jnql" path="res://scripts/Fishing/Feedback/FishingShake.cs" id="24_7qo25"]
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="25_rqnht"]
-[ext_resource type="Script" uid="uid://deekmycypy1t5" path="res://scripts/Fishing/Feedback/FishingSplashes.cs" id="25_rynmh"]
-[ext_resource type="Script" uid="uid://bxrw0ao20uycm" path="res://addons/FmodGodot/FmodEventEmitter3D.cs" id="26_fykia"]
 [ext_resource type="FmodBank" uid="uid://ckxm5uj01x04g" path="res://banks/Desktop/Master.bank" id="30_3v6uj"]
 [ext_resource type="Script" uid="uid://c5qpgjw3ks71j" path="res://scripts/Player/camera/ChairFollow.cs" id="40_chair"]
 
@@ -56,23 +47,6 @@ albedo_texture = ExtResource("2_qixtg")
 uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_gm2mb"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_water"]
-size = Vector3(15, 5, 15)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bucket"]
-transparency = 1
-albedo_color = Color(1, 0.9647059, 0.38039216, 0.47058824)
-
-[sub_resource type="BoxMesh" id="BoxMesh_bucket"]
-material = SubResource("StandardMaterial3D_bucket")
-size = Vector3(2, 2, 2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bucket"]
-size = Vector3(2, 2, 2)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_p5dy6"]
-viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memo_board"]
 albedo_color = Color(0.11, 0.1, 0.09, 1)
@@ -98,7 +72,7 @@ subpixel_positioning = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
 size = Vector3(0.95, 1.15, 0.12)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_o7tkd"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_3v6uj"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3v6uj"]
@@ -724,6 +698,7 @@ m_inputManager = NodePath("../InputManager")
 
 [node name="CameraHolder" parent="CameraSystem" index="1" unique_id=1369929120]
 m_roomDistance = 0.4
+m_roomLookAngle = 40.0
 
 [node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="1" unique_id=1944928239]
 transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
@@ -744,6 +719,7 @@ visible = false
 
 [node name="Shop" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="2" unique_id=42448130]
 transform = Transform3D(-0.60289925, 0, -4.4760128e-07, 0, 0.67499626, 0, 1.0541425e-07, 0, -2.559981, -0.011367917, -0.020587713, 1.1455307)
+m_columns = 5
 m_debugStartMoney = 0
 
 [node name="MeshInstance3D" parent="CameraSystem/Area3D" parent_id_path=PackedInt32Array(692509052, 22244694) index="1" unique_id=598735186]
@@ -774,160 +750,13 @@ transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.56
 [node name="InputManager" type="Node" parent="." unique_id=1231753534]
 script = ExtResource("5_s5y6v")
 
-[node name="FishingManager" type="Node3D" parent="." unique_id=1205583912 node_paths=PackedStringArray("InputManager", "Player", "FocusArea", "Dialogue", "CameraShake")]
-script = ExtResource("17_p5dy6")
+[node name="FishingManager" parent="." unique_id=1205583912 node_paths=PackedStringArray("InputManager", "Player", "FocusArea", "Dialogue", "CameraShake", "WaterSurface") instance=ExtResource("8_manager")]
 InputManager = NodePath("../InputManager")
 Player = NodePath("../CameraSystem")
 FocusArea = NodePath("../CameraSystem/Area3D")
 Dialogue = NodePath("../DialogueUI/DialogueController")
 CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
-
-[node name="FishingController" type="Node" parent="FishingManager" unique_id=941801149 node_paths=PackedStringArray("Manager", "Rig", "Water", "Bucket", "BiteTimer", "ReleaseCooldown")]
-script = ExtResource("18_o7tkd")
-Manager = NodePath("..")
-Rig = NodePath("../FishingRig")
-Water = NodePath("../WaterArea")
-Bucket = NodePath("../Bucket")
-CatchTable = ExtResource("19_81iov")
-BiteTimer = NodePath("BiteTimer")
-ReleaseCooldown = NodePath("ReleaseCooldown")
-
-[node name="BiteTimer" type="Timer" parent="FishingManager/FishingController" unique_id=1530224817]
-wait_time = 5.0
-one_shot = true
-
-[node name="ReleaseCooldown" type="Timer" parent="FishingManager/FishingController" unique_id=1530224818]
-wait_time = 0.5
-one_shot = true
-
-[node name="FishingRig" parent="FishingManager" unique_id=2097421638 node_paths=PackedStringArray("ExtraHooks") instance=ExtResource("20_slt2r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -0.99999976)
-ExtraHooks = []
-
-[node name="FishingLeds" parent="FishingManager/FishingRig/Pivot" index="3" unique_id=922655476 node_paths=PackedStringArray("Controller")]
-Controller = NodePath("../../../FishingController")
-
-[node name="Center3" parent="FishingManager/FishingRig/Pivot" index="6" unique_id=822793667]
-transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, -1.281739, -0.40316856, -7.447445)
-
-[node name="Center4" parent="FishingManager/FishingRig/Pivot" index="7" unique_id=821155887]
-transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, 1.2710202, -0.42568052, -7.447445)
-
-[node name="WaterArea" type="Area3D" parent="FishingManager" unique_id=269498396]
-transform = Transform3D(1, -6.207301e-11, 7.450581e-09, -2.3283064e-10, 1.0000001, -1.8626451e-09, 7.450581e-09, -3.6283154e-10, 1.0000001, 0, -5.5000005, -11.67845)
-collision_mask = 3
-
-[node name="WaterCollider" type="CollisionShape3D" parent="FishingManager/WaterArea" unique_id=137164276]
-transform = Transform3D(1, 6.2073006e-11, -7.4505797e-09, 2.3282834e-10, 0.9999999, 1.8626447e-09, -7.4505797e-09, 3.6283596e-10, 0.9999999, 2.1665727e-09, -0.32051945, -0.29346275)
-shape = SubResource("BoxShape3D_water")
-
-[node name="Bucket" type="MeshInstance3D" parent="FishingManager" unique_id=1676216281 node_paths=PackedStringArray("CatchZone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.6923387, -3)
-mesh = SubResource("BoxMesh_bucket")
-script = ExtResource("21_yjd84")
-CatchZone = NodePath("CatchZone")
-
-[node name="CSGMesh3D29" type="CSGMesh3D" parent="FishingManager/Bucket" unique_id=1404840444]
-transform = Transform3D(-8.6893095e-08, 0, -2.658557, 0, 0.4809271, 0, 0.45087057, 0, -3.1722305e-08, 0.028857574, 1.0711565, 1.0566756)
-mesh = SubResource("BoxMesh_25e7j")
-material = ExtResource("8_28f34")
-
-[node name="CSGMesh3D30" type="CSGMesh3D" parent="FishingManager/Bucket" unique_id=969063378]
-transform = Transform3D(-8.6893095e-08, 0, -2.658557, 0, 0.4809271, 0, 0.45087057, 0, -3.172231e-08, 0.028857574, 1.0711563, -1.001246)
-mesh = SubResource("BoxMesh_25e7j")
-material = ExtResource("8_28f34")
-
-[node name="CSGMesh3D31" type="CSGMesh3D" parent="FishingManager/Bucket" unique_id=647437961]
-transform = Transform3D(-0.45087057, 0, 1.4793159e-07, 0, 0.4809271, 0, -1.06601284e-07, 0, -2.658557, 1.1606449, 1.1231818, -0.011353254)
-mesh = SubResource("BoxMesh_25e7j")
-material = ExtResource("8_28f34")
-
-[node name="CSGMesh3D32" type="CSGMesh3D" parent="FishingManager/Bucket" unique_id=2052215408]
-transform = Transform3D(-0.45087057, 0, 1.4793159e-07, 0, 0.4809271, 0, -1.06601284e-07, 0, -2.658557, -1.2224348, 1.1231818, -0.011353254)
-mesh = SubResource("BoxMesh_25e7j")
-material = ExtResource("8_28f34")
-
-[node name="CatchZone" type="Area3D" parent="FishingManager/Bucket" unique_id=1530224819]
-collision_layer = 0
-monitorable = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingManager/Bucket/CatchZone" unique_id=1530224820]
-shape = SubResource("BoxShape3D_bucket")
-
-[node name="DuelGaugeScreen" parent="FishingManager" unique_id=1847263051 node_paths=PackedStringArray("Controller") instance=ExtResource("22_wexui")]
-transform = Transform3D(0.8848101, -0.037867744, -0.46441066, -0.07138062, 0.97391164, -0.21540877, 0.4604519, 0.22374585, 0.85902375, 0.27005735, -0.0070648436, -1.3600373)
-texture = SubResource("ViewportTexture_p5dy6")
-Controller = NodePath("../FishingController")
-
-[node name="Feedback" type="Node3D" parent="FishingManager" unique_id=1530224821]
-
-[node name="FishingAudio" type="Node" parent="FishingManager/Feedback" unique_id=955161400 node_paths=PackedStringArray("Controller", "Rig", "ExtendEmitter", "RotateEmitter", "ReelEmitter", "DuelEmitter", "HookSplashEmitter", "FishCaughtEmitter", "CatchSoldEmitter")]
-script = ExtResource("23_ww381")
-Controller = NodePath("../../FishingController")
-Rig = NodePath("../../FishingRig")
-ExtendEmitter = NodePath("../Sounds/ExtendEmitter")
-RotateEmitter = NodePath("../Sounds/RotateEmitter")
-ReelEmitter = NodePath("../Sounds/ReelEmitter")
-DuelEmitter = NodePath("../Sounds/DuelEmitter")
-HookSplashEmitter = NodePath("../Sounds/HookSplashEmitter")
-FishCaughtEmitter = NodePath("../Sounds/FishCaughtEmitter")
-CatchSoldEmitter = NodePath("../Sounds/CatchSoldEmitter")
-
-[node name="FishingShake" type="Node" parent="FishingManager/Feedback" unique_id=1530224822 node_paths=PackedStringArray("Manager", "Controller", "Rig")]
-script = ExtResource("24_7qo25")
-Manager = NodePath("../..")
-Controller = NodePath("../../FishingController")
-Rig = NodePath("../../FishingRig")
-
-[node name="FishingSplashes" type="Node" parent="FishingManager/Feedback" unique_id=1530224824 node_paths=PackedStringArray("Controller", "Rig")]
-script = ExtResource("25_rynmh")
-Controller = NodePath("../../FishingController")
-Rig = NodePath("../../FishingRig")
-
-[node name="Sounds" type="Node3D" parent="FishingManager/Feedback" unique_id=1530224823]
-
-[node name="ExtendEmitter" type="FmodEventEmitter3D" parent="FishingManager/Feedback/Sounds" unique_id=1848196736]
-event = Vector4i(68215675, 1313420349, -1752214640, 870533791)
-one_shot = false
-preload_sample_data = true
-parameters/Slider_Idle = 0.0
-script = ExtResource("26_fykia")
-
-[node name="ReelEmitter" type="FmodEventEmitter3D" parent="FishingManager/Feedback/Sounds" unique_id=1848196737]
-event = Vector4i(-1628125042, 1074022350, 629438620, 1543139857)
-one_shot = false
-preload_sample_data = true
-parameters/Lever_Idle = 0.0
-script = ExtResource("26_fykia")
-
-[node name="RotateEmitter" type="FmodEventEmitter3D" parent="FishingManager/Feedback/Sounds" unique_id=1381041274]
-event = Vector4i(68215675, 1313420349, -1752214640, 870533791)
-one_shot = false
-preload_sample_data = true
-parameters/Slider_Idle = 0.0
-script = ExtResource("26_fykia")
-
-[node name="DuelEmitter" type="FmodEventEmitter3D" parent="FishingManager/Feedback/Sounds" unique_id=1084824911]
-event = Vector4i(1090786496, 1241540201, -414938736, 1008769990)
-one_shot = false
-preload_sample_data = true
-parameters/Fighting = 0.0
-script = ExtResource("26_fykia")
-
-[node name="HookSplashEmitter" type="FmodEventEmitter3D" parent="FishingManager/Feedback/Sounds" unique_id=213504701]
-event = Vector4i(-723934679, 1271767603, 1983659913, -1363069459)
-preload_sample_data = true
-script = ExtResource("26_fykia")
-
-[node name="CatchSoldEmitter" type="FmodEventEmitter3D" parent="FishingManager/Feedback/Sounds" unique_id=702465472]
-event = Vector4i(1009477458, 1108561865, 1459372943, 656759111)
-preload_sample_data = true
-script = ExtResource("26_fykia")
-
-[node name="FishCaughtEmitter" type="FmodEventEmitter3D" parent="FishingManager/Feedback/Sounds" unique_id=2055996973]
-event = Vector4i(1255263044, 1224792044, -642805865, 1612444629)
-preload_sample_data = true
-script = ExtResource("26_fykia")
+WaterSurface = NodePath("../PostProcessLayer/Ambiance_Process/Sea")
 
 [node name="ControlsMemo" type="Node3D" parent="." unique_id=970269757]
 transform = Transform3D(0.09062448, 0.0022670918, -0.99588263, -0.024997396, 0.9996875, 0, 0.9955714, 0.024894474, 0.09065281, 1.41577, 0.17263758, 0.39487344)
@@ -966,7 +795,7 @@ shape = SubResource("BoxShape3D_t4x03")
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.6281288, -0.20822544, -0.7497308, 0.0028642798, 0.9641411, -0.2653747, 0.77810407, 0.16454205, 0.60620135, 0.8496214, 0.02657652, -1.099169)
-texture = SubResource("ViewportTexture_o7tkd")
+texture = SubResource("ViewportTexture_3v6uj")
 Player = NodePath("../CameraSystem")
 
 [node name="msh_machine-arm" parent="." unique_id=2019405170 instance=ExtResource("12_qixtg")]
@@ -1072,7 +901,7 @@ material = SubResource("ShaderMaterial_vrqbj")
 mesh = SubResource("QuadMesh_gm2mb")
 
 [node name="Sea" type="MeshInstance3D" parent="PostProcessLayer/Ambiance_Process" unique_id=261308619]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08570385, -3.6776562, -49.95527)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.254, -50)
 mesh = SubResource("PlaneMesh_3v6uj")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="PostProcessLayer/Ambiance_Process" unique_id=1645415786]
@@ -1184,4 +1013,3 @@ mesh = SubResource("BoxMesh_t4x03")
 material = ExtResource("22_25e7j")
 
 [editable path="CameraSystem"]
-[editable path="FishingManager/FishingRig"]

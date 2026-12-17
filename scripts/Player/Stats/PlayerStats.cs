@@ -10,7 +10,9 @@ public class PlayerStats {
     private float m_fishingSpeedMult = 1f;
     private float m_bonusAutoClicksPerSecond = 0f;
     private float m_horrorScaling = 0.02f;
-    private float m_net = 0f;
+    private float m_net = 0f;                // catch radius (m) around the hook
+    private float m_pondCapacity = 0f;       // fish in the pond at once
+    private float m_respawnRateMult = 1f;    // pond respawn delay multiplier (lower = faster)
 
     private int m_money = 0;
 
@@ -59,6 +61,8 @@ public class PlayerStats {
             BaseStat.BonusAutoClick => m_bonusAutoClicksPerSecond,
             BaseStat.FishSpawnRate => m_horrorScaling,
             BaseStat.Net => m_net,
+            BaseStat.PondCapacity => m_pondCapacity,
+            BaseStat.RespawnRate => m_respawnRateMult,
             _ => 0f,
         };
     }
@@ -125,6 +129,8 @@ public class PlayerStats {
             case BaseStat.BonusAutoClick: SetBonusAutoClicksPerSecond(upgrade.Value); break;
             case BaseStat.FishSpawnRate: SetFishSpawnScaling(upgrade.Value); break;
             case BaseStat.Net: SetNet(upgrade.Value); break;
+            case BaseStat.PondCapacity: SetPondCapacity(upgrade.Value); break;
+            case BaseStat.RespawnRate: SetRespawnRateMult(upgrade.Value); break;
         }
         Changed?.Invoke();
     }
@@ -162,7 +168,7 @@ public class PlayerStats {
         return m_bonusAutoClicksPerSecond;
     }
 
-    public float SetFishSpawnScaling() {
+    public float GetFishSpawnScaling() {
         return m_horrorScaling;
     }
 
@@ -200,5 +206,21 @@ public class PlayerStats {
 
     public void SetNet(float newNet) {
         m_net = newNet;
+    }
+
+    public float GetPondCapacity() {
+        return m_pondCapacity;
+    }
+
+    public float GetRespawnRateMult() {
+        return m_respawnRateMult;
+    }
+
+    public void SetPondCapacity(float newPondCapacity) {
+        m_pondCapacity = newPondCapacity;
+    }
+
+    public void SetRespawnRateMult(float newRespawnRateMult) {
+        m_respawnRateMult = newRespawnRateMult;
     }
 }

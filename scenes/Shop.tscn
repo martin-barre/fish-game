@@ -26,3 +26,4 @@
 script = ExtResource("1_shop")
 m_upgradeList = Array[ExtResource("2_upgrade")]([ExtResource("10_click_power_1"), ExtResource("11_rig_speed_1"), ExtResource("12_time_reduction_1"), ExtResource("13_net_1"), ExtResource("14_click_power_2"), ExtResource("15_time_reduction_2"), ExtResource("16_spawn_rate_1"), ExtResource("17_sales_1"), ExtResource("18_net_2"), ExtResource("19_click_power_3"), ExtResource("20_time_reduction_3"), ExtResource("21_rig_speed_2"), ExtResource("22_spawn_rate_2"), ExtResource("23_sales_2"), ExtResource("24_net_3"), ExtResource("25_autoclick_1"), ExtResource("26_sales_3"), ExtResource("27_spawn_rate_3")])
 m_escIcon = ExtResource("3_esc")
+m_columns = 5

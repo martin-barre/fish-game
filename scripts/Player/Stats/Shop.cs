@@ -194,7 +194,7 @@ public partial class Shop : Node3D {
 	}
 
 	private static bool IsMultiplier(BaseStat stat) {
-		return stat is BaseStat.RigSpeedMult or BaseStat.SellingMult or BaseStat.FishSpeedMult;
+		return stat is BaseStat.RigSpeedMult or BaseStat.SellingMult or BaseStat.FishSpeedMult or BaseStat.RespawnRate;
 	}
 
 	private static string FormatValue(float value) {
