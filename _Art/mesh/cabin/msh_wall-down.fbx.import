@@ -40,6 +40,12 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"@MATERIAL:0": {
+"use_external/enabled": true,
+"use_external/path": "uid://b4iice3tm25g4"
+}
+},
 "nodes": {
 "PATH:msh_wall-down": {
 "mesh_instance/cast_shadow": 2

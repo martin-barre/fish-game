@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cif2xe1ge8se2"]
+
+[ext_resource type="Texture2D" uid="uid://ctuqaki312qw3" path="res://_Art/texture/MachineHook/T_MachineHook_BC.png" id="1_26fdf"]
+[ext_resource type="Texture2D" uid="uid://bdvf03600pg2w" path="res://_Art/texture/MachineHook/T_MachineHook_Height.png" id="2_yfv2j"]
+[ext_resource type="Texture2D" uid="uid://c840s6026lhll" path="res://_Art/texture/MachineHook/T_MachineHook_Metallic.png" id="3_58m4s"]
+[ext_resource type="Texture2D" uid="uid://bs22x8um40jka" path="res://_Art/texture/MachineHook/T_MachineHook_Normal.png" id="4_27yj1"]
+[ext_resource type="Texture2D" uid="uid://bm5qcb2fkqk0a" path="res://_Art/texture/MachineHook/T_MachineHook_Roughness.png" id="5_lb54l"]
+
+[resource]
+albedo_texture = ExtResource("1_26fdf")
+metallic = 1.0
+metallic_texture = ExtResource("3_58m4s")
+roughness_texture = ExtResource("5_lb54l")
+normal_enabled = true
+normal_texture = ExtResource("4_27yj1")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_yfv2j")

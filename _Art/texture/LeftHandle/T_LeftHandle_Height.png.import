@@ -2,20 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy2c774mv52bv"
-path="res://.godot/imported/T_Fish_01_commun_Roughness.png-79838dedef23aae1a0a6249a65b97e1f.ctex"
+uid="uid://xhmlw7o2pms1"
+path.s3tc="res://.godot/imported/T_LeftHandle_Height.png-cf7884848d5149e1259000f0edb6dd7f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://_Art/texture/FishTexture/Fish01/T_Fish_01_commun_Roughness.png"
-dest_files=["res://.godot/imported/T_Fish_01_commun_Roughness.png-79838dedef23aae1a0a6249a65b97e1f.ctex"]
+source_file="res://_Art/texture/LeftHandle/T_LeftHandle_Height.png"
+dest_files=["res://.godot/imported/T_LeftHandle_Height.png-cf7884848d5149e1259000f0edb6dd7f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +38,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

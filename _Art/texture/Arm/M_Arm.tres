@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bgst3k6yg1m2u"]
+
+[ext_resource type="Texture2D" uid="uid://bhs3uab3irfch" path="res://_Art/texture/Arm/T_MachineArm_BC.png" id="1_44527"]
+[ext_resource type="Texture2D" uid="uid://1g6gf025mga6" path="res://_Art/texture/Arm/T_MachineArm_AO.png" id="2_vgafv"]
+[ext_resource type="Texture2D" uid="uid://bw3lnosdrbqpk" path="res://_Art/texture/Arm/T_MachineArm_Height.png" id="3_ds7fr"]
+[ext_resource type="Texture2D" uid="uid://bwr58x5nejtug" path="res://_Art/texture/Arm/T_MachineArm_Metallic.png" id="4_l16j6"]
+[ext_resource type="Texture2D" uid="uid://dom8xpu6pujex" path="res://_Art/texture/Arm/T_MachineArm_Normal.png" id="5_j3er3"]
+[ext_resource type="Texture2D" uid="uid://dep5rloni5ugq" path="res://_Art/texture/Arm/T_MachineArm_Roughness.png" id="6_jq30v"]
+
+[resource]
+albedo_texture = ExtResource("1_44527")
+metallic = 1.0
+metallic_texture = ExtResource("4_l16j6")
+roughness_texture = ExtResource("6_jq30v")
+normal_enabled = true
+normal_texture = ExtResource("5_j3er3")
+ao_enabled = true
+ao_texture = ExtResource("2_vgafv")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_ds7fr")
