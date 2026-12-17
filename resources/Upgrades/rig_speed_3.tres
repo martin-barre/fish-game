@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://cqj836djm5je6"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://8ekp3k11niln"]
 
 [ext_resource type="Texture2D" uid="uid://b4wmieu3m2tqv" path="res://_Art/ui/icone_vitesse_grue.png" id="1_sxci2"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="2_jganv"]
@@ -12,7 +12,7 @@ Tier = 2
 [resource]
 script = ExtResource("2_jganv")
 Name = "Rig Speed 3"
-Description = "rig lateral speed"
+Description = "Increases lateral crane speed."
 Cost = 6700
 Stat = SubResource("Resource_stat")
 Value = 2.2

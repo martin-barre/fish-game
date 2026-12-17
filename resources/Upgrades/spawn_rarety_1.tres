@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bfvwgxpvfuj74"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://cvomemdfl76fg"]
 
 [ext_resource type="Texture2D" uid="uid://dvprvjtb1y5wk" path="res://_Art/ui/icone ugrade spawnrate.png" id="1_57d1s"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="2_j45ge"]
@@ -12,7 +12,7 @@ Tier = 0
 [resource]
 script = ExtResource("2_j45ge")
 Name = "Spawn Rarety 1"
-Description = "Rare fishes spawn more often"
+Description = "Increases rare and weird fish chance."
 Cost = 90
 Stat = SubResource("Resource_stat")
 Value = 0.2

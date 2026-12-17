@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://g2yupcqk018u"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://jwbfnqwasnv"]
 
 [ext_resource type="Texture2D" uid="uid://dj2oxw0dnii6b" path="res://_Art/ui/icone réduction de temps.png" id="1_cog2d"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
@@ -12,7 +12,7 @@ Tier = 2
 [resource]
 script = ExtResource("1_upgrade")
 Name = "Spawn rate 3"
-Description = "time between fishes respawn"
+Description = "Reduces fish respawn delay"
 Cost = 8900
 Stat = SubResource("Resource_stat")
 Value = 0.12

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://diti1giqxhhff"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://7wmjn18ssjip"]
 
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
@@ -12,7 +12,7 @@ Tier = 0
 [resource]
 script = ExtResource("1_upgrade")
 Name = "Hooks 1"
-Description = "Number of hooks"
+Description = "Adds extra hooks to catch more fish at once."
 Cost = 100
 Stat = SubResource("Resource_stat")
 Value = 3.0

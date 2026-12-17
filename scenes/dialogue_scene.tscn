@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://buh1bytyg6n2j" path="res://scripts/Dialogue/DialogueDoor.cs" id="8_door"]
 [ext_resource type="Script" uid="uid://dg0n57dmx62xt" path="res://scripts/Dialogue/DialogueController.cs" id="11_ctrl"]
 [ext_resource type="Resource" uid="uid://xp4p6k1fpj2f" path="res://resources/Dialogue/first_horror_dialogue.tres" id="13_seq"]
+[ext_resource type="Resource" path="res://resources/Dialogue/first_miss_dialogue.tres" id="18_miss_seq"]
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="14_dseq"]
 [ext_resource type="Resource" uid="uid://br0bue5i6b143" path="res://resources/Dialogue/onboarding_dialogue.tres" id="15_onboard_seq"]
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="16_onboard_ctrl"]
@@ -778,7 +779,7 @@ InteractionRay = NodePath("../CameraTest2/CameraHolder/Camera3D/RayCast3D")
 InputManager = NodePath("../CameraTest2/Node")
 Door = NodePath("../DoorDialogueRig")
 DialogueBox = NodePath("../DialogueUI")
-Sequences = Array[ExtResource("14_dseq")]([ExtResource("15_onboard_seq"), ExtResource("13_seq")])
+Sequences = Array[ExtResource("14_dseq")]([ExtResource("15_onboard_seq"), ExtResource("13_seq"), ExtResource("18_miss_seq")])
 CameraShakePlayer = NodePath("CameraShakePlayer")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")

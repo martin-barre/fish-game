@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bbrml7gbpplg3"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://wbxl2wsg3why"]
 
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
@@ -12,7 +12,7 @@ Tier = 0
 [resource]
 script = ExtResource("1_upgrade")
 Name = "Sales 1"
-Description = "price of fishes"
+Description = "Multiplies fish selling price."
 Cost = 250
 Stat = SubResource("Resource_stat")
 Value = 6.0

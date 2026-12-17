@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://b0i81uxh4k4mq"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://ck1wh6eotvm44"]
 
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
@@ -12,7 +12,7 @@ Tier = 2
 [resource]
 script = ExtResource("1_upgrade")
 Name = "Pond Capacity 3"
-Description = "How many fishes spawn"
+Description = "Increases max fish in the pit."
 Cost = 24000
 Stat = SubResource("Resource_stat")
 Value = 24.0

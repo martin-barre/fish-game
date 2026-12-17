@@ -10,6 +10,7 @@ public partial class OnboardingController : Node
 
 	// Nom de l'anim caméra pour chaque phrase (vide = ne bouge pas)
 	[Export] public string[] LineAnimations { get; set; } = ["", "look_grue", "", "", "", "look_screens", "look_shop", "look_door"];
+	[Export] public string RightClickHint { get; set; } = "a simple [color=#c23326]right click[/color] to exit interacting at any moment.";
 
 	[ExportGroup("Scène")]
 	[Export] public DialogueController DialogueController { get; set; }
@@ -21,6 +22,7 @@ public partial class OnboardingController : Node
 	[Export] public Timer ZoomTimer { get; set; }
 
 	private bool _running;
+	private bool _waitingRightClick;
 	private Tween _cameraTween;
 
 	public override void _Ready()
@@ -129,6 +131,26 @@ public partial class OnboardingController : Node
 		{
 			DialogueController.LineChanged -= OnLineChanged;
 			DialogueController.DialogueFinished -= OnDialogueFinished;
+		}
+
+		if (!string.IsNullOrEmpty(RightClickHint) && DialogueController?.DialogueBox != null)
+		{
+			GetTree().CreateTimer(3.0).Timeout += () =>
+			{
+				if (!IsInstanceValid(this)) return;
+				DialogueController?.DialogueBox?.ShowText(RightClickHint, 35f);
+				_waitingRightClick = true;
+			};
+		}
+	}
+
+	public override void _Input(InputEvent @event)
+	{
+		if (!_waitingRightClick) return;
+		if (@event is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true })
+		{
+			_waitingRightClick = false;
+			DialogueController?.DialogueBox?.HideText();
 		}
 	}
 }

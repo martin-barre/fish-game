@@ -106,12 +106,12 @@ public partial class DialogueDoor : Node3D
 
 		if (open) {
 			HatchPlayer.Play("hatch_open");
-			m_open.Start();
+			if (IsInstanceValid(m_open)) m_open.Start();
 		}
 
 		else {
 			HatchPlayer.PlayBackwards("hatch_open");
-			m_close.Start();
+			if (IsInstanceValid(m_close)) m_close.Start();
 		}
 	}
 }
