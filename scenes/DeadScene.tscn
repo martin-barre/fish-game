@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://dh51eo56yivuf"]
+
+[ext_resource type="Script" uid="uid://bvvtshekhydad" path="res://scripts/Common/LightFlicking.gd" id="1_1kxyb"]
+[ext_resource type="Script" uid="uid://bt34107dwbsck" path="res://scripts/Common/DeathSceneActivation.gd" id="1_d5an3"]
+[ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://_Art/texture/pixelarteffect.gdshader" id="2_d5an3"]
+[ext_resource type="Shader" uid="uid://b7dbhyr26vny8" path="res://_Art/texture/seaeffect.gdshader" id="3_htxit"]
+[ext_resource type="PackedScene" uid="uid://carxkdkha6bf2" path="res://scenes/room_polished.tscn" id="4_pby6t"]
+[ext_resource type="PackedScene" uid="uid://cqw87e58vl3so" path="res://_Art/mesh/props/msh_screen-arm.fbx" id="5_v2wfj"]
+[ext_resource type="Script" uid="uid://bixo2lf2judp1" path="res://scripts/Common/FadeOut.gd" id="7_htxit"]
+[ext_resource type="Script" uid="uid://de21n8fn3akdu" path="res://scripts/Common/TriggerDeath.gd" id="7_pby6t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4x4gp"]
+shader = ExtResource("2_d5an3")
+
+[sub_resource type="QuadMesh" id="QuadMesh_cshxb"]
+size = Vector2(1280, 720)
+center_offset = Vector3(640, 360, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q53c7"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2i855"]
+noise = SubResource("FastNoiseLite_q53c7")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a1hch"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fff2e"]
+noise = SubResource("FastNoiseLite_a1hch")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ltp5q"]
+render_priority = 0
+shader = ExtResource("3_htxit")
+shader_parameter/primary_color = Color(0, 0, 0.42745098, 1)
+shader_parameter/roughness = 0.05
+shader_parameter/normalmap_a = SubResource("NoiseTexture2D_2i855")
+shader_parameter/normalmap_b = SubResource("NoiseTexture2D_fff2e")
+shader_parameter/normalmap_a_strength = 1.08
+shader_parameter/normalmap_b_strength = -0.27
+shader_parameter/movement_direction = Vector2(0.16, 0.25)
+shader_parameter/movement_strength = 0.02
+shader_parameter/uv_scale = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bmjxe"]
+material = SubResource("ShaderMaterial_ltp5q")
+size = Vector2(38.05, 47.98)
+
+[sub_resource type="Environment" id="Environment_2tlw0"]
+fog_enabled = true
+fog_light_color = Color(0.38431373, 0.5058824, 0.69803923, 1)
+fog_light_energy = 0.02
+fog_density = 0.1
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_gi_inject = 0.47
+volumetric_fog_length = 17.45
+volumetric_fog_sky_affect = 0.217
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xwa6"]
+shader = ExtResource("2_d5an3")
+
+[sub_resource type="QuadMesh" id="QuadMesh_60x2c"]
+size = Vector2(1280, 720)
+center_offset = Vector3(640, 360, 0)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_v2wfj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qeq5k"]
+
+[node name="Node3D" type="Node3D" unique_id=1656474617]
+
+[node name="Ambiance_Process" type="Node" parent="." unique_id=2074667204]
+
+[node name="Lights" type="Node" parent="Ambiance_Process" unique_id=1409536348]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Ambiance_Process/Lights" unique_id=360692143]
+transform = Transform3D(0.9759149, 0.2073397, -0.06782609, 0.19602606, -0.6970392, 0.6897175, 0.095728375, -0.68640125, -0.72089493, 3.640458, 0, -18.008297)
+light_color = Color(0.59415144, 0.70900977, 0.9569569, 1)
+light_energy = 0.75
+
+[node name="FlickingLight" type="OmniLight3D" parent="Ambiance_Process/Lights" unique_id=2090507152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+light_energy = 2.25
+omni_attenuation = -0.19
+script = ExtResource("1_1kxyb")
+base_energy = 2.25
+bulb_intensity_range = 0.088
+bulb_flicker_chance = 0.175
+
+[node name="Light_Grue_1" type="OmniLight3D" parent="Ambiance_Process/Lights" unique_id=191531824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3434975, 0.8380593, -8.094212)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+
+[node name="Light_Grue_2" type="OmniLight3D" parent="Ambiance_Process/Lights" unique_id=50769327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2685733, 0.8380593, -8.094212)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+
+[node name="PixelArt_Effect" type="MeshInstance2D" parent="Ambiance_Process" unique_id=473608046]
+texture_filter = 1
+material = SubResource("ShaderMaterial_4x4gp")
+mesh = SubResource("QuadMesh_cshxb")
+
+[node name="Sea" type="MeshInstance3D" parent="Ambiance_Process" unique_id=663663551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2539332, -11.934755)
+mesh = SubResource("PlaneMesh_bmjxe")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Ambiance_Process" unique_id=1081458658]
+environment = SubResource("Environment_2tlw0")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ambiance_Process" unique_id=2073742839]
+material = SubResource("ShaderMaterial_0xwa6")
+mesh = SubResource("QuadMesh_60x2c")
+
+[node name="CameraDetector" type="Camera3D" parent="." unique_id=514729475]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -8.162358)
+script = ExtResource("1_d5an3")
+
+[node name="Barreaux" type="Node3D" parent="CameraDetector" unique_id=716408066]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.13576e-07, 0, -8.162358)
+
+[node name="msh_screen-arm" parent="CameraDetector/Barreaux" unique_id=1996317370 instance=ExtResource("5_v2wfj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11637348, -0.35519868, -7.8727307)
+
+[node name="msh_screen-arm2" parent="CameraDetector/Barreaux" unique_id=49485887 instance=ExtResource("5_v2wfj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11637348, 0.044801295, -7.8727307)
+
+[node name="msh_screen-arm3" parent="CameraDetector/Barreaux" unique_id=712678134 instance=ExtResource("5_v2wfj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12877989, -0.35519868, -7.8727307)
+
+[node name="msh_screen-arm4" parent="CameraDetector/Barreaux" unique_id=1496933192 instance=ExtResource("5_v2wfj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12877989, 0.044801295, -7.8727307)
+
+[node name="msh_screen-arm7" parent="CameraDetector/Barreaux" unique_id=511782126 instance=ExtResource("5_v2wfj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37834895, -0.35519868, -7.8727307)
+
+[node name="msh_screen-arm8" parent="CameraDetector/Barreaux" unique_id=495429395 instance=ExtResource("5_v2wfj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37834895, 0.044801295, -7.8727307)
+
+[node name="msh_screen-arm5" parent="CameraDetector/Barreaux" unique_id=1426449208 instance=ExtResource("5_v2wfj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39362818, -0.35519868, -7.8727307)
+
+[node name="msh_screen-arm6" parent="CameraDetector/Barreaux" unique_id=1863046500 instance=ExtResource("5_v2wfj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39362818, 0.044801295, -7.8727307)
+
+[node name="CameraDetector" type="Area3D" parent="CameraDetector" unique_id=385808056]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraDetector/CameraDetector" unique_id=648485285]
+shape = SubResource("SphereShape3D_v2wfj")
+
+[node name="Room_Polished" parent="." unique_id=666524047 instance=ExtResource("4_pby6t")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=399443243]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1535600019]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0)
+script = ExtResource("7_htxit")
+
+[node name="TriggerZone" type="Area3D" parent="." unique_id=776336993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1086245e-15, 0.41277516, -8.240426)
+script = ExtResource("7_pby6t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerZone" unique_id=695710984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1291692, 0)
+shape = SubResource("BoxShape3D_qeq5k")
