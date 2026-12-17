@@ -2,10 +2,7 @@
 
 [ext_resource type="Script" uid="uid://btjw4jmyq4rgk" path="res://scripts/Fishing/Catches/CatchData.cs" id="1_n5tyw"]
 [ext_resource type="Script" uid="uid://o5wf8pdgdsiq" path="res://scripts/Fishing/Catches/CatchTable.cs" id="2_dwb3s"]
-[ext_resource type="PackedScene" path="res://resources/Fishing/catch_cube.tscn" id="3_cube"]
-[ext_resource type="PackedScene" uid="uid://bkrhjs2y5rs6m" path="res://_Art/mesh/msh_fish_01.fbx" id="4_fish1"]
-[ext_resource type="PackedScene" uid="uid://duxxjvku1lh7b" path="res://_Art/mesh/msh_fish_02.fbx" id="5_fish2"]
-[ext_resource type="PackedScene" uid="uid://c7u2khmg6mo74" path="res://_Art/mesh/msh_fish_03.fbx" id="6_fish3"]
+[ext_resource type="PackedScene" uid="uid://cx18tb28vg34o" path="res://resources/Fishing/catch_cube.tscn" id="3_cube"]
 
 [sub_resource type="Resource" id="Resource_h324u"]
 script = ExtResource("1_n5tyw")
@@ -14,12 +11,6 @@ SpawnWeight = 38.0
 Tension = 2.0
 Value = 20
 Model = ExtResource("3_cube")
-Visual = ExtResource("4_fish1")
-VisualRotation = Vector3(0, 180, 0)
-VisualScale = 3.2
-PondAnimation = "anim_fish_01_idle"
-HookedAnimation = "anim_fish_01_idle"
-ShadowScale = 0.8
 
 [sub_resource type="Resource" id="Resource_fm7wc"]
 script = ExtResource("1_n5tyw")
@@ -28,10 +19,6 @@ SpawnWeight = 22.0
 Tension = 3.0
 Value = 40
 Model = ExtResource("3_cube")
-Visual = ExtResource("5_fish2")
-VisualRotation = Vector3(0, 180, 0)
-VisualScale = 2.0
-ShadowScale = 1.1
 
 [sub_resource type="Resource" id="Resource_6ct7k"]
 script = ExtResource("1_n5tyw")
@@ -40,10 +27,6 @@ SpawnWeight = 4.0
 Tension = 4.0
 Value = 100
 Model = ExtResource("3_cube")
-Visual = ExtResource("6_fish3")
-VisualRotation = Vector3(0, 180, 0)
-VisualScale = 1.6
-ShadowScale = 1.6
 
 [sub_resource type="Resource" id="Resource_tcovu"]
 script = ExtResource("1_n5tyw")
@@ -73,12 +56,6 @@ Name = "Small horror fish"
 Tension = 8.0
 Value = 150
 Model = ExtResource("3_cube")
-Visual = ExtResource("4_fish1")
-VisualRotation = Vector3(0, 180, 0)
-VisualScale = 3.2
-PondAnimation = "anim_fish_01_idle"
-HookedAnimation = "anim_fish_01_idle"
-ShadowScale = 0.8
 
 [sub_resource type="Resource" id="Resource_nnjil"]
 script = ExtResource("1_n5tyw")
@@ -87,10 +64,6 @@ SpawnWeight = 0.5
 Tension = 9.0
 Value = 300
 Model = ExtResource("3_cube")
-Visual = ExtResource("5_fish2")
-VisualRotation = Vector3(0, 180, 0)
-VisualScale = 2.0
-ShadowScale = 1.1
 
 [sub_resource type="Resource" id="Resource_xc7eo"]
 script = ExtResource("1_n5tyw")
@@ -99,10 +72,6 @@ SpawnWeight = 0.3
 Tension = 12.0
 Value = 600
 Model = ExtResource("3_cube")
-Visual = ExtResource("6_fish3")
-VisualRotation = Vector3(0, 180, 0)
-VisualScale = 1.6
-ShadowScale = 1.6
 
 [sub_resource type="Resource" id="Resource_7lyh0"]
 script = ExtResource("1_n5tyw")

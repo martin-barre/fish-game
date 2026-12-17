@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cx18tb28vg34o"]
 
 [ext_resource type="Script" uid="uid://dmhl5m67q0pbx" path="res://scripts/Fishing/Catches/Catch.cs" id="1_catch"]
 

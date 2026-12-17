@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
 [ext_resource type="Texture2D" uid="uid://di041v1var2u" path="res://_Art/ui/icone puissance grue.png" id="3_icon"]
-[ext_resource type="Resource" uid="uid://7qqom5jm3hna" path="res://resources/Upgrades/net_2.tres" id="4_req"]
 
 [sub_resource type="Resource" id="Resource_stat"]
 script = ExtResource("2_stat")
@@ -13,9 +12,8 @@ Tier = 2
 [resource]
 script = ExtResource("1_upgrade")
 Name = "Hooks 3"
-Description = "Fish caught at once when several are in the net."
-Cost = 6000
-RequiredUpgrades = Array[ExtResource("1_upgrade")]([ExtResource("4_req")])
+Description = "Number of hooks"
+Cost = 50000
 Stat = SubResource("Resource_stat")
 Value = 11.0
 LogoImage = ExtResource("3_icon")

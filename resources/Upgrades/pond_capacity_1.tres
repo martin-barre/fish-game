@@ -11,8 +11,9 @@ Tier = 0
 
 [resource]
 script = ExtResource("1_upgrade")
-Name = "Pond 1"
-Cost = 40
+Name = "Pond Capacity 1"
+Description = "How many fishes spawn"
+Cost = 20
 Stat = SubResource("Resource_stat")
-Value = 4.0
+Value = 7.0
 LogoImage = ExtResource("3_icon")

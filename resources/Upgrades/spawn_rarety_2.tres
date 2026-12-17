@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://b8i6bvfo0cb14"]
+
+[ext_resource type="Texture2D" uid="uid://dvprvjtb1y5wk" path="res://_Art/ui/icone ugrade spawnrate.png" id="1_ftjjv"]
+[ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="2_41kin"]
+[ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="4_2qa7v"]
+
+[sub_resource type="Resource" id="Resource_stat"]
+script = ExtResource("4_2qa7v")
+BaseStat = 6
+Tier = 1
+
+[resource]
+script = ExtResource("2_41kin")
+Name = "Spawn Rarety 1"
+Description = "Rare fishes spawn more often"
+Cost = 4000
+Stat = SubResource("Resource_stat")
+Value = 0.45
+LogoImage = ExtResource("1_ftjjv")
