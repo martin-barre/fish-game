@@ -29,6 +29,7 @@
 [ext_resource type="FmodBank" uid="uid://ckxm5uj01x04g" path="res://banks/Desktop/Master.bank" id="30_gkxuc"]
 [ext_resource type="PackedScene" uid="uid://ceybyt0kex1ct" path="res://scenes/pause_menu.tscn" id="31_pause_menu"]
 [ext_resource type="PackedScene" uid="uid://5ssayfhyl1e3" path="res://scenes/main_menu.tscn" id="32_main_menu"]
+[ext_resource type="Script" path="res://scripts/Player/camera/ChairFollow.cs" id="40_chair"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_28f34"]
 shader = ExtResource("5_ko75n")
@@ -703,13 +704,17 @@ m_inputManager = NodePath("../InputManager")
 [node name="CameraHolder" parent="CameraSystem" index="1" unique_id=1369929120]
 m_roomDistance = 0.4
 
-[node name="msh_chair" parent="CameraSystem/CameraHolder" index="0" unique_id=1793145831 instance=ExtResource("9_au3l7")]
+[node name="ChairPivot" type="Node3D" parent="CameraSystem" unique_id=1733910421 node_paths=PackedStringArray("Head")]
+script = ExtResource("40_chair")
+Head = NodePath("../CameraHolder")
+
+[node name="msh_chair" parent="CameraSystem/ChairPivot" unique_id=1793145831 instance=ExtResource("9_au3l7")]
 transform = Transform3D(1.7040946, 0, 0, 0, 1.7040946, 0, 0, 0, 1.7040946, -0.0026483834, -1.905513, 0.20818287)
 
-[node name="msh_right-handle" parent="CameraSystem/CameraHolder" index="1" unique_id=327732055 instance=ExtResource("10_47tfq")]
+[node name="msh_right-handle" parent="CameraSystem/ChairPivot" unique_id=327732055 instance=ExtResource("10_47tfq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334369, -0.7611687, -0.32811517)
 
-[node name="msh_left-handle" parent="CameraSystem/CameraHolder" index="2" unique_id=698973067 instance=ExtResource("11_5kt77")]
+[node name="msh_left-handle" parent="CameraSystem/ChairPivot" unique_id=698973067 instance=ExtResource("11_5kt77")]
 transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.5610708, -0.7467265, -0.40952826)
 
 [node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="0" unique_id=1944928239]

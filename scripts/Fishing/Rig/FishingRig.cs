@@ -17,10 +17,12 @@ public partial class FishingRig : Node3D
 	[Export] public Area3D HookArea { get; set; }
 	[Export] public Node3D Winch { get; set; }               // optional: spins when the rope moves
 	[Export] public Array<Node3D> ExtraHooks { get; set; } = []; // bonus hooks placed under the hook, shown by the net upgrade
-	[Export] public float ExtendSpeed { get; set; } = 5f;   // m/s
+	[Export] public float ExtendSpeed { get; set; } = 4f;   // m/s
 	[Export] public float MaxExtension { get; set; } = 7f;  // m
-	[Export] public float RotationSpeed { get; set; } = 45f; // °/s
+	[Export] public float RotationSpeed { get; set; } = 38f; // °/s
 	[Export] public float MaxAngle { get; set; } = 35f;     // ° on each side
+	[Export] public float ExtendAcceleration { get; set; } = 25f;   // m/s²: the arm ramps up and brakes, the hook gets smooth pushes
+	[Export] public float RotationAcceleration { get; set; } = 300f; // °/s²
 	[Export] public float RestLength { get; set; } = 3.7f;  // rope length fully reeled in
 	[Export] public float MaxDepth { get; set; } = 2.5f;    // extra rope that can be let out
 	[Export] public float DescendSpeed { get; set; } = 4f;
@@ -34,13 +36,12 @@ public partial class FishingRig : Node3D
 	public Vector3 HookVelocity => Rope.HookVelocity;
 	public bool HookInWater { get => Rope.InWater; set => Rope.InWater = value; }
 	public bool IsFullyReeled => Rope.Length <= RestLength + 0.001f;
-	public bool HasCatch => Rope.Hooked.Count > 0;
-	public Catch FirstCatch => HasCatch ? Rope.Hooked[0] : null;
 
 	private readonly int[] _directions = new int[3];
 	private Basis _pivotRest;
 	private Vector3 _anchorRest;
 	private float _extension, _angle;
+	private float _extendVelocity, _angleVelocity; // m/s and rad/s
 	private int _activeExtraHooks;
 
 	public override void _Ready()
@@ -55,15 +56,23 @@ public partial class FishingRig : Node3D
 	// move: X = turn (+ = right), Y = extend (+ = forward). reel: +1 rise, -1 descend, 0 hold.
 	public void Drive(Vector2 move, int reel, float delta)
 	{
-		float extension = Mathf.Clamp(_extension + move.Y * ExtendSpeed * SpeedMultiplier * delta, 0f, MaxExtension);
+		// Inertia: the speed ramps toward the input instead of jumping, so fast upgrades don't whip the hook
+		_extendVelocity = Mathf.MoveToward(_extendVelocity, move.Y * ExtendSpeed * SpeedMultiplier, ExtendAcceleration * delta);
+		_angleVelocity = Mathf.MoveToward(_angleVelocity, -move.X * Mathf.DegToRad(RotationSpeed) * SpeedMultiplier, Mathf.DegToRad(RotationAcceleration) * delta);
+		float extension = Mathf.Clamp(_extension + _extendVelocity * delta, 0f, MaxExtension);
 		float maxAngle = Mathf.DegToRad(MaxAngle);
-		float angle = Mathf.Clamp(_angle - move.X * Mathf.DegToRad(RotationSpeed) * SpeedMultiplier * delta, -maxAngle, maxAngle);
+		float angle = Mathf.Clamp(_angle + _angleVelocity * delta, -maxAngle, maxAngle);
 		float length = Mathf.Clamp(Rope.Length - reel * (reel > 0 ? RiseSpeed : DescendSpeed) * delta, RestLength, RestLength + MaxDepth);
 
 		SetDirection(RigAxis.Extend, Mathf.Sign(extension - _extension));
 		SetDirection(RigAxis.Rotate, Mathf.Sign(angle - _angle));
-		SetDirection(RigAxis.Reel, Mathf.Sign(Rope.Length - length));
+		int reelDirection = Mathf.Sign(Rope.Length - length);
+		// The rope pays out faster than the hook falls: keep the descent going until the hook catches up
+		if (reelDirection == 0 && DirectionOf(RigAxis.Reel) < 0 && Rope.IsSlack) reelDirection = -1;
+		SetDirection(RigAxis.Reel, reelDirection);
 		Winch?.RotateX((length - Rope.Length) * WinchSpin);
+		// Keep the speed actually reached: an end stop kills it, so reversing from there is immediate
+		(_extendVelocity, _angleVelocity) = ((extension - _extension) / delta, (angle - _angle) / delta);
 		(_extension, _angle, Rope.Length) = (extension, angle, length);
 
 		Pivot.Basis = new Basis(Vector3.Up, _angle) * _pivotRest;

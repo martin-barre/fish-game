@@ -54,6 +54,8 @@ public partial class FishingController : Node
 	public override void _EnterTree()
 	{
 		(_input, _player, _focusArea, _dialogue) = (Manager.InputManager, Manager.Player, Manager.FocusArea, Manager.Dialogue);
+		// Read before any Stats.Changed: the player can change its stats before this node is ready
+		if (_baseBiteTime <= 0f) _baseBiteTime = (float)BiteTimer.WaitTime;
 
 		Water.AreaEntered += OnWaterAreaEntered;
 		Water.AreaExited += OnWaterAreaExited;
@@ -93,11 +95,7 @@ public partial class FishingController : Node
 		}
 	}
 
-	public override void _Ready()
-	{
-		_baseBiteTime = (float)BiteTimer.WaitTime;
-		RefreshUpgrades();
-	}
+	public override void _Ready() => RefreshUpgrades();
 
 	public override void _UnhandledInput(InputEvent @event)
 	{

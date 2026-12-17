@@ -14,5 +14,5 @@ script = ExtResource("1_upgrade")
 Name = "Rig Speed 1"
 Cost = 20
 Stat = SubResource("Resource_stat")
-Value = 1.8
+Value = 1.5
 LogoImage = ExtResource("1_hmfqu")

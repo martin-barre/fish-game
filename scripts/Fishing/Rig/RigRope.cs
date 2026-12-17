@@ -11,22 +11,36 @@ public partial class RigRope : MeshInstance3D
 
 	[Export] public Node3D Anchor { get; set; }
 	[Export] public Node3D Hook { get; set; }
-	[Export] public float AirDamping { get; set; } = 2f;
+	[Export] public float AirDamping { get; set; } = 8f;
 	[Export] public float WaterDamping { get; set; } = 6f;
 	[Export] public float CatchOffset { get; set; } = 0.4f;     // catch distance below the hook
-	[Export] public float PunchStrength { get; set; } = 14f;    // velocity given per metre of punch
-	[Export] public float ThrashStrength { get; set; } = 20f;   // random velocity per unit of thrash
+	[Export] public float MaxSwingAngle { get; set; } = 20f;    // ° from vertical where the soft limit starts
+	[Export] public float SwingLimitStiffness { get; set; } = 120f; // pushes back past MaxSwingAngle: higher = firmer limit
+	[Export] public float PunchRecovery { get; set; } = 14f;    // how fast a click punch offset fades
+	[ExportGroup("Thrash")] // a fighting fish jerks in bursts: a few kicks given to the pendulum, then a pause
+	[Export] public float ThrashStrength { get; set; } = 15f;     // kick speed (m/s) = Thrash * this
+	[Export] public float ThrashPauseMin { get; set; } = 0.35f;   // s between two bursts
+	[Export] public float ThrashPauseMax { get; set; } = 1.1f;
+	[Export] public int ThrashKicksMin { get; set; } = 2;         // kicks per burst
+	[Export] public int ThrashKicksMax { get; set; } = 4;
+	[Export] public float ThrashKickInterval { get; set; } = 0.12f; // s between the kicks of a burst
 
 	public float Length { get; set; }
 	public bool InWater { get; set; }
-	public float Thrash { get; set; } // a hooked fish fighting: random jolts every tick
+	public float Thrash { get; set; } // a hooked fish fighting: 0 = calm
 	public Vector3 HookVelocity { get; private set; }
 	public IReadOnlyList<Catch> Hooked => _hooked;
+	public bool IsSlack => _simulatedHook.DistanceTo(Anchor.GlobalPosition) < Length - 0.05f; // hook still falling toward the rope end
 
 	private readonly float _gravity = (float)ProjectSettings.GetSetting("physics/3d/default_gravity");
 	private readonly List<Catch> _hooked = [];
 	private readonly List<(Node3D hook, Transform3D offset)> _slots = [];
 	private Vector3 _previousAnchor;
+	private Vector3 _simulatedHook;        // pendulum position, without the visual offsets below
+	private Vector3 _punch;                 // visual offset of the clicks: it never feeds the simulation
+	private float _thrashTimer;
+	private int _kicksLeft;
+	private Vector3 _lastKick;
 	private bool _started;
 
 	// Physics tick, after the FishingController drove the anchor (it comes first in the tree):
@@ -37,11 +51,14 @@ public partial class RigRope : MeshInstance3D
 		{
 			_started = true;
 			_previousAnchor = Anchor.GlobalPosition;
-			Hook.GlobalPosition = _previousAnchor + Vector3.Down * Length;
+			_simulatedHook = _previousAnchor + Vector3.Down * Length;
 		}
-		if (Thrash > 0.001f)
-			HookVelocity += new Vector3((float)GD.RandRange(-1, 1), (float)GD.RandRange(-0.5, 0.5), (float)GD.RandRange(-1, 1)) * Thrash * ThrashStrength;
-		Simulate((float)delta);
+		float dt = (float)delta;
+		UpdateThrash(dt); // kicks first: the simulation integrates them this tick
+		Simulate(dt);
+
+		_punch = _punch.Lerp(Vector3.Zero, Mathf.Min(PunchRecovery * dt, 1f));
+		Hook.GlobalPosition = _simulatedHook + _punch;
 
 		Vector3 span = Hook.GlobalPosition - Anchor.GlobalPosition;
 		Basis tilt = new(new Quaternion(Vector3.Down, span.Normalized()));
@@ -52,7 +69,32 @@ public partial class RigRope : MeshInstance3D
 		GlobalTransform = new Transform3D(tilt * Basis.FromScale(new Vector3(1f, span.Length(), 1f)), Anchor.GlobalPosition + span / 2f);
 	}
 
-	public void Punch(Vector3 offset) => HookVelocity += offset * PunchStrength;
+	public void Punch(Vector3 offset) => _punch += offset;
+
+	// Bursts of kicks separated by random pauses; each kick roughly turns back on the previous one.
+	// The kicks go into the hook velocity: the rope and the damping (strong in water) smooth the motion.
+	private void UpdateThrash(float dt)
+	{
+		if (Thrash <= 0.001f)
+		{
+			_kicksLeft = 0;
+			_thrashTimer = 0f;
+			return;
+		}
+
+		_thrashTimer -= dt;
+		if (_thrashTimer > 0f) return;
+
+		if (_kicksLeft <= 0) _kicksLeft = GD.RandRange(ThrashKicksMin, ThrashKicksMax);
+
+		Vector3 kick = new Vector3((float)GD.RandRange(-1, 1), (float)GD.RandRange(-0.4, 0.4), (float)GD.RandRange(-1, 1)).Normalized();
+		if (kick.Dot(_lastKick) > 0f) kick = -kick; // zig-zag: reads as a fish fighting, not drifting
+		_lastKick = kick;
+		HookVelocity += kick * Thrash * ThrashStrength * (float)GD.RandRange(0.7, 1.2);
+
+		_kicksLeft--;
+		_thrashTimer = _kicksLeft > 0 ? ThrashKickInterval : (float)GD.RandRange(ThrashPauseMin, ThrashPauseMax);
+	}
 
 	// hooks[0] is the main hook, the others are the active extra hooks
 	public void HookMany(IReadOnlyList<Catch> fishes, IReadOnlyList<Node3D> hooks)
@@ -95,7 +137,7 @@ public partial class RigRope : MeshInstance3D
 		float step = delta / steps;
 		float damping = Mathf.Exp(-(InWater ? WaterDamping : AirDamping) * step);
 		Vector3 anchorEnd = Anchor.GlobalPosition;
-		Vector3 hook = Hook.GlobalPosition;
+		Vector3 hook = _simulatedHook;
 		Vector3 velocity = HookVelocity;
 		// In the air only the swing (relative to the anchor) is damped; the water slows down any move
 		Vector3 reference = InWater ? Vector3.Zero : (anchorEnd - _previousAnchor) / delta;
@@ -104,15 +146,23 @@ public partial class RigRope : MeshInstance3D
 		{
 			Vector3 anchor = _previousAnchor.Lerp(anchorEnd, (float)i / steps);
 			Vector3 before = hook;
-			velocity += Vector3.Down * _gravity * step;
+			velocity += (Vector3.Down * _gravity + SwingLimitPush(hook - anchor)) * step;
 			hook += velocity * step;
 			if (hook.DistanceTo(anchor) > Length) hook = anchor + (hook - anchor).Normalized() * Length; // rope taut
 			velocity = reference + ((hook - before) / step - reference) * damping;
 		}
 
-		Hook.GlobalPosition = hook;
+		_simulatedHook = hook;
 		HookVelocity = velocity;
 		_previousAnchor = anchorEnd;
+	}
+
+	// Soft limit: past MaxSwingAngle the hook is pushed back, harder the further it goes, instead of hitting a wall
+	private Vector3 SwingLimitPush(Vector3 swing)
+	{
+		Vector3 flat = new(swing.X, 0f, swing.Z);
+		float excess = Mathf.Atan2(flat.Length(), -swing.Y) - Mathf.DegToRad(MaxSwingAngle);
+		return excess > 0f ? -flat.Normalized() * excess * SwingLimitStiffness : Vector3.Zero;
 	}
 
 	// A frozen RigidBody3D does not follow a parent, so the catches are placed on their hook every frame

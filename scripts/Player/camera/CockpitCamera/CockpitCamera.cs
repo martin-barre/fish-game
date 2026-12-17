@@ -1,24 +1,21 @@
 using Godot;
-	
+
 public class CockpitCamera : BVCamera
 {
 	private const float MAX_PITCH_ANGLE = 70;
 
 	private float m_radPitch;
 
-	public CockpitCamera(Node3D cameraNode, SceneTree sceneTree, RayCast3D interactionRay) : base(cameraNode, sceneTree)
+	public CockpitCamera(Node3D cameraNode, SceneTree sceneTree) : base(cameraNode, sceneTree)
 	{
 		m_radPitch = m_cameraNode.Rotation.X;
 	}
 
-	public override void Process(double delta)
+	// Pitch to look along a direction, within the cockpit limits
+	public static float PitchFor(Vector3 direction)
 	{
-
-	}
-
-	public override void PhysicsProcess(double delta)
-	{
-
+		float pitch = Mathf.Asin(Mathf.Clamp(direction.Y, -1f, 1f));
+		return Mathf.Clamp(pitch, Mathf.DegToRad(-MAX_PITCH_ANGLE), Mathf.DegToRad(MAX_PITCH_ANGLE));
 	}
 
 	public override void MouseInputEvent(Node3D cameraHolder, Vector2 mouseMotion, float camSens)
@@ -29,25 +26,6 @@ public class CockpitCamera : BVCamera
 		Vector3 rot = m_cameraNode.Rotation;
 		rot.X = m_radPitch;
 		m_cameraNode.Rotation = rot;
-        cameraHolder.RotateY(-mouseMotion.X * Mathf.DegToRad(camSens));
+		cameraHolder.RotateY(-mouseMotion.X * Mathf.DegToRad(camSens));
 	}
-
-	public override void LeftClickEvent(LeftClickContext context)
-	{
-		CockpitLeftClickContext cp = (CockpitLeftClickContext)context;
-		VerticalAlign(cp.Direction, cp.SceneTree);
-		ChangeFOV(70f);
-	}
-
-	private Tween m_xRotationTween;
-	private void VerticalAlign(Vector3 direction, SceneTree sceneTree) 
-	{
-        float pitch = Mathf.Asin(Mathf.Clamp(direction.Y, -1f, 1f));
-        pitch = Mathf.Clamp(pitch, Mathf.DegToRad(-MAX_PITCH_ANGLE), Mathf.DegToRad(MAX_PITCH_ANGLE));
-        m_radPitch = pitch;
-
-        m_xRotationTween?.Kill();
-        m_xRotationTween = sceneTree.CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-        m_xRotationTween.TweenProperty(m_cameraNode, "rotation:x", pitch, 1.0);
-    }
 }
