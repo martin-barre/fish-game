@@ -16,49 +16,20 @@
 [ext_resource type="Material" uid="uid://bgst3k6yg1m2u" path="res://_Art/texture/Arm/M_Arm.tres" id="10_3v6uj"]
 [ext_resource type="PackedScene" uid="uid://qsxxbx2rad2l" path="res://_Art/mesh/props/msh_pipe-tiny-curve.fbx" id="10_s6y8e"]
 [ext_resource type="PackedScene" uid="uid://bxsk71644exba" path="res://_Art/mesh/props/msh_pipe-tiny.fbx" id="11_s1tv7"]
-[ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="11_wo4hk"]
-[ext_resource type="Resource" uid="uid://d0c6dkfueemty" path="res://resources/Upgrades/click_power_1.tres" id="12_234o1"]
 [ext_resource type="PackedScene" uid="uid://dlemuusgy345h" path="res://_Art/mesh/msh_machine-arm.fbx" id="12_qixtg"]
-[ext_resource type="Resource" uid="uid://c0pir1txayxyl" path="res://resources/Upgrades/rig_speed_1.tres" id="13_krsgc"]
 [ext_resource type="Script" uid="uid://buh1bytyg6n2j" path="res://scripts/Dialogue/DialogueDoor.cs" id="13_mesn4"]
-[ext_resource type="Resource" uid="uid://eucrau8okv10" path="res://resources/Upgrades/reel_speed_1.tres" id="14_2x1bi"]
 [ext_resource type="Script" uid="uid://bvvtshekhydad" path="res://scripts/Common/LightFlicking.gd" id="14_25e7j"]
 [ext_resource type="Script" uid="uid://cx0c7pe0njph3" path="res://scripts/Dialogue/DialogueBox.cs" id="14_525vb"]
 [ext_resource type="Script" uid="uid://dg0n57dmx62xt" path="res://scripts/Dialogue/DialogueController.cs" id="15_25e7j"]
-[ext_resource type="Resource" uid="uid://fuikdxvafs8q" path="res://resources/Upgrades/grab_size_1.tres" id="15_pufsh"]
 [ext_resource type="Shader" uid="uid://b7dbhyr26vny8" path="res://_Art/texture/seaeffect.gdshader" id="15_t4x03"]
-[ext_resource type="Resource" uid="uid://c0cawtetff1kt" path="res://resources/Upgrades/autoclick_1.tres" id="16_0dpug"]
-[ext_resource type="Resource" uid="uid://cfo6jv0q2oi8b" path="res://resources/Upgrades/click_power_2.tres" id="17_m7mob"]
 [ext_resource type="Resource" uid="uid://br0bue5i6b143" path="res://resources/Dialogue/onboarding_dialogue.tres" id="17_ucu43"]
 [ext_resource type="Resource" uid="uid://xp4p6k1fpj2f" path="res://resources/Dialogue/first_horror_dialogue.tres" id="18_cuhxg"]
-[ext_resource type="Resource" uid="uid://ck5soh5bsp4cv" path="res://resources/Upgrades/reel_speed_2.tres" id="18_hagvn"]
-[ext_resource type="Resource" uid="uid://bfvwgxpvfuj74" path="res://resources/Upgrades/spawn_rarety_1.tres" id="19_7p6a1"]
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
-[ext_resource type="Resource" uid="uid://bbrml7gbpplg3" path="res://resources/Upgrades/sales_1.tres" id="20_66oyn"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
-[ext_resource type="Resource" uid="uid://7qqom5jm3hna" path="res://resources/Upgrades/grab_size_2.tres" id="21_j0jq8"]
+[ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="20_rqnht"]
 [ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
-[ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="22_rvt3g"]
-[ext_resource type="Resource" uid="uid://dsghcnnrwaahc" path="res://resources/Upgrades/click_power_3.tres" id="23_h184a"]
-[ext_resource type="Resource" uid="uid://k0ykvwhmjw2l" path="res://resources/Upgrades/reel_speed_3.tres" id="24_i6c88"]
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="25_rqnht"]
-[ext_resource type="Resource" uid="uid://dw6jpk1jeomna" path="res://resources/Upgrades/rig_speed_2.tres" id="25_wtkuf"]
-[ext_resource type="Resource" uid="uid://b8i6bvfo0cb14" path="res://resources/Upgrades/spawn_rarety_2.tres" id="26_idvdn"]
-[ext_resource type="Resource" uid="uid://27heygc3la43" path="res://resources/Upgrades/sales_2.tres" id="27_l0dqw"]
-[ext_resource type="Resource" uid="uid://4ehmuh5e712t" path="res://resources/Upgrades/grab_size_3.tres" id="28_u6g5h"]
-[ext_resource type="Resource" uid="uid://d2ll62hqh4pcx" path="res://resources/Upgrades/sales_3.tres" id="29_0hkxr"]
 [ext_resource type="FmodBank" uid="uid://ckxm5uj01x04g" path="res://banks/Desktop/Master.bank" id="30_3v6uj"]
-[ext_resource type="Resource" uid="uid://dafehq18ym2fb" path="res://resources/Upgrades/spawn_rarety_3.tres" id="30_qlwvc"]
-[ext_resource type="Resource" uid="uid://dpf5pwsrs3xv7" path="res://resources/Upgrades/pond_capacity_1.tres" id="31_ts2lh"]
-[ext_resource type="Resource" uid="uid://dtddrr4j0go1w" path="res://resources/Upgrades/pond_capacity_2.tres" id="32_0v40s"]
-[ext_resource type="Resource" uid="uid://b0i81uxh4k4mq" path="res://resources/Upgrades/pond_capacity_3.tres" id="33_4r8oq"]
-[ext_resource type="Resource" uid="uid://dp2fpdtsd7wj" path="res://resources/Upgrades/spawn_rate_1.tres" id="34_dwp7m"]
-[ext_resource type="Resource" uid="uid://cqak14p1uow47" path="res://resources/Upgrades/spawn_rate_2.tres" id="35_w4j6l"]
-[ext_resource type="Resource" uid="uid://g2yupcqk018u" path="res://resources/Upgrades/spawn_rate_3.tres" id="36_0ai3t"]
-[ext_resource type="Resource" uid="uid://diti1giqxhhff" path="res://resources/Upgrades/hooks_1.tres" id="37_xkwig"]
-[ext_resource type="Resource" uid="uid://bajs6rxybaa5w" path="res://resources/Upgrades/hooks_2.tres" id="38_fuc7l"]
-[ext_resource type="Resource" uid="uid://l4bjrypehsem" path="res://resources/Upgrades/hooks_3.tres" id="39_r52em"]
-[ext_resource type="Resource" uid="uid://cqj836djm5je6" path="res://resources/Upgrades/rig_speed_3.tres" id="40_234o1"]
 [ext_resource type="Script" uid="uid://c5qpgjw3ks71j" path="res://scripts/Player/camera/ChairFollow.cs" id="40_chair"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_25e7j"]
@@ -77,32 +48,6 @@ albedo_texture = ExtResource("2_qixtg")
 uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_gm2mb"]
-
-[sub_resource type="Resource" id="Resource_stat"]
-script = ExtResource("22_rvt3g")
-BaseStat = 5
-Tier = 1
-
-[sub_resource type="Resource" id="Resource_v8q4q"]
-script = ExtResource("11_wo4hk")
-Name = "Autoclick 2"
-Cost = 150000
-RequiredUpgrades = Array[ExtResource("11_wo4hk")]([ExtResource("21_j0jq8")])
-Stat = SubResource("Resource_stat")
-Value = 8.0
-
-[sub_resource type="Resource" id="Resource_1a20j"]
-script = ExtResource("22_rvt3g")
-BaseStat = 5
-Tier = 2
-
-[sub_resource type="Resource" id="Resource_8y6dm"]
-script = ExtResource("11_wo4hk")
-Name = "Autoclick 1"
-Cost = 150000
-RequiredUpgrades = Array[ExtResource("11_wo4hk")]([ExtResource("28_u6g5h")])
-Stat = SubResource("Resource_1a20j")
-Value = 8.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memo_board"]
 albedo_color = Color(0.11, 0.1, 0.09, 1)
@@ -128,7 +73,7 @@ subpixel_positioning = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
 size = Vector3(0.95, 1.15, 0.12)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_wo4hk"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_3v6uj"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3v6uj"]
@@ -749,14 +694,21 @@ material_override = ExtResource("8_28f34")
 mesh = SubResource("BoxMesh_25e7j")
 material = SubResource("StandardMaterial3D_t4x03")
 
-[node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("m_inputManager") instance=ExtResource("1_ctvyo")]
+[node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("m_inputManager", "m_ShopZone", "m_FishZone") instance=ExtResource("1_ctvyo")]
 m_inputManager = NodePath("../InputManager")
+m_ShopZone = NodePath("Area3D2/CollisionShape3D")
+m_FishZone = NodePath("Area3D/CollisionShape3D2")
 
 [node name="CameraHolder" parent="CameraSystem" index="1" unique_id=1369929120]
 m_roomDistance = 0.4
 m_roomLookAngle = 40.0
 
-[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="1" unique_id=1944928239]
+[node name="FmodEventEmitter3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="0" unique_id=320977755]
+event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
+parameters/Ambient = 0.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51333326, -0.34232843, -0.07251763)
+
+[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="2" unique_id=1944928239]
 transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="0" unique_id=118590072]
@@ -775,7 +727,6 @@ visible = false
 
 [node name="Shop" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="2" unique_id=42448130]
 transform = Transform3D(-0.60289925, 0, -4.4760128e-07, 0, 0.67499626, 0, 1.0541425e-07, 0, -2.559981, -0.011367917, -0.020587713, 1.1455307)
-m_upgradeList = Array[ExtResource("11_wo4hk")]([ExtResource("12_234o1"), ExtResource("13_krsgc"), ExtResource("14_2x1bi"), ExtResource("15_pufsh"), ExtResource("16_0dpug"), ExtResource("17_m7mob"), ExtResource("18_hagvn"), ExtResource("19_7p6a1"), ExtResource("20_66oyn"), ExtResource("21_j0jq8"), SubResource("Resource_v8q4q"), ExtResource("23_h184a"), ExtResource("24_i6c88"), ExtResource("25_wtkuf"), ExtResource("26_idvdn"), ExtResource("27_l0dqw"), ExtResource("28_u6g5h"), ExtResource("29_0hkxr"), ExtResource("30_qlwvc"), SubResource("Resource_8y6dm"), ExtResource("31_ts2lh"), ExtResource("32_0v40s"), ExtResource("33_4r8oq"), ExtResource("34_dwp7m"), ExtResource("35_w4j6l"), ExtResource("36_0ai3t"), ExtResource("37_xkwig"), ExtResource("38_fuc7l"), ExtResource("39_r52em"), ExtResource("40_234o1")])
 m_columns = 5
 m_debugStartMoney = 0
 
@@ -851,16 +802,18 @@ shape = SubResource("BoxShape3D_t4x03")
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.6281288, -0.20822544, -0.7497308, 0.0028642798, 0.9641411, -0.2653747, 0.77810407, 0.16454205, 0.60620135, 0.8496214, 0.02657652, -1.099169)
-texture = SubResource("ViewportTexture_wo4hk")
+texture = SubResource("ViewportTexture_3v6uj")
 Player = NodePath("../CameraSystem")
 
 [node name="msh_machine-arm" parent="." unique_id=2019405170 instance=ExtResource("12_qixtg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.185911)
 visible = false
 
-[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
+[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("m_open", "m_close", "InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
 script = ExtResource("13_mesn4")
+m_open = NodePath("OpenDoorSound")
+m_close = NodePath("CloseDoorSound")
 InteractionArea = NodePath("InteractionArea")
 Eyes = NodePath("DoorEyes")
 AlarmLight = NodePath("Alarm/AlarmLight")
@@ -929,6 +882,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0.08)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorDialogueRig/InteractionArea" unique_id=1364257753]
 shape = SubResource("BoxShape3D_37dvx")
 
+[node name="OpenDoorSound" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1869308547]
+event = Vector4i(-1193204436, 1134677978, -206077017, 991049467)
+script = ExtResource("20_rqnht")
+AutoPlay = false
+
+[node name="CloseDoorSound" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=196698564]
+event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
+one_shot = false
+script = ExtResource("20_rqnht")
+AutoPlay = false
+
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
 layer = 2
 
@@ -944,7 +908,7 @@ light_energy = 0.75
 [node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
 light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-light_energy = 2.25
+light_energy = 2.163095
 omni_attenuation = -0.19
 script = ExtResource("14_25e7j")
 base_energy = 2.25

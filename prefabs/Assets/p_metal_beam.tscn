@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c62uoxu254sxm"]
+
+[ext_resource type="PackedScene" uid="uid://8ent4bp47chc" path="res://_Art/mesh/cabin/msh_metal-beam.fbx" id="1_qdafr"]
+[ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="2_dmgl2"]
+
+[node name="msh_metal-beam" unique_id=1520136055 instance=ExtResource("1_qdafr")]
+
+[node name="msh_metal-beam" parent="." index="0" unique_id=1670302513]
+material_override = ExtResource("2_dmgl2")

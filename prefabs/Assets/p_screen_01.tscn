@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://coyv2m3n4gf23"]
+
+[ext_resource type="PackedScene" uid="uid://ckmj67xiv6xi0" path="res://_Art/mesh/props/msh_screen_01.fbx" id="1_pcgtq"]
+[ext_resource type="Material" uid="uid://d2lsbjgc4wimv" path="res://_Art/texture/props/M_Props.tres" id="2_bjnsd"]
+
+[node name="msh_screen_01" unique_id=598258860 instance=ExtResource("1_pcgtq")]
+
+[node name="msh_screen_01" parent="." index="0" unique_id=1030698503]
+material_override = ExtResource("2_bjnsd")

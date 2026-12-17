@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bqdvot3pef46d" path="res://scripts/Player/camera/CameraHolder.cs" id="1_eych3"]
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="3_3pev5"]
 [ext_resource type="PackedScene" uid="uid://47eotaqxtgfl" path="res://prefabs/ui/Shop.tscn" id="3_br5go"]
+[ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="3_tt3eh"]
 [ext_resource type="Script" uid="uid://c3y3nw3n6bcwt" path="res://scripts/Common/CameraShake.cs" id="4_shake"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6hmdl"]
@@ -11,13 +12,14 @@ data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_fcenb"]
 
-[node name="CameraTest" type="Node3D" unique_id=692509052 node_paths=PackedStringArray("m_cameraHolder", "m_inputManager", "m_shop")]
+[node name="CameraTest" type="Node3D" unique_id=692509052 node_paths=PackedStringArray("m_cameraHolder", "m_inputManager", "m_shop", "m_ambianceEmitter")]
 script = ExtResource("1_6hmdl")
 m_cameraHolder = NodePath("CameraHolder")
 m_inputManager = NodePath("Node")
 m_roomFOV = 60.0
 m_cockpitFOV = 80.0
 m_shop = NodePath("Area3D2/Shop")
+m_ambianceEmitter = NodePath("CameraHolder/Camera3D/FmodEventEmitter3D")
 
 [node name="Origin" type="Node3D" parent="." unique_id=149095974]
 
@@ -31,6 +33,12 @@ m_roomDistance = 0.5
 
 [node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1018311519]
 near = 0.001
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="CameraHolder/Camera3D" unique_id=320977755]
+one_shot = false
+preload_sample_data = true
+script = ExtResource("3_tt3eh")
+AutoPlay = false
 
 [node name="FmodListener3D" type="FmodListener3D" parent="CameraHolder/Camera3D" unique_id=2098205928]
 
@@ -66,10 +74,22 @@ mesh = SubResource("PlaneMesh_fcenb")
 [node name="OmniLight3D" type="OmniLight3D" parent="Area3D2/MeshInstance3D/MeshInstance3D" unique_id=1986236400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63583916, 0)
 
-[node name="Shop" parent="Area3D2" unique_id=42448130 node_paths=PackedStringArray("m_interactionRay") instance=ExtResource("3_br5go")]
+[node name="Shop" parent="Area3D2" unique_id=42448130 node_paths=PackedStringArray("m_interactionRay", "m_buysuccess", "m_buyfail") instance=ExtResource("3_br5go")]
 transform = Transform3D(0.23550923, 0, 8.742278e-08, 0, 0.26367235, 0, -2.0588871e-08, 0, 1, -0.011368001, -0.020587713, -0.5995766)
 m_interactionRay = NodePath("../../CameraHolder/Camera3D/RayCast3D")
+m_buysuccess = NodePath("UpgradeSuccess")
+m_buyfail = NodePath("UpgradeFail")
 m_debugStartMoney = 1000000000
+
+[node name="UpgradeSuccess" type="FmodEventEmitter3D" parent="Area3D2/Shop" unique_id=1982110663]
+event = Vector4i(638537952, 1327535987, 2012594355, 838367595)
+script = ExtResource("3_tt3eh")
+AutoPlay = false
+
+[node name="UpgradeFail" type="FmodEventEmitter3D" parent="Area3D2/Shop" unique_id=1862049642]
+event = Vector4i(-396849471, 1317391273, -545736013, -2012481159)
+script = ExtResource("3_tt3eh")
+AutoPlay = false
 
 [node name="Area3D" type="Area3D" parent="." unique_id=22244694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15846351)

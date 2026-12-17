@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://5fmo5kxs6e2n"]
+
+[ext_resource type="PackedScene" uid="uid://b75routw5ecpw" path="res://_Art/mesh/msh_right-handle.fbx" id="1_2lswb"]
+[ext_resource type="Material" uid="uid://cdx0wl1pui0dn" path="res://_Art/texture/RightHandle/M_RightHandle.tres" id="2_bf0gt"]
+
+[node name="msh_right-handle" unique_id=327732055 instance=ExtResource("1_2lswb")]
+
+[node name="msh_right-handle" parent="." index="0" unique_id=982160089]
+material_override = ExtResource("2_bf0gt")

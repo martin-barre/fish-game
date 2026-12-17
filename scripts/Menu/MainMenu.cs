@@ -1,3 +1,4 @@
+using FmodGodot;
 using Godot;
 
 namespace FishGame.Menu;
@@ -5,6 +6,8 @@ namespace FishGame.Menu;
 // Gère l'écran son initial, les boutons et le volume du menu principal
 public partial class MainMenu : Node
 {
+
+	[Export] private FmodEventEmitter3D m_uiClick;
 	[Export] public PackedScene GameScene { get; set; }
 	[Export] public AudioStream TestSound { get; set; }
 
@@ -68,6 +71,7 @@ public partial class MainMenu : Node
 		if (_isStarting) return;
 		_isStarting = true;
 		TransitionPlayer.Play("fade_to_game");
+		m_uiClick.Start();
 	}
 
 	private void UpdateVolume(double value, bool playTest)
@@ -79,6 +83,7 @@ public partial class MainMenu : Node
 
 	private void ShowCredits(bool show)
 	{
+		m_uiClick.Start();
 		MainScreen.Visible = !show;
 		CreditsScreen.Visible = show;
 	}

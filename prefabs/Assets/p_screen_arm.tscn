@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://mv6nqndjko"]
+
+[ext_resource type="PackedScene" uid="uid://cqw87e58vl3so" path="res://_Art/mesh/props/msh_screen-arm.fbx" id="1_bulrq"]
+[ext_resource type="Material" uid="uid://bgst3k6yg1m2u" path="res://_Art/texture/Arm/M_Arm.tres" id="2_tcxok"]
+
+[node name="msh_screen-arm" unique_id=1179648706 instance=ExtResource("1_bulrq")]
+
+[node name="msh_sceen-arm" parent="." index="0" unique_id=1302907260]
+material_override = ExtResource("2_tcxok")

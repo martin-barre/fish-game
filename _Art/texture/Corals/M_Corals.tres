@@ -13,5 +13,4 @@ metallic_texture = ExtResource("3_syciq")
 roughness_texture = ExtResource("5_evlkd")
 normal_enabled = true
 normal_texture = ExtResource("4_fby8v")
-heightmap_enabled = true
 heightmap_texture = ExtResource("2_j6sj3")

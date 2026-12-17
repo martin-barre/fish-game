@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cr1rtncio578v"]
+
+[ext_resource type="PackedScene" uid="uid://dlemuusgy345h" path="res://_Art/mesh/msh_machine-arm.fbx" id="1_jfbcg"]
+[ext_resource type="Material" uid="uid://bgst3k6yg1m2u" path="res://_Art/texture/Arm/M_Arm.tres" id="2_lj3v2"]
+
+[node name="msh_machine-arm" unique_id=1754138671 instance=ExtResource("1_jfbcg")]
+
+[node name="msh_machine-arm" parent="." index="0" unique_id=169013342]
+material_override = ExtResource("2_lj3v2")
