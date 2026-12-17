@@ -135,11 +135,12 @@ public partial class OnboardingController : Node
 
 		if (!string.IsNullOrEmpty(RightClickHint) && DialogueController?.DialogueBox != null)
 		{
+			_waitingRightClick = true;
 			GetTree().CreateTimer(3.0).Timeout += () =>
 			{
-				if (!IsInstanceValid(this)) return;
+				if (!IsInstanceValid(this) || !_waitingRightClick) return;
+				if (DialogueController?.IsBusy == true) return;
 				DialogueController?.DialogueBox?.ShowText(RightClickHint, 35f);
-				_waitingRightClick = true;
 			};
 		}
 	}

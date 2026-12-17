@@ -6,6 +6,7 @@
 [sub_resource type="Resource" id="Resource_ob0"]
 script = ExtResource("1_dline")
 Text = "psst… fresh meat… don’t touch anything and listen."
+TriggerKnock = true
 
 [sub_resource type="Resource" id="Resource_ob1"]
 script = ExtResource("1_dline")
@@ -23,6 +24,7 @@ script = ExtResource("1_dline")
 Text = "[color=#c23326]spam left click[/color] when you hook something to pull it back. 
 "
 CharactersPerSecond = 27.0
+TriggerKnock = true
 
 [sub_resource type="Resource" id="Resource_5pajh"]
 script = ExtResource("1_dline")

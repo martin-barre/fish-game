@@ -10,6 +10,7 @@ public partial class DialogueController : Node
 	public static DialogueController Instance { get; private set; }
 	public event Action<int> LineChanged;
 	public event Action DialogueFinished;
+	public bool IsBusy => _active != null || _queued != null || (CooldownTimer != null && !CooldownTimer.IsStopped());
 
 	[Export] public RayCast3D InteractionRay { get; set; }
 	[Export] public InputManager InputManager { get; set; }
@@ -24,11 +25,17 @@ public partial class DialogueController : Node
 	private DialogueSequence _queued;
 	private DialogueSequence _active;
 	private int _lineIndex;
+	private float _remindTimer;
 	private Array<InputEvent> _savedRightClick;
 
 	public override void _Ready()
 	{
 		Instance = this;
+		if (InteractionRay != null)
+		{
+			InteractionRay.Transform = Transform3D.Identity;
+			InteractionRay.TargetPosition = new Vector3(0f, 0f, -6f);
+		}
 		InputManager.BindMouseButtonPressedAction(OnClick);
 		ExitTimer.Timeout += SendRightClick;
 	}
@@ -46,6 +53,21 @@ public partial class DialogueController : Node
 			PlayDialogue("first_horror_fish");
 	}
 
+	public override void _Process(double delta)
+	{
+		// Tant que le joueur n'a pas ouvert la porte, on refrappe régulièrement pour attirer son attention
+		if (_queued == null || _active != null) return;
+		_remindTimer -= (float)delta;
+		if (_remindTimer > 0f) return;
+
+		_remindTimer = 5.5f;
+		if (_queued.KnockOnTrigger)
+		{
+			Door.PlayKnock();
+			CameraShakePlayer.Play("camera_shake");
+		}
+	}
+
 	// Lance un dialogue par son Id
 	public static void PlayDialogue(string id)
 	{
@@ -55,6 +77,7 @@ public partial class DialogueController : Node
 		{
 			if (seq.Id != id) continue;
 			Instance._queued = seq;
+			Instance._remindTimer = 5.5f;
 			Instance.Door.StartCalling(seq.KnockOnTrigger, seq.AlarmOnTrigger);
 			if (seq.KnockOnTrigger) Instance.CameraShakePlayer.Play("camera_shake");
 			return;
@@ -112,7 +135,6 @@ public partial class DialogueController : Node
 		_active = null;
 		_queued = null;
 		DialogueBox.HideText();
-		Door.SetInteractable(false);
 		Door.ExitDialogue(false);
 		RestoreRightClick();
 		CooldownTimer.Start();

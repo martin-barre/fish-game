@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3 uid="uid://b2f2xkk0sk7ub"]
+
+[ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="1_eampr"]
+[ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="2_cuhkl"]
+
+[sub_resource type="Resource" id="Resource_line0"]
+script = ExtResource("1_eampr")
+Text = "what are you doing you useless!..
+"
+CharactersPerSecond = 14.0
+
+[sub_resource type="Resource" id="Resource_line1"]
+script = ExtResource("1_eampr")
+Text = "you missed one… this is your first warning… start working harder or else...
+"
+CharactersPerSecond = 24.0
+TriggerKnock = true
+
+[sub_resource type="Resource" id="Resource_line4"]
+script = ExtResource("1_eampr")
+Text = "work, work, work until your [shake rate=24 level=12][color=#c23326]death!!![/color][/shake]"
+CharactersPerSecond = 21.0
+CameraShake = 0.035
+TriggerKnock = true
+
+[resource]
+script = ExtResource("2_cuhkl")
+Id = "first_miss_fish"
+Lines = Array[ExtResource("1_eampr")]([SubResource("Resource_line0"), SubResource("Resource_line1"), SubResource("Resource_line4")])

@@ -60,11 +60,14 @@
 [ext_resource type="Resource" uid="uid://ck1wh6eotvm44" path="res://resources/Upgrades/pond_capacity_3.tres" id="34_36ijg"]
 [ext_resource type="PackedScene" uid="uid://bntdymxwvuakj" path="res://prefabs/Assets/p_door.tscn" id="34_h2nsf"]
 [ext_resource type="Resource" uid="uid://dq83pdwknaurf" path="res://resources/Upgrades/spawn_rate_2.tres" id="35_6em32"]
+[ext_resource type="Script" uid="uid://cp13rxpyi8mqp" path="res://scripts/Dialogue/NarrativeManager.cs" id="35_narrative"]
 [ext_resource type="PackedScene" uid="uid://bg0jhmw5quwju" path="res://prefabs/Assets/p_floor.tscn" id="35_urfw8"]
 [ext_resource type="Resource" uid="uid://jwbfnqwasnv" path="res://resources/Upgrades/spawn_rate_3.tres" id="36_krs4c"]
 [ext_resource type="PackedScene" uid="uid://cl65px6ouutf5" path="res://prefabs/Assets/p_roof.tscn" id="36_mgl3x"]
 [ext_resource type="Resource" uid="uid://c7vtpwnc2415f" path="res://resources/Upgrades/hooks_2.tres" id="37_3ian3"]
+[ext_resource type="Resource" uid="uid://cndr60jvjsk6c" path="res://resources/Dialogue/three_minutes_lore.tres" id="37_3m_seq"]
 [ext_resource type="PackedScene" uid="uid://cahs6fdu7wfeo" path="res://prefabs/Assets/p_wall_thin.tscn" id="37_npgxv"]
+[ext_resource type="Resource" uid="uid://crcvay2nxmjp6" path="res://resources/Dialogue/debt_paid_ending.tres" id="38_end_seq"]
 [ext_resource type="Resource" uid="uid://cpi274vwihwjh" path="res://resources/Upgrades/hooks_3.tres" id="38_v7g58"]
 [ext_resource type="PackedScene" uid="uid://csx28uuxgwmn1" path="res://prefabs/Assets/p_wall_up.tscn" id="38_w6xft"]
 [ext_resource type="PackedScene" uid="uid://bhl06hjyal13m" path="res://prefabs/Assets/p_wall_down.tscn" id="39_lx1vx"]
@@ -78,6 +81,7 @@
 [ext_resource type="PackedScene" uid="uid://b7ry3a0rbro5a" path="res://prefabs/Assets/p_pipe_tiny.tscn" id="45_krsgc"]
 [ext_resource type="PackedScene" uid="uid://d3pxxe3mgcmdc" path="res://_Art/mesh/props/msh_button_01.fbx" id="46_2x1bi"]
 [ext_resource type="PackedScene" uid="uid://5qgu18b1ax5j" path="res://_Art/mesh/props/msh_joystick-on.fbx" id="47_pufsh"]
+[ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="59_dwp7m"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_25e7j"]
 
@@ -120,7 +124,7 @@ subpixel_positioning = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
 size = Vector3(0.95, 1.15, 0.12)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_0aqox"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_dwp7m"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4bo10"]
@@ -277,6 +281,34 @@ shader = ExtResource("4_bhmdk")
 [sub_resource type="QuadMesh" id="QuadMesh_o7tkd"]
 size = Vector2(1280, 720)
 center_offset = Vector3(640, 360, 0)
+
+[sub_resource type="Resource" id="Resource_miss0"]
+script = ExtResource("59_dwp7m")
+Text = "what are you doing, you useless piece of meat?"
+CharactersPerSecond = 26.0
+
+[sub_resource type="Resource" id="Resource_miss1"]
+script = ExtResource("59_dwp7m")
+Text = "you missed one… this is your [color=#c23326]first warning[/color]."
+CharactersPerSecond = 24.0
+
+[sub_resource type="Resource" id="Resource_miss2"]
+script = ExtResource("59_dwp7m")
+Text = "start working harder, or else you’ll be eaten by the [shake rate=24 level=12][color=#c23326]bukvrak[/color][/shake] like the rest."
+CharactersPerSecond = 23.0
+CameraShake = 0.035
+TriggerKnock = true
+
+[sub_resource type="Resource" id="Resource_miss3"]
+script = ExtResource("59_dwp7m")
+Text = "[color=#c23326]work. work. work.[/color] until your death."
+CharactersPerSecond = 20.0
+CameraShake = 0.025
+
+[sub_resource type="Resource" id="Resource_0ai3t"]
+script = ExtResource("25_rqnht")
+Id = "first_miss_fish"
+Lines = Array[ExtResource("59_dwp7m")]([SubResource("Resource_miss0"), SubResource("Resource_miss1"), SubResource("Resource_miss2"), SubResource("Resource_miss3")])
 
 [sub_resource type="Animation" id="Animation_camera_shake"]
 resource_name = "camera_shake"
@@ -873,14 +905,14 @@ shape = SubResource("BoxShape3D_t4x03")
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.9319526, 0.11266755, -0.7040329)
-texture = SubResource("ViewportTexture_0aqox")
+texture = SubResource("ViewportTexture_dwp7m")
 Player = NodePath("../CameraSystem")
 
 [node name="msh_machine-arm" parent="." unique_id=2019405170 instance=ExtResource("12_qixtg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.185911)
 visible = false
 
-[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("m_open", "m_close", "InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
+[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("m_open", "m_close", "InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer", "KnockFmodEmitter", "AlarmFmodEmitter")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
 script = ExtResource("13_mesn4")
 m_open = NodePath("DoorOpen")
@@ -891,6 +923,8 @@ AlarmLight = NodePath("Alarm/AlarmLight")
 AlarmPlayer = NodePath("AlarmPlayer")
 HatchPlayer = NodePath("HatchPlayer")
 KnockPlayer = NodePath("KnockPlayer")
+KnockFmodEmitter = NodePath("DoorKnock")
+AlarmFmodEmitter = NodePath("DoorAlarm")
 
 [node name="HatchShutter" type="MeshInstance3D" parent="DoorDialogueRig" unique_id=795867023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
@@ -964,6 +998,15 @@ script = ExtResource("20_7yuvj")
 event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
 script = ExtResource("20_7yuvj")
 
+[node name="DoorKnock" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=192417793]
+event = Vector4i(1914278192, 1240615323, 1417191839, -1626712698)
+script = ExtResource("20_7yuvj")
+
+[node name="DoorAlarm" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=192417794]
+event = Vector4i(251611083, 1240942013, 1415911321, -409749460)
+one_shot = false
+script = ExtResource("20_7yuvj")
+
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
 layer = 2
 
@@ -1013,7 +1056,7 @@ InteractionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
 InputManager = NodePath("../../InputManager")
 Door = NodePath("../../DoorDialogueRig")
 DialogueBox = NodePath("..")
-Sequences = Array[ExtResource("25_rqnht")]([ExtResource("17_ucu43"), ExtResource("18_cuhxg")])
+Sequences = Array[ExtResource("25_rqnht")]([ExtResource("17_ucu43"), ExtResource("18_cuhxg"), SubResource("Resource_0ai3t"), ExtResource("37_3m_seq"), ExtResource("38_end_seq")])
 CameraShakePlayer = NodePath("CameraShakePlayer")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")
@@ -1034,9 +1077,13 @@ one_shot = true
 wait_time = 0.55
 one_shot = true
 
+[node name="NarrativeManager" type="Node" parent="DialogueUI" unique_id=1746542199 node_paths=PackedStringArray("Player", "FishingController")]
+script = ExtResource("35_narrative")
+Player = NodePath("../../CameraSystem")
+FishingController = NodePath("../../FishingManager/FishingController")
+
 [node name="OnboardingController" type="Node" parent="DialogueUI" unique_id=1746542155 node_paths=PackedStringArray("DialogueController", "CameraHolder", "InteractionRay", "InputManager", "CameraAnimPlayer", "PrepareTimer", "ZoomTimer")]
 script = ExtResource("19_vrqbj")
-EnableOnboarding = false
 RightClickHint = "[color=#c23326]right click[/color] to exit interacting at any moment."
 DialogueController = NodePath("../DialogueController")
 CameraHolder = NodePath("../../CameraSystem/CameraHolder")
