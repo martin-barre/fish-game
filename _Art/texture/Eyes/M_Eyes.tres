@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://3krcfdoom7ny"]
+
+[ext_resource type="Texture2D" uid="uid://c8c85xjj0ajwc" path="res://_Art/texture/Eyes/T_Eyes_BC.png" id="1_t3lgi"]
+
+[resource]
+albedo_texture = ExtResource("1_t3lgi")
+emission_enabled = true
+emission_energy_multiplier = 7.29

@@ -24,9 +24,6 @@
 [ext_resource type="PackedScene" uid="uid://b7ry3a0rbro5a" path="res://prefabs/Assets/p_pipe_tiny.tscn" id="21_ut5d2"]
 [ext_resource type="PackedScene" uid="uid://5qgu18b1ax5j" path="res://_Art/mesh/props/msh_joystick-on.fbx" id="22_g0xeg"]
 [ext_resource type="PackedScene" uid="uid://cqw87e58vl3so" path="res://_Art/mesh/props/msh_screen-arm.fbx" id="23_kinu2"]
-[ext_resource type="PackedScene" uid="uid://bb1nmncyv8g0x" path="res://prefabs/Assets/p_chair.tscn" id="25_j3s2j"]
-[ext_resource type="PackedScene" uid="uid://5fmo5kxs6e2n" path="res://prefabs/Assets/p_right_handle.tscn" id="26_ryx3u"]
-[ext_resource type="PackedScene" uid="uid://bd7nltoecpamr" path="res://prefabs/Assets/p_left_handle.tscn" id="27_f5b1v"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ryx3u"]
 
@@ -330,17 +327,20 @@ material = SubResource("StandardMaterial3D_f5b1v")
 
 [node name="msh_machine-arm" parent="Level/Grue" unique_id=1754138671 instance=ExtResource("8_b5sh3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.051837802, 1.7598932, -7.7901783)
+visible = false
 
 [node name="msh_machine-hook" parent="Level/Grue" unique_id=445888543 instance=ExtResource("9_sd2tt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0155700445, 1.2501943, -7.6074395)
+visible = false
 
 [node name="msh_machine-rotor" parent="Level/Grue" unique_id=585926935 instance=ExtResource("10_8frtx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009649992, 1.7598932, -7.789621)
+visible = false
 
 [node name="Door" type="Node" parent="Level" unique_id=663044300]
 
 [node name="msh_door-open" parent="Level/Door" unique_id=1208450738 instance=ExtResource("7_b5sh3")]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 1.2502384, -1.9915091, 3.2270894)
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.06437963, -1.9915091, 3.2270894)
 
 [node name="msh_door" parent="Level/Door" unique_id=502675199 instance=ExtResource("8_sd2tt")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 1.2502384, -1.9915091, 3.4736807)
@@ -501,70 +501,58 @@ transform = Transform3D(0.71786225, -0.39534444, 0.5730414, 0.5366623, 0.8385724
 transform = Transform3D(2.8933446, 0, -2.8933446, 0, 4.0918074, 0, 2.8933446, 0, 2.8933446, 1.1147331, 1.14253, 1.8492246)
 
 [node name="msh_pipe-tiny23" parent="Level/Pipes" unique_id=1929098080 instance=ExtResource("21_ut5d2")]
-transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, -1.953169, 1.990698)
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.309469, -1.179244, 2.0343795)
 
-[node name="msh_pipe-tiny" parent="Level/Pipes" unique_id=1309137227 instance=ExtResource("21_ut5d2")]
-transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, -1.1792443, 1.990698)
+[node name="msh_pipe-tiny24" parent="Level/Pipes" unique_id=2105803806 instance=ExtResource("21_ut5d2")]
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.3285807, -2.340131, 2.0534914)
 
 [node name="msh_pipe-tiny2" parent="Level/Pipes" unique_id=2066485965 instance=ExtResource("21_ut5d2")]
-transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, -0.40531957, 1.990698)
-
-[node name="msh_pipe-tiny3" parent="Level/Pipes" unique_id=2109549584 instance=ExtResource("21_ut5d2")]
-transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.262594, 0.3686051, 1.990698)
+transform = Transform3D(2.7655995, 0, 2.5482461, 0, 3.8696237, 0, -2.7655995, 0, 2.5482461, 1.309469, -0.018357038, 2.0343795)
 
 [node name="msh_pipe-tiny-curve" parent="Level/Pipes" unique_id=1765705001 instance=ExtResource("20_dtns5")]
-transform = Transform3D(4.0918074, 0, 0, 0, 4.091807, 0, 0, 0, 4.0918074, -1.1046287, 1.14253, 3.3813686)
+transform = Transform3D(4.0918074, 0, 0, 0, 4.091807, 0, 0, 0, 4.0918074, -1.2204736, 1.0631566, 3.4150949)
 
 [node name="msh_pipe-tiny4" parent="Level/Pipes" unique_id=1655484256 instance=ExtResource("21_ut5d2")]
-transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.91278976, -1.953169, 3.376852)
-
-[node name="msh_pipe-tiny9" parent="Level/Pipes" unique_id=139866768 instance=ExtResource("21_ut5d2")]
-transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.91278976, -1.1792443, 3.376852)
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.91278976, -2.4195042, 3.376852)
 
 [node name="msh_pipe-tiny10" parent="Level/Pipes" unique_id=204610697 instance=ExtResource("21_ut5d2")]
-transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.91278976, -0.40531957, 3.376852)
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, -1.2586172, 3.397581)
 
-[node name="msh_pipe-tiny12" parent="Level/Pipes" unique_id=495630074 instance=ExtResource("7_13j8p")]
-transform = Transform3D(3.5762787e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, -3.5762787e-07, -0.91278976, 0.3686051, 3.376852)
+[node name="msh_pipe-tiny11" parent="Level/Pipes" unique_id=535548989 instance=ExtResource("21_ut5d2")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, -0.09773028, 3.397581)
 
 [node name="msh_pipe-tiny13" parent="Level/Pipes" unique_id=1334233994 instance=ExtResource("7_13j8p")]
-transform = Transform3D(-4.3422785e-14, 3.869623, -1.5752552e-07, -3.576279e-07, -1.691466e-07, -3.603764, -3.911148, 0, -3.5762784e-07, -0.7774286, 1.2909882, 3.3824842)
+transform = Transform3D(-4.3422785e-14, 3.869623, -1.5752552e-07, -3.576279e-07, -1.691466e-07, -3.603764, -3.911148, 0, -3.5762784e-07, -0.7089977, 1.2860485, 3.397581)
 
 [node name="msh_pipe-tiny-curve2" parent="Level/Pipes" unique_id=166303554 instance=ExtResource("20_dtns5")]
-transform = Transform3D(-1.7885858e-07, 4.091807, -1.7885858e-07, 0, -1.7885856e-07, -4.0918074, -4.0918074, -1.7885856e-07, 7.8181565e-15, -1.6944543, 1.6465346, 0.22594231)
+transform = Transform3D(-1.7885858e-07, 4.091807, -1.7885858e-07, 0, -1.7885856e-07, -4.0918074, -4.0918074, -1.7885856e-07, 7.8181565e-15, -1.89119, 1.6465346, 0.35348552)
 
 [node name="msh_pipe-tiny16" parent="Level/Pipes" unique_id=1745509555 instance=ExtResource("7_13j8p")]
-transform = Transform3D(-1.866662e-07, -1.6914657e-07, -3.6037638, 3.9111478, 1.6914659e-07, 5.151533e-07, 1.7096175e-07, -3.869623, 1.575255e-07, -1.5459961, 1.645419, -0.1012578)
+transform = Transform3D(-1.866662e-07, -1.6914657e-07, -3.6037638, 3.9111478, 1.6914659e-07, 5.151533e-07, 1.7096175e-07, -3.869623, 1.575255e-07, -1.655365, 1.6580968, -0.15799038)
 
 [node name="msh_pipe-tiny-curve3" parent="Level/Pipes" unique_id=159609167 instance=ExtResource("20_dtns5")]
-transform = Transform3D(-4.0918074, -3.5771708e-07, -1.3669698e-21, 3.5771717e-07, -4.0918064, 3.5771717e-07, -3.1272626e-14, 3.5771708e-07, 4.0918074, -0.33950025, 1.6251487, -1.4467378)
+transform = Transform3D(-4.0918074, -3.5771708e-07, -1.3669698e-21, 3.5771717e-07, -4.0918064, 3.5771717e-07, -3.1272626e-14, 3.5771708e-07, 4.0918074, -0.15522444, 1.6995823, -1.4456222)
 
 [node name="msh_pipe-tiny18" parent="Level/Pipes" unique_id=286025771 instance=ExtResource("7_13j8p")]
 transform = Transform3D(-1.1920929e-07, -3.8696232, 1.5752539e-07, 1.5704506e-08, 1.6914656e-07, 3.6037638, -3.911148, 0, -6.7267877e-07, -0.6667004, 1.4766904, -1.4456222)
 
 [node name="msh_pipe-tiny19" parent="Level/Pipes" unique_id=1269805022 instance=ExtResource("7_13j8p")]
-transform = Transform3D(1.5704511e-08, 3.3829315e-07, 3.6037638, 1.19209275e-07, 3.8696227, -3.150509e-07, -3.9111476, 0, -6.726787e-07, -0.3525111, 1.619324, -1.4456222)
+transform = Transform3D(1.5704511e-08, 3.3829315e-07, 3.6037638, 1.19209275e-07, 3.8696227, -3.150509e-07, -3.9111476, 0, -6.726787e-07, -0.1682353, 1.6937577, -1.4445066)
 
 [node name="msh_pipe-tiny-curve5" parent="Level/Pipes" unique_id=45810637 instance=ExtResource("20_dtns5")]
 transform = Transform3D(3.5771725e-07, -3.0892292e-07, -4.0918083, 4.0918083, -1.788586e-07, 3.5771725e-07, -1.7885866e-07, -4.091808, 3.0892295e-07, -1.6196674, 0.86912286, 0.8061084)
 
 [node name="msh_pipe-tiny17" parent="Level/Pipes" unique_id=1103233821 instance=ExtResource("7_13j8p")]
-transform = Transform3D(3.9111478, 3.3829315e-07, 6.726788e-07, -3.4192345e-07, 3.869623, -1.575255e-07, 1.5704515e-08, 1.6914656e-07, 3.6037638, -1.620783, 1.196323, 0.6576502)
-
-[node name="msh_pipe-tiny14" parent="Level/Pipes" unique_id=1736955355 instance=ExtResource("7_13j8p")]
-transform = Transform3D(-4.3422785e-14, 3.869623, -1.5752552e-07, -3.576279e-07, -1.691466e-07, -3.603764, -3.911148, 0, -3.5762784e-07, -0.003504105, 1.2909882, 3.3824842)
+transform = Transform3D(3.9111478, 3.3829315e-07, 6.726788e-07, -3.4192345e-07, 3.869623, -1.575255e-07, 1.5704515e-08, 1.6914656e-07, 3.6037638, -1.6061178, 1.3805989, 0.5832163)
 
 [node name="msh_pipe-tiny15" parent="Level/Pipes" unique_id=1669936684 instance=ExtResource("7_13j8p")]
-transform = Transform3D(-4.3422785e-14, 3.869623, -1.5752552e-07, -3.576279e-07, -1.691466e-07, -3.603764, -3.911148, 0, -3.5762784e-07, 0.77042043, 1.2909882, 3.3824842)
-
-[node name="msh_pipe-tiny5" parent="Level/Pipes" unique_id=1705599489 instance=ExtResource("7_13j8p")]
-transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 1.5609548, 1.68591, -1.1490068)
+transform = Transform3D(-4.3422785e-14, 3.869623, -1.5752552e-07, -3.576279e-07, -1.691466e-07, -3.603764, -3.911148, 0, -3.5762784e-07, 0.45188904, 1.2860485, 3.397581)
 
 [node name="msh_pipe-tiny6" parent="Level/Pipes" unique_id=1080912414 instance=ExtResource("7_13j8p")]
-transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 0.78703016, 1.68591, -1.1490068)
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 0.40006775, 1.6859099, -1.1490068)
 
-[node name="msh_pipe-tiny7" parent="Level/Pipes" unique_id=1264885108 instance=ExtResource("7_13j8p")]
-transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 0.013105392, 1.6859099, -1.1490068)
+[node name="msh_pipe-tiny7" parent="Level/Pipes" unique_id=1747197189 instance=ExtResource("7_13j8p")]
+transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 1.5609548, 1.6859099, -1.1490068)
 
 [node name="msh_pipe-tiny20" parent="Level/Pipes" unique_id=1190837777 instance=ExtResource("7_13j8p")]
 transform = Transform3D(-2.6645353e-15, -1.7881393e-07, 3.6037636, 3.911147, 1.1920928e-07, -1.4348726e-15, 5.9604623e-08, 3.8696227, -1.1920929e-07, 1.8859742, -1.66324, -1.0759687)
@@ -606,15 +594,3 @@ transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 
 
 [node name="msh_joystick-on5" parent="Level/Buttons" unique_id=943553490 instance=ExtResource("22_g0xeg")]
 transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.1850679, -0.49586606)
-
-[node name="msh_chair" parent="." unique_id=1793145831 instance=ExtResource("25_j3s2j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06816995, -1.6529429, 0.06646192)
-visible = false
-
-[node name="msh_right-handle" parent="." unique_id=327732055 instance=ExtResource("26_ryx3u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24773401, -1.0022573, -0.24844766)
-visible = false
-
-[node name="msh_left-handle" parent="." unique_id=698973067 instance=ExtResource("27_f5b1v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40520814, -0.9946703, -0.2539125)
-visible = false
