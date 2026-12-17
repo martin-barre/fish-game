@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bhjl3nnruq7sr"]
+
+[ext_resource type="Texture2D" uid="uid://glralcsdtsne" path="res://_Art/texture/Chair/T_chair_BC.png" id="1_8fp4r"]
+[ext_resource type="Texture2D" uid="uid://cusqnd4v3x02g" path="res://_Art/texture/Chair/T_chair_Height.png" id="2_4a7u8"]
+[ext_resource type="Texture2D" uid="uid://yeh27jmh20te" path="res://_Art/texture/Chair/T_chair_Metallic.png" id="3_c66it"]
+[ext_resource type="Texture2D" uid="uid://dhjn53mtpsgb2" path="res://_Art/texture/Chair/T_chair_Normal.png" id="4_m6lfv"]
+[ext_resource type="Texture2D" uid="uid://b4wy7ogs1atin" path="res://_Art/texture/Chair/T_chair_Roughness.png" id="5_q6c1n"]
+
+[resource]
+albedo_texture = ExtResource("1_8fp4r")
+metallic = 1.0
+metallic_texture = ExtResource("3_c66it")
+roughness_texture = ExtResource("5_q6c1n")
+normal_enabled = true
+normal_texture = ExtResource("4_m6lfv")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_4a7u8")

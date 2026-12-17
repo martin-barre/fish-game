@@ -1,7 +1,8 @@
-[gd_resource type="Resource" format=3 uid="uid://d2ll62hqh4pcx"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://d2ll62hqh4pcx"]
 
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
+[ext_resource type="Resource" uid="uid://4ehmuh5e712t" path="res://resources/Upgrades/net_3.tres" id="3_3yknu"]
 [ext_resource type="Texture2D" uid="uid://cgfvn3iw7t8ca" path="res://_Art/ui/icone upgrade éco.png" id="3_icon"]
 
 [sub_resource type="Resource" id="Resource_stat"]
@@ -13,6 +14,7 @@ Tier = 2
 script = ExtResource("1_upgrade")
 Name = "Sales 3"
 Cost = 300000
+RequiredUpgrades = Array[ExtResource("1_upgrade")]([ExtResource("3_3yknu")])
 Stat = SubResource("Resource_stat")
 Value = 4.0
 LogoImage = ExtResource("3_icon")

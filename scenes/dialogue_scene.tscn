@@ -844,7 +844,8 @@ INTERACT : Left Click
 EXIT : Right Click
 DROP BAIT : Hold Left Click
 FIGHT FISH : Spam Left Click
-CRANE : Z / S
+RIG : Z / S
+ROTATE RIG : Q / D
 "
 font = SubResource("SystemFont_m55xe")
 font_size = 24

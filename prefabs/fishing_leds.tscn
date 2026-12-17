@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://04hady7arkk3"]
 
-[ext_resource type="Script" uid="uid://glr7fsqhtc1h" path="res://scripts/Fishing/FishingLeds.cs" id="1_leds"]
+[ext_resource type="Script" uid="uid://glr7fsqhtc1h" path="res://scripts/Fishing/Feedback/FishingLeds.cs" id="1_leds"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_led"]
 radius = 0.02

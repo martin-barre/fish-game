@@ -6,17 +6,13 @@
 [ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://_Art/texture/pixelarteffect.gdshader" id="4_bhmdk"]
 [ext_resource type="PackedScene" uid="uid://dvojcrm7yb7e7" path="res://_Art/mesh/msh_chair.fbx" id="5_rqnht"]
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="5_s5y6v"]
-[ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/FishingController.cs" id="6_407ns"]
 [ext_resource type="PackedScene" uid="uid://b75routw5ecpw" path="res://_Art/mesh/msh_right-handle.fbx" id="6_srvxn"]
 [ext_resource type="PackedScene" uid="uid://dbac4e8k166mm" path="res://_Art/mesh/msh_left-handle.fbx" id="7_sqtar"]
-[ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="7_w3w6i"]
 [ext_resource type="PackedScene" uid="uid://dhykru3qg6hp1" path="res://_Art/mesh/props/msh_screen_02.fbx" id="8_67d6o"]
-[ext_resource type="PackedScene" uid="uid://u18iiqf56alp" path="res://prefabs/fishing_line.tscn" id="8_pv71h"]
+[ext_resource type="PackedScene" path="res://prefabs/fishing_manager.tscn" id="8_manager"]
 [ext_resource type="PackedScene" uid="uid://ckmj67xiv6xi0" path="res://_Art/mesh/props/msh_screen_01.fbx" id="9_5vu4g"]
 [ext_resource type="PackedScene" path="res://prefabs/ui/money_screen.tscn" id="9_m6b5a"]
-[ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://prefabs/ui/duel_gauge_screen.tscn" id="10_mesn4"]
 [ext_resource type="PackedScene" uid="uid://qsxxbx2rad2l" path="res://_Art/mesh/props/msh_pipe-tiny-curve.fbx" id="10_s6y8e"]
-[ext_resource type="PackedScene" uid="uid://04hady7arkk3" path="res://prefabs/fishing_leds.tscn" id="11_525vb"]
 [ext_resource type="PackedScene" uid="uid://bxsk71644exba" path="res://_Art/mesh/props/msh_pipe-tiny.fbx" id="11_s1tv7"]
 [ext_resource type="PackedScene" uid="uid://dlemuusgy345h" path="res://_Art/mesh/msh_machine-arm.fbx" id="12_qixtg"]
 [ext_resource type="Script" uid="uid://buh1bytyg6n2j" path="res://scripts/Dialogue/DialogueDoor.cs" id="13_mesn4"]
@@ -29,8 +25,9 @@
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
 [ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
+[ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="25_rqnht"]
 [ext_resource type="FmodBank" uid="uid://ckxm5uj01x04g" path="res://banks/Desktop/Master.bank" id="30_3v6uj"]
-
+[ext_resource type="Script" path="res://scripts/Player/camera/ChairFollow.cs" id="40_chair"]
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_28f34"]
 shader = ExtResource("4_bhmdk")
 
@@ -79,21 +76,7 @@ subpixel_positioning = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
 size = Vector3(0.95, 1.15, 0.12)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_w1hta"]
-size = Vector3(15, 5, 15)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emm6f"]
-transparency = 1
-albedo_color = Color(1, 0.9647059, 0.38039216, 0.47058824)
-
-[sub_resource type="BoxMesh" id="BoxMesh_srvxn"]
-material = SubResource("StandardMaterial3D_emm6f")
-size = Vector3(2, 2, 2)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_3v6uj"]
-viewport_path = NodePath("SubViewport")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_rqnht"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_sqtar"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3v6uj"]
@@ -485,6 +468,10 @@ _data = {
 
 [node name="Gameplay" type="Node3D" unique_id=1060376364]
 
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=953751647]
+banks = Array[FmodBank]([ExtResource("30_3v6uj")])
+preload_sample_data = true
+
 [node name="Meshes" type="Node" parent="." unique_id=625311319]
 
 [node name="Screens" type="Node" parent="Meshes" unique_id=1945547029]
@@ -718,16 +705,20 @@ m_inputManager = NodePath("../InputManager")
 [node name="CameraHolder" parent="CameraSystem" index="1" unique_id=1369929120]
 m_roomDistance = 0.4
 
-[node name="msh_chair" parent="CameraSystem/CameraHolder" index="0" unique_id=1793145831 instance=ExtResource("5_rqnht")]
+[node name="ChairPivot" type="Node3D" parent="CameraSystem" unique_id=1733910421 node_paths=PackedStringArray("Head")]
+script = ExtResource("40_chair")
+Head = NodePath("../CameraHolder")
+
+[node name="msh_chair" parent="CameraSystem/ChairPivot" unique_id=1793145831 instance=ExtResource("5_rqnht")]
 transform = Transform3D(1.7040946, 0, 0, 0, 1.7040946, 0, 0, 0, 1.7040946, -0.0026483834, -1.905513, 0.20818287)
 
-[node name="msh_right-handle" parent="CameraSystem/CameraHolder" index="1" unique_id=327732055 instance=ExtResource("6_srvxn")]
+[node name="msh_right-handle" parent="CameraSystem/ChairPivot" unique_id=327732055 instance=ExtResource("6_srvxn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334369, -0.7611687, -0.32811517)
 
-[node name="msh_left-handle" parent="CameraSystem/CameraHolder" index="2" unique_id=698973067 instance=ExtResource("7_sqtar")]
+[node name="msh_left-handle" parent="CameraSystem/ChairPivot" unique_id=698973067 instance=ExtResource("7_sqtar")]
 transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.5610708, -0.7467265, -0.40952826)
 
-[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="0" unique_id=1944928239]
+[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="1" unique_id=1944928239]
 transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="0" unique_id=118590072]
@@ -746,7 +737,7 @@ visible = false
 
 [node name="Shop" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="2" unique_id=42448130]
 transform = Transform3D(-0.60289925, 0, -4.4760128e-07, 0, 0.67499626, 0, 1.0541425e-07, 0, -2.559981, -0.011367917, -0.020587713, 1.1455307)
-m_debugStartMoney = 0
+m_debugStartMoney = 1000000
 
 [node name="MeshInstance3D" parent="CameraSystem/Area3D" parent_id_path=PackedInt32Array(692509052, 22244694) index="1" unique_id=598735186]
 visible = false
@@ -763,19 +754,12 @@ visible = false
 [node name="InputManager" type="Node" parent="." unique_id=1231753534]
 script = ExtResource("5_s5y6v")
 
-[node name="FishingController" type="Node" parent="." unique_id=941801149 node_paths=PackedStringArray("InputManager", "FishingLine", "Water", "Box", "CameraShake", "Player", "FocusArea")]
-script = ExtResource("6_407ns")
-CatchTable = ExtResource("7_w3w6i")
+[node name="FishingManager" parent="." unique_id=1205583912 node_paths=PackedStringArray("InputManager", "Player", "FocusArea", "Dialogue", "CameraShake") instance=ExtResource("8_manager")]
 InputManager = NodePath("../InputManager")
-FishingLine = NodePath("../FishingLine")
-Water = NodePath("../WaterArea")
-Box = NodePath("../Box")
-CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
 Player = NodePath("../CameraSystem")
 FocusArea = NodePath("../CameraSystem/Area3D")
-
-[node name="FishingLine" parent="." unique_id=2097421638 instance=ExtResource("8_pv71h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2.9999998)
+Dialogue = NodePath("../DialogueUI/DialogueController")
+CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
 
 [node name="ControlsMemo" type="Node3D" parent="." unique_id=970269757]
 transform = Transform3D(0.09062448, 0.0022670918, -0.99588263, -0.024997396, 0.9996875, 0, 0.9955714, 0.024894474, 0.09065281, 1.41577, 0.17263758, 0.39487344)
@@ -799,7 +783,8 @@ INTERACT : Left Click
 EXIT : Right Click
 DROP BAIT : Hold Left Click
 FIGHT FISH : Spam Left Click
-CRANE : Z / S
+RIG : Z / S
+ROTATE RIG : Q / D
 "
 font = SubResource("SystemFont_25e7j")
 font_size = 24
@@ -811,33 +796,14 @@ line_spacing = 10.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ControlsMemo/InteractArea" unique_id=37425895]
 shape = SubResource("BoxShape3D_t4x03")
 
-[node name="WaterArea" type="Area3D" parent="." unique_id=269498396]
-transform = Transform3D(1, -6.207301e-11, 7.450581e-09, -2.3283064e-10, 1.0000001, -1.8626451e-09, 7.450581e-09, -3.6283154e-10, 1.0000001, 0, -5.5000005, -8.000001)
-
-[node name="WaterCollider" type="CollisionShape3D" parent="WaterArea" unique_id=137164276]
-transform = Transform3D(1, 6.2073006e-11, -7.4505797e-09, 2.328284e-10, 0.9999999, 1.8626447e-09, -7.4505797e-09, 3.6283584e-10, 0.9999999, -7.1054274e-15, 4.7683716e-07, 9.536743e-07)
-shape = SubResource("BoxShape3D_w1hta")
-
-[node name="Box" type="MeshInstance3D" parent="." unique_id=1676216281]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, -3)
-mesh = SubResource("BoxMesh_srvxn")
-
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.6281288, -0.20822544, -0.7497308, 0.0028642798, 0.9641411, -0.2653747, 0.77810407, 0.16454205, 0.60620135, 0.8496214, 0.02657652, -1.099169)
-texture = SubResource("ViewportTexture_3v6uj")
+texture = SubResource("ViewportTexture_sqtar")
 Player = NodePath("../CameraSystem")
-
-[node name="DuelGaugeScreen" parent="." unique_id=1847263051 node_paths=PackedStringArray("FishingController") instance=ExtResource("10_mesn4")]
-transform = Transform3D(0.8848101, -0.037867744, -0.46441066, -0.07138062, 0.97391164, -0.21540877, 0.4604519, 0.22374585, 0.85902375, 0.27005735, -0.0070648436, -1.3600373)
-texture = SubResource("ViewportTexture_rqnht")
-FishingController = NodePath("../FishingController")
-
-[node name="FishingLeds" parent="." unique_id=922655476 node_paths=PackedStringArray("FishingController") instance=ExtResource("11_525vb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -6.0859118)
-FishingController = NodePath("../FishingController")
 
 [node name="msh_machine-arm" parent="." unique_id=2019405170 instance=ExtResource("12_qixtg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.185911)
+visible = false
 
 [node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
@@ -932,14 +898,6 @@ base_energy = 2.25
 bulb_intensity_range = 0.088
 bulb_flicker_chance = 0.175
 
-[node name="Light_Grue_1" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=183735764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3434975, 0.8380593, -8.094212)
-light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-
-[node name="Light_Grue_2" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=1286795104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2685733, 0.8380593, -8.094212)
-light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-
 [node name="PixelArt_Effect" type="MeshInstance2D" parent="PostProcessLayer/Ambiance_Process" unique_id=401398532]
 texture_filter = 1
 material = SubResource("ShaderMaterial_vrqbj")
@@ -963,11 +921,11 @@ TypewriterPlayer = NodePath("TypewriterPlayer")
 
 [node name="DialogueController" type="Node" parent="DialogueUI" unique_id=1777541025 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueBox", "CameraShakePlayer", "ClickTimer", "CooldownTimer", "ExitTimer")]
 script = ExtResource("15_25e7j")
-Sequences = [ExtResource("17_ucu43"), ExtResource("18_cuhxg")]
 InteractionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
 InputManager = NodePath("../../InputManager")
 Door = NodePath("../../DoorDialogueRig")
 DialogueBox = NodePath("..")
+Sequences = Array[ExtResource("25_rqnht")]([ExtResource("17_ucu43"), ExtResource("18_cuhxg")])
 CameraShakePlayer = NodePath("CameraShakePlayer")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")
@@ -1056,22 +1014,5 @@ transform = Transform3D(-1.0766757e-07, 0, -0.5354177, 0, 0.083136655, 0, 0.6608
 material_override = ExtResource("22_25e7j")
 mesh = SubResource("BoxMesh_t4x03")
 material = ExtResource("22_25e7j")
-
-[node name="Center3" type="CSGMesh3D" parent="." unique_id=1912564064]
-transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, -1.281739, 1.5881116, -8.025705)
-material_override = ExtResource("22_25e7j")
-mesh = SubResource("BoxMesh_t4x03")
-material = ExtResource("22_25e7j")
-
-[node name="Center4" type="CSGMesh3D" parent="." unique_id=2090087518]
-transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, 1.2710202, 1.5655997, -8.025705)
-material_override = ExtResource("22_25e7j")
-mesh = SubResource("BoxMesh_t4x03")
-material = ExtResource("22_25e7j")
-
-[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=953751647]
-banks = Array[FmodBank]([ExtResource("30_3v6uj")])
-
-[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=1848196736]
 
 [editable path="CameraSystem"]

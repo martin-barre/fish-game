@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://ceybyt0kex1ct"]
+
+[ext_resource type="Script" uid="uid://druji4ajm8vik" path="res://scripts/Menu/PauseMenu.cs" id="1_pause_script"]
+[ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="2_shake_shader"]
+[ext_resource type="AudioStream" uid="uid://boe1yqmhe6hc0" path="res://banks/Desktop/Lever_Bottomv2.wav" id="3_test_sound"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_title_shake"]
+shader = ExtResource("2_shake_shader")
+shader_parameter/float_speed = 0.0
+shader_parameter/float_amplitude = 1.5
+shader_parameter/shake_speed = 3.83
+shader_parameter/shake_amplitude = 3.49
+
+[sub_resource type="SystemFont" id="SystemFont_title"]
+font_names = PackedStringArray("Papyrus", "Parchment", "Palatino Linotype")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mdxha"]
+shader = ExtResource("2_shake_shader")
+shader_parameter/float_speed = 0.0
+shader_parameter/float_amplitude = 0.0
+shader_parameter/shake_speed = 3.3
+shader_parameter/shake_amplitude = 3.3
+
+[sub_resource type="SystemFont" id="SystemFont_horror"]
+font_names = PackedStringArray("Courier New", "Consolas", "Monospace")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_plain"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l6af3"]
+shader = ExtResource("2_shake_shader")
+shader_parameter/float_speed = 0.0
+shader_parameter/float_amplitude = 0.0
+shader_parameter/shake_speed = 3.3
+shader_parameter/shake_amplitude = 3.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
+content_margin_top = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.1, 0.11, 0.09, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.48, 0.4, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.75, 0.22, 0.18, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_hi"]
+content_margin_top = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.92, 0.28, 0.22, 1)
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1531042402 node_paths=PackedStringArray("Panel", "ContinueButton", "QuitButton", "VolumeSlider", "VolumeLabel")]
+process_mode = 3
+script = ExtResource("1_pause_script")
+TestSound = ExtResource("3_test_sound")
+Panel = NodePath("Overlay")
+ContinueButton = NodePath("Overlay/MenuColumn/ContinueButton")
+QuitButton = NodePath("Overlay/MenuColumn/QuitButton")
+VolumeSlider = NodePath("Overlay/MenuColumn/VolumeRow/VolumeSlider")
+VolumeLabel = NodePath("Overlay/MenuColumn/VolumeRow/VolumeLabel")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=601295066]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.025, 0.78)
+
+[node name="MenuColumn" type="VBoxContainer" parent="Overlay" unique_id=313635528]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 80.0
+offset_top = -170.0
+offset_right = 720.0
+offset_bottom = 170.0
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Overlay/MenuColumn" unique_id=768632071]
+material = SubResource("ShaderMaterial_title_shake")
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.85, 0.76, 0.98)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_title")
+theme_override_font_sizes/font_size = 62
+text = "PAUSED"
+
+[node name="Spacer" type="Control" parent="Overlay/MenuColumn" unique_id=2119766366]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="Overlay/MenuColumn" unique_id=1544797515]
+material = SubResource("ShaderMaterial_mdxha")
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 0.95)
+theme_override_colors/font_pressed_color = Color(1, 0.96, 0.9, 1)
+theme_override_colors/font_hover_color = Color(0.92, 0.28, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_horror")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_plain")
+text = "Continue"
+flat = true
+alignment = 0
+
+[node name="VolumeRow" type="HBoxContainer" parent="Overlay/MenuColumn" unique_id=1819990849]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="VolumeLabel" type="Label" parent="Overlay/MenuColumn/VolumeRow" unique_id=1910619584]
+material = SubResource("ShaderMaterial_l6af3")
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 0.95)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_horror")
+theme_override_font_sizes/font_size = 38
+text = "Sound : 0%"
+
+[node name="VolumeSlider" type="HSlider" parent="Overlay/MenuColumn/VolumeRow" unique_id=553003302]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_hi")
+step = 5.0
+
+[node name="QuitButton" type="Button" parent="Overlay/MenuColumn" unique_id=219024427]
+material = SubResource("ShaderMaterial_mdxha")
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 0.95)
+theme_override_colors/font_pressed_color = Color(0.92, 0.35, 0.28, 1)
+theme_override_colors/font_hover_color = Color(0.92, 0.28, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_horror")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_plain")
+text = "Quit"
+flat = true
+alignment = 0

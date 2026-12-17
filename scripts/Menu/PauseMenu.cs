@@ -1,0 +1,73 @@
+using Godot;
+
+namespace FishGame.Menu;
+
+// Menu pause avec Échap : Continuer, Volume et Quitter vers le menu principal
+public partial class PauseMenu : CanvasLayer
+{
+	[Export] public PackedScene MainMenuScene { get; set; }
+	[Export] public AudioStream TestSound { get; set; }
+	[Export] public Control Panel { get; set; }
+	[Export] public Button ContinueButton { get; set; }
+	[Export] public Button QuitButton { get; set; }
+	[Export] public HSlider VolumeSlider { get; set; }
+	[Export] public Label VolumeLabel { get; set; }
+
+	private Input.MouseModeEnum _prevMouseMode;
+
+	public override void _Ready()
+	{
+		GameAudio.Configured = true;
+		Panel.Visible = false;
+		ContinueButton.Pressed += () => SetPaused(false);
+		QuitButton.Pressed += OnQuitPressed;
+
+		if (VolumeSlider != null)
+		{
+			VolumeSlider.Value = GameAudio.Volume * 100f;
+			UpdateVolume(VolumeSlider.Value, false);
+			VolumeSlider.ValueChanged += val => UpdateVolume(val, true);
+		}
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
+		{
+			SetPaused(!Panel.Visible);
+			GetViewport().SetInputAsHandled();
+		}
+	}
+
+	private void SetPaused(bool paused)
+	{
+		if (paused)
+		{
+			_prevMouseMode = Input.MouseMode;
+			Input.MouseMode = Input.MouseModeEnum.Visible;
+		}
+		else
+		{
+			Input.MouseMode = _prevMouseMode;
+			GameAudio.StopTestSound();
+		}
+
+		Panel.Visible = paused;
+		GetTree().Paused = paused;
+	}
+
+	private void UpdateVolume(double value, bool playTest)
+	{
+		GameAudio.SetVolume((float)value / 100f);
+		if (VolumeLabel != null) VolumeLabel.Text = $"Sound : {(int)value}%";
+		if (playTest) GameAudio.PlayTestSound(this, TestSound);
+	}
+
+	private void OnQuitPressed()
+	{
+		GameAudio.StopTestSound();
+		GetTree().Paused = false;
+		if (MainMenuScene != null) GetTree().ChangeSceneToPacked(MainMenuScene);
+		else GetTree().Quit();
+	}
+}

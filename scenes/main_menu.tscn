@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bygctvr7bctbu" path="res://_Art/mesh/corals/msh_coral_08.fbx" id="13_coral8"]
 [ext_resource type="PackedScene" uid="uid://dvojcrm7yb7e7" path="res://_Art/mesh/msh_chair.fbx" id="13_rcqid"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="14_title_shake"]
+[ext_resource type="AudioStream" uid="uid://boe1yqmhe6hc0" path="res://banks/Desktop/Lever_Bottomv2.wav" id="15_test_sound"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pit"]
 sky_top_color = Color(0.17, 0.21, 0.18, 1)
@@ -229,15 +230,40 @@ shader = ExtResource("4_pixel_shader")
 size = Vector2(1280, 720)
 center_offset = Vector3(640, 360, 0)
 
-[node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("MainScreen", "CreditsScreen", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "TransitionPlayer")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1, 0.11, 0.09, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.48, 0.4, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.75, 0.22, 0.18, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_hi"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.92, 0.28, 0.22, 1)
+
+[node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("SoundScreen", "MainScreen", "CreditsScreen", "ConfirmSoundButton", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "VolumeSlider", "VolumeLabel", "TransitionPlayer")]
 script = ExtResource("1_menu_script")
 GameScene = ExtResource("2_7b55j")
+TestSound = ExtResource("15_test_sound")
+SoundScreen = NodePath("MenuUI/SoundScreen")
 MainScreen = NodePath("MenuUI/MainScreen")
 CreditsScreen = NodePath("MenuUI/CreditsScreen")
+ConfirmSoundButton = NodePath("MenuUI/SoundScreen/SoundColumn/ConfirmSoundButton")
 StartButton = NodePath("MenuUI/MainScreen/MenuColumn/StartButton")
 CreditsButton = NodePath("MenuUI/MainScreen/MenuColumn/CreditsButton")
 BackCreditsButton = NodePath("MenuUI/CreditsScreen/CreditsColumn/BackCreditsButton")
 QuitButton = NodePath("MenuUI/MainScreen/MenuColumn/QuitButton")
+VolumeSlider = NodePath("MenuUI/SoundScreen/SoundColumn/VolumeRow/VolumeSlider")
+VolumeLabel = NodePath("MenuUI/SoundScreen/SoundColumn/VolumeRow/VolumeLabel")
 TransitionPlayer = NodePath("MenuUI/TransitionPlayer")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2105745392]
@@ -1666,6 +1692,87 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_plain")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_plain")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_plain")
 text = "Quit"
+flat = true
+alignment = 0
+
+[node name="SoundScreen" type="Control" parent="MenuUI" unique_id=1002811670]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="MenuUI/SoundScreen" unique_id=1002811671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.015, 0.012, 0.88)
+
+[node name="SoundColumn" type="VBoxContainer" parent="MenuUI/SoundScreen" unique_id=1002811672]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 80.0
+offset_top = -130.0
+offset_right = 720.0
+offset_bottom = 130.0
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SoundTitle" type="Label" parent="MenuUI/SoundScreen/SoundColumn" unique_id=1002811673]
+material = SubResource("ShaderMaterial_title_shake")
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.85, 0.76, 0.98)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_hstxw")
+theme_override_font_sizes/font_size = 46
+text = "ADJUST SOUND"
+
+[node name="VolumeRow" type="HBoxContainer" parent="MenuUI/SoundScreen/SoundColumn" unique_id=1002811663]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="VolumeLabel" type="Label" parent="MenuUI/SoundScreen/SoundColumn/VolumeRow" unique_id=1002811661]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 0.95)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_horror")
+theme_override_font_sizes/font_size = 34
+text = "Sound : 0%"
+
+[node name="VolumeSlider" type="HSlider" parent="MenuUI/SoundScreen/SoundColumn/VolumeRow" unique_id=1002811662]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_hi")
+max_value = 100.0
+step = 5.0
+
+[node name="ConfirmSoundButton" type="Button" parent="MenuUI/SoundScreen/SoundColumn" unique_id=1002811674]
+material = SubResource("ShaderMaterial_1ajci")
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 0.95)
+theme_override_colors/font_pressed_color = Color(1, 0.96, 0.9, 1)
+theme_override_colors/font_hover_color = Color(0.92, 0.28, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_horror")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_plain")
+text = "Continue"
 flat = true
 alignment = 0
 
