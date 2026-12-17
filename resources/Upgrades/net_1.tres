@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
 [ext_resource type="Texture2D" uid="uid://jns1l4275bna" path="res://_Art/ui/icone upgrade filet.png" id="3_icon"]
 [ext_resource type="Resource" uid="uid://d0c6dkfueemty" path="res://resources/Upgrades/click_power_1.tres" id="3_pmf5b"]
-[ext_resource type="Resource" uid="uid://c0pir1txayxyl" path="res://resources/Upgrades/crane_speed_1.tres" id="4_cqlvu"]
+[ext_resource type="Resource" uid="uid://c0pir1txayxyl" path="res://resources/Upgrades/rig_speed_1.tres" id="4_cqlvu"]
 [ext_resource type="Resource" uid="uid://eucrau8okv10" path="res://resources/Upgrades/time_reduction_1.tres" id="5_yk7h6"]
 
 [sub_resource type="Resource" id="Resource_stat"]

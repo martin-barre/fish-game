@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://c0pir1txayxyl"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://dw6jpk1jeomna"]
 
-[ext_resource type="Texture2D" uid="uid://b4wmieu3m2tqv" path="res://_Art/ui/icone_vitesse_grue.png" id="1_hmfqu"]
+[ext_resource type="Texture2D" uid="uid://b4wmieu3m2tqv" path="res://_Art/ui/icone_vitesse_grue.png" id="1_1q01k"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
 
 [sub_resource type="Resource" id="Resource_stat"]
 script = ExtResource("2_stat")
 BaseStat = 1
-Tier = 0
+Tier = 1
 
 [resource]
 script = ExtResource("1_upgrade")
-Name = "Crane Speed 1"
-Cost = 20
+Name = "Rig Speed 2"
+Cost = 5000
 Stat = SubResource("Resource_stat")
-Value = 1.8
-LogoImage = ExtResource("1_hmfqu")
+Value = 4.0
+LogoImage = ExtResource("1_1q01k")

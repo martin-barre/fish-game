@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Fishing/FishingManager.cs" id="1_manager"]
+[ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/Core/FishingController.cs" id="2_controller"]
+[ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="3_table"]
+[ext_resource type="PackedScene" uid="uid://u18iiqf56alp" path="res://prefabs/fishing_rig.tscn" id="4_rig"]
+[ext_resource type="Script" uid="uid://deb0ykm0skt0u" path="res://scripts/Fishing/World/Bucket.cs" id="5_bucket"]
+[ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://prefabs/ui/duel_gauge_screen.tscn" id="6_gauge"]
+[ext_resource type="Script" uid="uid://sinpjyi0ebu1" path="res://scripts/Fishing/Feedback/FishingAudio.cs" id="7_audio"]
+[ext_resource type="Script" path="res://scripts/Fishing/Feedback/FishingShake.cs" id="8_shake"]
+[ext_resource type="Script" uid="uid://bxrw0ao20uycm" path="res://addons/FmodGodot/FmodEventEmitter3D.cs" id="9_emitter"]
+[ext_resource type="Script" path="res://scripts/Fishing/Feedback/FishingSplashes.cs" id="10_splashes"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_water"]
+size = Vector3(15, 5, 15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bucket"]
+transparency = 1
+albedo_color = Color(1, 0.9647059, 0.38039216, 0.47058824)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bucket"]
+material = SubResource("StandardMaterial3D_bucket")
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bucket"]
+size = Vector3(2, 2, 2)
+
+[node name="FishingManager" type="Node3D" unique_id=1205583912]
+script = ExtResource("1_manager")
+
+[node name="FishingController" type="Node" parent="." unique_id=941801149 node_paths=PackedStringArray("Manager", "Rig", "Water", "Bucket", "BiteTimer", "ReleaseCooldown")]
+script = ExtResource("2_controller")
+Manager = NodePath("..")
+Rig = NodePath("../FishingRig")
+Water = NodePath("../WaterArea")
+Bucket = NodePath("../Bucket")
+CatchTable = ExtResource("3_table")
+BiteTimer = NodePath("BiteTimer")
+ReleaseCooldown = NodePath("ReleaseCooldown")
+
+[node name="BiteTimer" type="Timer" parent="FishingController" unique_id=1530224817]
+wait_time = 5.0
+one_shot = true
+
+[node name="ReleaseCooldown" type="Timer" parent="FishingController" unique_id=1530224818]
+wait_time = 0.5
+one_shot = true
+
+[node name="FishingRig" parent="." unique_id=2097421638 instance=ExtResource("4_rig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -0.99999976)
+
+[node name="FishingLeds" parent="FishingRig/Pivot" unique_id=922655476 node_paths=PackedStringArray("Controller")]
+Controller = NodePath("../../../FishingController")
+
+[node name="WaterArea" type="Area3D" parent="." unique_id=269498396]
+transform = Transform3D(1, -6.207301e-11, 7.450581e-09, -2.3283064e-10, 1.0000001, -1.8626451e-09, 7.450581e-09, -3.6283154e-10, 1.0000001, 0, -5.5000005, -8.000001)
+collision_mask = 3
+
+[node name="WaterCollider" type="CollisionShape3D" parent="WaterArea" unique_id=137164276]
+transform = Transform3D(1, 6.2073006e-11, -7.4505797e-09, 2.328284e-10, 0.9999999, 1.8626447e-09, -7.4505797e-09, 3.6283584e-10, 0.9999999, -7.1054274e-15, 4.7683716e-07, 9.536743e-07)
+shape = SubResource("BoxShape3D_water")
+
+[node name="Bucket" type="MeshInstance3D" parent="." unique_id=1676216281 node_paths=PackedStringArray("CatchZone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, -3)
+mesh = SubResource("BoxMesh_bucket")
+script = ExtResource("5_bucket")
+CatchZone = NodePath("CatchZone")
+
+[node name="CatchZone" type="Area3D" parent="Bucket" unique_id=1530224819]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bucket/CatchZone" unique_id=1530224820]
+shape = SubResource("BoxShape3D_bucket")
+
+[node name="DuelGaugeScreen" parent="." unique_id=1847263051 node_paths=PackedStringArray("Controller") instance=ExtResource("6_gauge")]
+transform = Transform3D(0.8848101, -0.037867744, -0.46441066, -0.07138062, 0.97391164, -0.21540877, 0.4604519, 0.22374585, 0.85902375, 0.27005735, -0.0070648436, -1.3600373)
+Controller = NodePath("../FishingController")
+
+[node name="Feedback" type="Node3D" parent="." unique_id=1530224821]
+
+[node name="FishingAudio" type="Node" parent="Feedback" unique_id=955161400 node_paths=PackedStringArray("Controller", "Rig", "ExtendEmitter", "ReelEmitter", "RotateEmitter", "DuelEmitter", "HookSplashEmitter", "CatchSoldEmitter", "FishCaughtEmitter")]
+script = ExtResource("7_audio")
+Controller = NodePath("../../FishingController")
+Rig = NodePath("../../FishingRig")
+ExtendEmitter = NodePath("../Sounds/ExtendEmitter")
+ReelEmitter = NodePath("../Sounds/ReelEmitter")
+RotateEmitter = NodePath("../Sounds/RotateEmitter")
+DuelEmitter = NodePath("../Sounds/DuelEmitter")
+HookSplashEmitter = NodePath("../Sounds/HookSplashEmitter")
+CatchSoldEmitter = NodePath("../Sounds/CatchSoldEmitter")
+FishCaughtEmitter = NodePath("../Sounds/FishCaughtEmitter")
+
+[node name="FishingShake" type="Node" parent="Feedback" unique_id=1530224822 node_paths=PackedStringArray("Manager", "Controller", "Rig")]
+script = ExtResource("8_shake")
+Manager = NodePath("../..")
+Controller = NodePath("../../FishingController")
+Rig = NodePath("../../FishingRig")
+
+[node name="FishingSplashes" type="Node" parent="Feedback" unique_id=1530224824 node_paths=PackedStringArray("Controller", "Rig")]
+script = ExtResource("10_splashes")
+Controller = NodePath("../../FishingController")
+Rig = NodePath("../../FishingRig")
+
+[node name="Sounds" type="Node3D" parent="Feedback" unique_id=1530224823]
+
+[node name="ExtendEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=1848196736]
+event = Vector4i(68215675, 1313420349, -1752214640, 870533791)
+one_shot = false
+preload_sample_data = true
+parameters/Slider_Idle = 0.0
+script = ExtResource("9_emitter")
+
+[node name="ReelEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=1848196737]
+event = Vector4i(-1628125042, 1074022350, 629438620, 1543139857)
+one_shot = false
+preload_sample_data = true
+parameters/Lever_Idle = 0.0
+script = ExtResource("9_emitter")
+
+[node name="RotateEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=1381041274]
+event = Vector4i(68215675, 1313420349, -1752214640, 870533791)
+one_shot = false
+preload_sample_data = true
+parameters/Slider_Idle = 0.0
+script = ExtResource("9_emitter")
+
+[node name="DuelEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=1084824911]
+event = Vector4i(1090786496, 1241540201, -414938736, 1008769990)
+one_shot = false
+preload_sample_data = true
+parameters/Fighting = 0.0
+script = ExtResource("9_emitter")
+
+[node name="HookSplashEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=213504701]
+event = Vector4i(-723934679, 1271767603, 1983659913, -1363069459)
+preload_sample_data = true
+script = ExtResource("9_emitter")
+
+[node name="CatchSoldEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=702465472]
+event = Vector4i(1009477458, 1108561865, 1459372943, 656759111)
+preload_sample_data = true
+script = ExtResource("9_emitter")
+
+[node name="FishCaughtEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=2055996973]
+event = Vector4i(1255263044, 1224792044, -642805865, 1612444629)
+preload_sample_data = true
+script = ExtResource("9_emitter")
+
+[editable path="FishingRig"]
