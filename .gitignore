@@ -2,6 +2,7 @@
 .godot/
 /android/
 /.vs
+builds/
 
 # Rider
 .idea/

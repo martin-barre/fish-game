@@ -10,9 +10,20 @@
 [ext_resource type="Script" path="res://scripts/Fishing/Feedback/FishingShake.cs" id="8_shake"]
 [ext_resource type="Script" uid="uid://bxrw0ao20uycm" path="res://addons/FmodGodot/FmodEventEmitter3D.cs" id="9_emitter"]
 [ext_resource type="Script" path="res://scripts/Fishing/Feedback/FishingSplashes.cs" id="10_splashes"]
+[ext_resource type="Script" uid="uid://dre33o7jhgo4y" path="res://scripts/Fishing/Pond/Pond.cs" id="11_pond"]
+[ext_resource type="Script" uid="uid://cwottqfakpdty" path="res://scripts/Fishing/Pond/PondArea.cs" id="12_area"]
+[ext_resource type="Resource" path="res://resources/Fishing/pond_settings.tres" id="13_pond_settings"]
+[ext_resource type="Resource" path="res://resources/Fishing/fishing_balance.tres" id="14_balance"]
+[ext_resource type="Script" uid="uid://dql5bsymya78u" path="res://scripts/Fishing/Feedback/HookSpotlight.cs" id="15_spot"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_water"]
 size = Vector3(15, 5, 15)
+
+[sub_resource type="Resource" id="Resource_pond_area"]
+script = ExtResource("12_area")
+MinRadius = 2.5
+MaxRadius = 9.5
+HalfAngle = 35.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bucket"]
 transparency = 1
@@ -28,19 +39,15 @@ size = Vector3(2, 2, 2)
 [node name="FishingManager" type="Node3D" unique_id=1205583912]
 script = ExtResource("1_manager")
 
-[node name="FishingController" type="Node" parent="." unique_id=941801149 node_paths=PackedStringArray("Manager", "Rig", "Water", "Bucket", "BiteTimer", "ReleaseCooldown")]
+[node name="FishingController" type="Node" parent="." unique_id=941801149 node_paths=PackedStringArray("Manager", "Rig", "Water", "Pond", "Bucket", "ReleaseCooldown")]
 script = ExtResource("2_controller")
 Manager = NodePath("..")
 Rig = NodePath("../FishingRig")
 Water = NodePath("../WaterArea")
+Pond = NodePath("../Pond")
 Bucket = NodePath("../Bucket")
-CatchTable = ExtResource("3_table")
-BiteTimer = NodePath("BiteTimer")
+Balance = ExtResource("14_balance")
 ReleaseCooldown = NodePath("ReleaseCooldown")
-
-[node name="BiteTimer" type="Timer" parent="FishingController" unique_id=1530224817]
-wait_time = 5.0
-one_shot = true
 
 [node name="ReleaseCooldown" type="Timer" parent="FishingController" unique_id=1530224818]
 wait_time = 0.5
@@ -59,6 +66,13 @@ collision_mask = 3
 [node name="WaterCollider" type="CollisionShape3D" parent="WaterArea" unique_id=137164276]
 transform = Transform3D(1, 6.2073006e-11, -7.4505797e-09, 2.328284e-10, 0.9999999, 1.8626447e-09, -7.4505797e-09, 3.6283584e-10, 0.9999999, -7.1054274e-15, 4.7683716e-07, 9.536743e-07)
 shape = SubResource("BoxShape3D_water")
+
+[node name="Pond" type="Node3D" parent="." unique_id=1530224830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.25, -1)
+script = ExtResource("11_pond")
+Area = SubResource("Resource_pond_area")
+Settings = ExtResource("13_pond_settings")
+CatchTable = ExtResource("3_table")
 
 [node name="Bucket" type="MeshInstance3D" parent="." unique_id=1676216281 node_paths=PackedStringArray("CatchZone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, -3)
@@ -101,6 +115,13 @@ Rig = NodePath("../../FishingRig")
 script = ExtResource("10_splashes")
 Controller = NodePath("../../FishingController")
 Rig = NodePath("../../FishingRig")
+
+[node name="HookSpotlight" type="SpotLight3D" parent="Feedback" unique_id=1530224831 node_paths=PackedStringArray("Controller", "Rig", "Pond")]
+light_color = Color(1, 0.92, 0.75, 1)
+script = ExtResource("15_spot")
+Controller = NodePath("../../FishingController")
+Rig = NodePath("../../FishingRig")
+Pond = NodePath("../../Pond")
 
 [node name="Sounds" type="Node3D" parent="Feedback" unique_id=1530224823]
 

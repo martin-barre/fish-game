@@ -12,9 +12,9 @@ Tier = 1
 
 [resource]
 script = ExtResource("1_upgrade")
-Name = "Time Reduction 2"
+Name = "Reel Speed 2"
 Cost = 200
 RequiredUpgrades = Array[ExtResource("1_upgrade")]([ExtResource("3_aynou")])
 Stat = SubResource("Resource_stat")
-Value = 0.2
+Value = 0.55
 LogoImage = ExtResource("3_icon")

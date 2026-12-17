@@ -171,6 +171,26 @@ subpixel_positioning = 0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_plain"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1, 0.11, 0.09, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.48, 0.4, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.75, 0.22, 0.18, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_hi"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.92, 0.28, 0.22, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7b55j"]
 shader = ExtResource("14_title_shake")
 shader_parameter/float_speed = 0.0
@@ -229,26 +249,6 @@ shader = ExtResource("4_pixel_shader")
 [sub_resource type="QuadMesh" id="QuadMesh_pixel"]
 size = Vector2(1280, 720)
 center_offset = Vector3(640, 360, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.1, 0.11, 0.09, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.5, 0.48, 0.4, 0.9)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.75, 0.22, 0.18, 0.95)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_hi"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.92, 0.28, 0.22, 1)
 
 [node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("SoundScreen", "MainScreen", "CreditsScreen", "ConfirmSoundButton", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "VolumeSlider", "VolumeLabel", "TransitionPlayer")]
 script = ExtResource("1_menu_script")
@@ -1755,7 +1755,6 @@ size_flags_vertical = 4
 theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_hi")
-max_value = 100.0
 step = 5.0
 
 [node name="ConfirmSoundButton" type="Button" parent="MenuUI/SoundScreen/SoundColumn" unique_id=1002811674]
