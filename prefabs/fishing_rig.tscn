@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://u18iiqf56alp"]
+
+[ext_resource type="Script" uid="uid://bx2necnyisoec" path="res://scripts/Fishing/Rig/FishingRig.cs" id="1_128il"]
+[ext_resource type="PackedScene" uid="uid://cft3p3vwhhd6y" path="res://_Art/mesh/msh_machine-hook.fbx" id="2_tr4dr"]
+[ext_resource type="PackedScene" uid="uid://bg0ed4bo11781" path="res://_Art/mesh/msh_machine-rotor.fbx" id="4_l8g2u"]
+[ext_resource type="PackedScene" uid="uid://dlemuusgy345h" path="res://_Art/mesh/msh_machine-arm.fbx" id="4_wpx2h"]
+[ext_resource type="PackedScene" uid="uid://04hady7arkk3" path="res://prefabs/fishing_leds.tscn" id="5_l8g2u"]
+[ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="6_bgt1i"]
+[ext_resource type="Script" path="res://scripts/Fishing/Rig/RigRope.cs" id="7_rope"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ls5je"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hook"]
+radius = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_govrq"]
+
+[node name="FishingRig" type="Node3D" unique_id=2097421638 node_paths=PackedStringArray("Pivot", "Anchor", "Rope", "HookArea")]
+script = ExtResource("1_128il")
+Pivot = NodePath("Pivot")
+Anchor = NodePath("Pivot/Anchor")
+Rope = NodePath("Rope")
+HookArea = NodePath("msh_machine_hook/HookArea")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Anchor" type="Node3D" parent="Pivot" unique_id=1350194361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+
+[node name="msh_machine_rotor" parent="Pivot/Anchor" unique_id=1998987071 instance=ExtResource("4_l8g2u")]
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=2103241863 node_paths=PackedStringArray("Anchor", "Hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5038085, -2.5000002)
+mesh = SubResource("CylinderMesh_ls5je")
+script = ExtResource("7_rope")
+Anchor = NodePath("../Pivot/Anchor")
+Hook = NodePath("../msh_machine_hook")
+
+[node name="msh_machine_hook" parent="." unique_id=1831518910 instance=ExtResource("2_tr4dr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -2.5)
+
+[node name="HookArea" type="Area3D" parent="msh_machine_hook"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="msh_machine_hook/HookArea"]
+shape = SubResource("SphereShape3D_hook")
+
+[node name="msh_machine-arm" parent="Pivot" unique_id=1322645604 instance=ExtResource("4_wpx2h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.5)
+
+[node name="msh_machine-arm2" parent="Pivot" unique_id=56936686 instance=ExtResource("4_wpx2h")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 1.5)
+
+[node name="FishingLeds" parent="Pivot" unique_id=922655476 instance=ExtResource("5_l8g2u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -9.5)
+
+[node name="Light_Grue_1" type="OmniLight3D" parent="Pivot" unique_id=1968191858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3434975, -1.4919734, -7.515951)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+
+[node name="Light_Grue_2" type="OmniLight3D" parent="Pivot" unique_id=485442993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2685733, -1.4919734, -7.515951)
+light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
+
+[node name="Center3" type="CSGMesh3D" parent="Pivot" unique_id=822793667]
+transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, -1.281739, -0.74192107, -7.447445)
+material_override = ExtResource("6_bgt1i")
+mesh = SubResource("BoxMesh_govrq")
+material = ExtResource("6_bgt1i")
+
+[node name="Center4" type="CSGMesh3D" parent="Pivot" unique_id=821155887]
+transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, 1.2710202, -0.764433, -7.447445)
+material_override = ExtResource("6_bgt1i")
+mesh = SubResource("BoxMesh_govrq")
+material = ExtResource("6_bgt1i")

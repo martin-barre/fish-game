@@ -36,7 +36,7 @@ public partial class Upgrade : Resource {
 
 public enum BaseStat {
     ClickPower,
-    CraneSpeedMult,
+    RigSpeedMult,
     NumberOfFishPerThrow,
     SellingMult,
     FishSpeedMult,

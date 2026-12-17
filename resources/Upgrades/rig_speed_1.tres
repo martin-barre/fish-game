@@ -11,7 +11,7 @@ Tier = 0
 
 [resource]
 script = ExtResource("1_upgrade")
-Name = "Crane Speed 1"
+Name = "Rig Speed 1"
 Cost = 20
 Stat = SubResource("Resource_stat")
 Value = 1.8

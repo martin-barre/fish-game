@@ -8,11 +8,11 @@ public partial class MoneyScreen : Sprite3D
     [Export] public SubViewport Viewport { get; set; }
     [Export] public Label MoneyLabel { get; set; }
 
+    public override void _EnterTree() => Player.Stats.Changed += Refresh;
+
     public override void _Ready()
     {
         Texture = Viewport.GetTexture();
-
-        Player.Stats.Changed += Refresh;
         Refresh();
     }
 

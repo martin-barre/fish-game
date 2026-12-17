@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public class PlayerStats {
 
     private float m_clickPower = 0.1f;
-    private float m_craneSpeedMult = 1f;
+    private float m_rigSpeedMult = 1f;
     private float m_numberOfFishPerThrow = 1;
     private float m_sellingMult = 1f;
     private float m_fishingSpeedMult = 1f;
@@ -52,7 +52,7 @@ public class PlayerStats {
         return stat switch
         {
             BaseStat.ClickPower => m_clickPower,
-            BaseStat.CraneSpeedMult => m_craneSpeedMult,
+            BaseStat.RigSpeedMult => m_rigSpeedMult,
             BaseStat.NumberOfFishPerThrow => m_numberOfFishPerThrow,
             BaseStat.SellingMult => m_sellingMult,
             BaseStat.FishSpeedMult => m_fishingSpeedMult,
@@ -118,7 +118,7 @@ public class PlayerStats {
         switch (upgrade.Stat.BaseStat)
         {
             case BaseStat.ClickPower: SetClickPower(upgrade.Value); break;
-            case BaseStat.CraneSpeedMult: SetCraneSpeedMult(upgrade.Value); break;
+            case BaseStat.RigSpeedMult: SetRigSpeedMult(upgrade.Value); break;
             case BaseStat.NumberOfFishPerThrow: SetFishPerThrow((int)upgrade.Value); break;
             case BaseStat.SellingMult: SetSellingMult(upgrade.Value); break;
             case BaseStat.FishSpeedMult: SetFishingSpeedMult(upgrade.Value); break;
@@ -142,8 +142,8 @@ public class PlayerStats {
         return m_clickPower;
     }
 
-    public float GetCraneSpeedMult() {
-        return m_craneSpeedMult;
+    public float GetRigSpeedMult() {
+        return m_rigSpeedMult;
     }
 
     public float GetFishPerThrow() {
@@ -174,8 +174,8 @@ public class PlayerStats {
         m_clickPower = newClickPower;
     }
 
-    public void SetCraneSpeedMult(float newCraneSpeedMult) {
-        m_craneSpeedMult = newCraneSpeedMult;
+    public void SetRigSpeedMult(float newRigSpeedMult) {
+        m_rigSpeedMult = newRigSpeedMult;
     }
 
     public void SetFishPerThrow(int newFishPerThrow) {
