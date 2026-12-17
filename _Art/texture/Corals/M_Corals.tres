@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d1cim3nn0bg35"]
+
+[ext_resource type="Texture2D" uid="uid://8di8l4ba8koc" path="res://_Art/texture/Corals/T_Corals_BC.png" id="1_xorri"]
+[ext_resource type="Texture2D" uid="uid://b0o53t3o5dblg" path="res://_Art/texture/Corals/T_Corals_Height.png" id="2_j6sj3"]
+[ext_resource type="Texture2D" uid="uid://c03jvugs6sdms" path="res://_Art/texture/Corals/T_Corals_Metallic.png" id="3_syciq"]
+[ext_resource type="Texture2D" uid="uid://c5fbpkx0nigr0" path="res://_Art/texture/Corals/T_Corals_Normal.png" id="4_fby8v"]
+[ext_resource type="Texture2D" uid="uid://bjmxa6o0o73mt" path="res://_Art/texture/Corals/T_Corals_Roughness.png" id="5_evlkd"]
+
+[resource]
+albedo_texture = ExtResource("1_xorri")
+metallic = 1.0
+metallic_texture = ExtResource("3_syciq")
+roughness_texture = ExtResource("5_evlkd")
+normal_enabled = true
+normal_texture = ExtResource("4_fby8v")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_j6sj3")

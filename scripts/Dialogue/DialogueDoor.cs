@@ -25,7 +25,7 @@ public partial class DialogueDoor : Node3D
     {
         if (AlarmLight != null) AlarmLight.LightEnergy = 0f;
         if (Eyes != null) Eyes.Visible = false;
-        SetInteractable(false);
+        SetInteractable(true);
     }
 
     // Appelé quand un événement démarre : on rend la porte cliquable + coups/alarme (la trappe s'ouvre au clic)
@@ -40,6 +40,7 @@ public partial class DialogueDoor : Node3D
     // Appelé quand le joueur clique sur la porte pour parler
     public void EnterDialogue()
     {
+        SetInteractable(false);
         SetOpen(true);
     }
 
@@ -47,6 +48,7 @@ public partial class DialogueDoor : Node3D
     public void ExitDialogue(bool keepCalling)
     {
         SetOpen(keepCalling);
+        SetInteractable(true);
 
         if (!keepCalling)
         {

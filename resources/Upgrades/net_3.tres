@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
 [ext_resource type="Texture2D" uid="uid://jns1l4275bna" path="res://_Art/ui/icone upgrade filet.png" id="3_icon"]
+[ext_resource type="Resource" uid="uid://27heygc3la43" path="res://resources/Upgrades/sales_2.tres" id="3_wh3ro"]
+[ext_resource type="Resource" uid="uid://dsghcnnrwaahc" path="res://resources/Upgrades/click_power_3.tres" id="4_kdfo7"]
+[ext_resource type="Resource" uid="uid://b8i6bvfo0cb14" path="res://resources/Upgrades/spawn_rate_2.tres" id="5_73o17"]
+[ext_resource type="Resource" uid="uid://ck5soh5bsp4cv" path="res://resources/Upgrades/time_reduction_2.tres" id="6_hv3we"]
 
 [sub_resource type="Resource" id="Resource_stat"]
 script = ExtResource("2_stat")
@@ -13,6 +17,7 @@ Tier = 2
 script = ExtResource("1_upgrade")
 Name = "Net 3"
 Cost = 25000
+RequiredUpgrades = Array[ExtResource("1_upgrade")]([ExtResource("3_wh3ro"), ExtResource("4_kdfo7"), ExtResource("5_73o17"), ExtResource("6_hv3we")])
 Stat = SubResource("Resource_stat")
-Value = 250.0
+Value = 40.0
 LogoImage = ExtResource("3_icon")

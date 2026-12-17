@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://hj8xy7ovfok8"]
+
+[ext_resource type="Texture2D" uid="uid://xvawnr1r3icv" path="res://_Art/texture/LeftHandle/T_LeftHandle_BC.png" id="1_jcnqh"]
+[ext_resource type="Texture2D" uid="uid://xhmlw7o2pms1" path="res://_Art/texture/LeftHandle/T_LeftHandle_Height.png" id="2_p3p3a"]
+[ext_resource type="Texture2D" uid="uid://cni0q0e37bhod" path="res://_Art/texture/LeftHandle/T_LeftHandle_Metallic.png" id="3_hxmdb"]
+[ext_resource type="Texture2D" uid="uid://bxfwsc67lduvm" path="res://_Art/texture/LeftHandle/T_LeftHandle_Normal.png" id="4_j4l1s"]
+[ext_resource type="Texture2D" uid="uid://bug6el0x8o7i3" path="res://_Art/texture/LeftHandle/T_LeftHandle_Roughness.png" id="5_6hf5s"]
+
+[resource]
+albedo_texture = ExtResource("1_jcnqh")
+metallic = 1.0
+metallic_texture = ExtResource("3_hxmdb")
+roughness_texture = ExtResource("5_6hf5s")
+normal_enabled = true
+normal_texture = ExtResource("4_j4l1s")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_p3p3a")

@@ -32,6 +32,8 @@ m_roomDistance = 0.5
 [node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1018311519]
 near = 0.001
 
+[node name="FmodListener3D" type="FmodListener3D" parent="CameraHolder/Camera3D" unique_id=2098205928]
+
 [node name="RayCast3D" type="RayCast3D" parent="CameraHolder/Camera3D" unique_id=1944928239]
 transform = Transform3D(1, 0, 0, 0, -3.241438e-08, -1, 0, 0.7415547, -4.371139e-08, 0, 0, 0)
 hit_back_faces = false
@@ -39,7 +41,7 @@ collide_with_areas = true
 collide_with_bodies = false
 debug_shape_custom_color = Color(1, 0, 0, 0.32941177)
 
-[node name="CameraShake" type="Node" parent="CameraHolder/Camera3D"]
+[node name="CameraShake" type="Node" parent="CameraHolder/Camera3D" unique_id=557538304]
 script = ExtResource("4_shake")
 MaxOffset = 0.01
 

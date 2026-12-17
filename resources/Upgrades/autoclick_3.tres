@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bdpax5oyc6wbe"]
+
+[ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_l6af3"]
+[ext_resource type="Resource" uid="uid://4ehmuh5e712t" path="res://resources/Upgrades/net_3.tres" id="2_mdxha"]
+[ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="3_gqeoa"]
+
+[sub_resource type="Resource" id="Resource_stat"]
+script = ExtResource("3_gqeoa")
+BaseStat = 5
+Tier = 2
+
+[resource]
+script = ExtResource("1_l6af3")
+Name = "Autoclick 1"
+Cost = 150000
+RequiredUpgrades = Array[ExtResource("1_l6af3")]([ExtResource("2_mdxha")])
+Stat = SubResource("Resource_stat")
+Value = 8.0

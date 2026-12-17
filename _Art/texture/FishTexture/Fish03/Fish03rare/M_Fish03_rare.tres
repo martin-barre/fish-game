@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://o1gcbgwepe28"]
+
+[ext_resource type="Texture2D" uid="uid://cg2486gpmitq5" path="res://_Art/texture/FishTexture/Fish03/Fish03rare/T_Fish_03_rare_BC.png" id="1_62ro1"]
+[ext_resource type="Texture2D" uid="uid://3utvdj4jkd7e" path="res://_Art/texture/FishTexture/Fish03/Fish03rare/T_Fish_03_rare_Height.png" id="2_ofl4x"]
+[ext_resource type="Texture2D" uid="uid://bjh2iiv34e6le" path="res://_Art/texture/FishTexture/Fish03/Fish03rare/T_Fish_03_rare_Metallic.png" id="3_yadgx"]
+[ext_resource type="Texture2D" uid="uid://bbr0c45rcuslq" path="res://_Art/texture/FishTexture/Fish03/Fish03rare/T_Fish_03_rare_Normal.png" id="4_rq52s"]
+[ext_resource type="Texture2D" uid="uid://deqpsoy0yg6if" path="res://_Art/texture/FishTexture/Fish03/Fish03rare/T_Fish_03_rare_Roughness.png" id="5_bvnju"]
+
+[resource]
+albedo_texture = ExtResource("1_62ro1")
+metallic = 1.0
+metallic_texture = ExtResource("3_yadgx")
+roughness_texture = ExtResource("5_bvnju")
+normal_enabled = true
+normal_texture = ExtResource("4_rq52s")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_ofl4x")
