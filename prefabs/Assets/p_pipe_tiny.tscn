@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b7ry3a0rbro5a"]
+
+[ext_resource type="PackedScene" uid="uid://bxsk71644exba" path="res://_Art/mesh/props/msh_pipe-tiny.fbx" id="1_1w47e"]
+[ext_resource type="Material" uid="uid://d2lsbjgc4wimv" path="res://_Art/texture/props/M_Props.tres" id="2_2rgg6"]
+
+[node name="msh_pipe-tiny" unique_id=1929098080 instance=ExtResource("1_1w47e")]
+
+[node name="msh_pipe-tiny" parent="." index="0" unique_id=1659021860]
+material_override = ExtResource("2_2rgg6")

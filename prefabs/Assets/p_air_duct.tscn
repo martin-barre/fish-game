@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bfok1m041pp4d"]
+
+[ext_resource type="PackedScene" uid="uid://dun43pcqg62sr" path="res://_Art/mesh/cabin/msh_air-duct.fbx" id="1_rev1p"]
+[ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="2_arw3q"]
+
+[node name="msh_air-duct" unique_id=1930115271 instance=ExtResource("1_rev1p")]
+
+[node name="msh_air-duct" parent="." index="0" unique_id=301238109]
+material_override = ExtResource("2_arw3q")
