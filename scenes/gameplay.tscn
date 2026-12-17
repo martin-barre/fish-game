@@ -842,7 +842,7 @@ line_spacing = 10.0
 shape = SubResource("BoxShape3D_t4x03")
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
-transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.8669459, 0.11087338, -0.65596974)
+transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.9319526, 0.11266755, -0.7040329)
 texture = SubResource("ViewportTexture_7yuvj")
 Player = NodePath("../CameraSystem")
 
@@ -850,9 +850,11 @@ Player = NodePath("../CameraSystem")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.185911)
 visible = false
 
-[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
+[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("m_open", "m_close", "InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
 script = ExtResource("13_mesn4")
+m_open = NodePath("DoorOpen")
+m_close = NodePath("DoorClose")
 InteractionArea = NodePath("InteractionArea")
 Eyes = NodePath("../Level/Eyes_Plane")
 AlarmLight = NodePath("Alarm/AlarmLight")
