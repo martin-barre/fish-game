@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://db6thtvl7u1iu"]
+
+[ext_resource type="PackedScene" uid="uid://qsxxbx2rad2l" path="res://_Art/mesh/props/msh_pipe-tiny-curve.fbx" id="1_3gbwj"]
+[ext_resource type="Material" uid="uid://d2lsbjgc4wimv" path="res://_Art/texture/props/M_Props.tres" id="2_rhnu0"]
+
+[node name="msh_pipe-tiny-curve" unique_id=1234320153 instance=ExtResource("1_3gbwj")]
+
+[node name="msh_pipe-tiny-curve" parent="." index="0" unique_id=1814277333]
+material_override = ExtResource("2_rhnu0")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dxsmh37ucordc"]
+
+[ext_resource type="PackedScene" uid="uid://bg0ed4bo11781" path="res://_Art/mesh/msh_machine-rotor.fbx" id="1_up3yn"]
+[ext_resource type="Material" uid="uid://c3j5l0fh67spr" path="res://_Art/texture/MachineRotor/M_MachineRotor.tres" id="2_07bg6"]
+
+[node name="msh_machine-rotor" unique_id=585926935 instance=ExtResource("1_up3yn")]
+
+[node name="msh_machine-rotor" parent="." index="0" unique_id=1712040244]
+material_override = ExtResource("2_07bg6")

@@ -1,17 +1,16 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://c3j5l0fh67spr"]
 
-[ext_resource type="Texture2D" uid="uid://dfv421jw5268t" path="res://_Art/texture/MachineRotor/T_MachineRotor_BC.png" id="1_71ec6"]
-[ext_resource type="Texture2D" uid="uid://b7dwy8jr1v2sn" path="res://_Art/texture/MachineRotor/T_MachineRotor_Height.png" id="2_etxpt"]
-[ext_resource type="Texture2D" uid="uid://c75ny7e47l0js" path="res://_Art/texture/MachineRotor/T_MachineRotor_Metallic.png" id="3_7oe68"]
-[ext_resource type="Texture2D" uid="uid://f52pi6bjn2xj" path="res://_Art/texture/MachineRotor/T_MachineRotor_Normal.png" id="4_dqh5o"]
-[ext_resource type="Texture2D" uid="uid://bfxpc5fu6cmb8" path="res://_Art/texture/MachineRotor/T_MachineRotor_Roughness.png" id="5_vpnev"]
+[ext_resource type="Texture2D" uid="uid://dfv421jw5268t" path="res://_Art/texture/MachineRotor/T_MachineRotor_BC.png" id="1_3t2df"]
+[ext_resource type="Texture2D" uid="uid://b7dwy8jr1v2sn" path="res://_Art/texture/MachineRotor/T_MachineRotor_Height.png" id="2_37q47"]
+[ext_resource type="Texture2D" uid="uid://c75ny7e47l0js" path="res://_Art/texture/MachineRotor/T_MachineRotor_Metallic.png" id="3_cmpd5"]
+[ext_resource type="Texture2D" uid="uid://f52pi6bjn2xj" path="res://_Art/texture/MachineRotor/T_MachineRotor_Normal.png" id="4_jjxy0"]
+[ext_resource type="Texture2D" uid="uid://bfxpc5fu6cmb8" path="res://_Art/texture/MachineRotor/T_MachineRotor_Roughness.png" id="5_e6rnl"]
 
 [resource]
-albedo_texture = ExtResource("1_71ec6")
+albedo_texture = ExtResource("1_3t2df")
 metallic = 1.0
-metallic_texture = ExtResource("3_7oe68")
-roughness_texture = ExtResource("5_vpnev")
+metallic_texture = ExtResource("3_cmpd5")
+roughness_texture = ExtResource("5_e6rnl")
 normal_enabled = true
-normal_texture = ExtResource("4_dqh5o")
-heightmap_enabled = true
-heightmap_texture = ExtResource("2_etxpt")
+normal_texture = ExtResource("4_jjxy0")
+heightmap_texture = ExtResource("2_37q47")

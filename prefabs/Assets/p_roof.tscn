@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cl65px6ouutf5"]
+
+[ext_resource type="PackedScene" uid="uid://htytue8am7q" path="res://_Art/mesh/cabin/msh_roof.fbx" id="1_cmotv"]
+[ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="2_krxd7"]
+
+[node name="msh_roof" unique_id=1245330929 instance=ExtResource("1_cmotv")]
+
+[node name="msh_roof" parent="." index="0" unique_id=1677061101]
+material_override = ExtResource("2_krxd7")
