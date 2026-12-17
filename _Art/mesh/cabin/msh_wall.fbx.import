@@ -1,15 +1,15 @@
 [remap]
 
-importer="ArrayMesh"
+importer="scene"
 importer_version=1
-type="ArrayMesh"
+type="PackedScene"
 uid="uid://fn3r06uwd43d"
-path="res://.godot/imported/msh_wall.fbx-52526b97da5c9e41634e1b951b0f9b19.res"
+path="res://.godot/imported/msh_wall.fbx-52526b97da5c9e41634e1b951b0f9b19.scn"
 
 [deps]
 
 source_file="res://_Art/mesh/cabin/msh_wall.fbx"
-dest_files=["res://.godot/imported/msh_wall.fbx-52526b97da5c9e41634e1b951b0f9b19.res"]
+dest_files=["res://.godot/imported/msh_wall.fbx-52526b97da5c9e41634e1b951b0f9b19.scn"]
 
 [params]
 

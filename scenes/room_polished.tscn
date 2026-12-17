@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://b7ry3a0rbro5a" path="res://prefabs/Assets/p_pipe_tiny.tscn" id="21_ut5d2"]
 [ext_resource type="PackedScene" uid="uid://5qgu18b1ax5j" path="res://_Art/mesh/props/msh_joystick-on.fbx" id="22_g0xeg"]
 [ext_resource type="PackedScene" uid="uid://cqw87e58vl3so" path="res://_Art/mesh/props/msh_screen-arm.fbx" id="23_kinu2"]
+[ext_resource type="Material" uid="uid://3krcfdoom7ny" path="res://_Art/texture/Eyes/M_Eyes.tres" id="28_sd2tt"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ryx3u"]
 
@@ -45,6 +46,8 @@ uv1_triplanar = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y0ckf"]
 albedo_texture = ExtResource("1_3ev0n")
 uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ltp5q"]
 
 [node name="Room_Polished" type="Node3D" unique_id=666524047]
 
@@ -340,7 +343,7 @@ visible = false
 [node name="Door" type="Node" parent="Level" unique_id=663044300]
 
 [node name="msh_door-open" parent="Level/Door" unique_id=1208450738 instance=ExtResource("7_b5sh3")]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.06437963, -1.9915091, 3.2270894)
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 1.2458422, -1.9915091, 3.2270894)
 
 [node name="msh_door" parent="Level/Door" unique_id=502675199 instance=ExtResource("8_sd2tt")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 1.2502384, -1.9915091, 3.4736807)
@@ -462,15 +465,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1068149, -1.9373509, 1.9917
 
 [node name="msh_screen_02" parent="Level/Screens" unique_id=111470377 instance=ExtResource("4_4agw8")]
 transform = Transform3D(0.5880128, 0.86552405, -1.7562777, 0.009207236, 1.8325244, 0.9061831, 1.9579476, -0.26855233, 0.5231856, 1.283567, -0.60918427, -0.2621281)
-visible = false
 
 [node name="msh_screen_01" parent="Level/Screens" unique_id=1814795031 instance=ExtResource("5_g0xeg")]
 transform = Transform3D(1.198047, 0.023231085, -1.6195651, -0.099435285, 2.0117064, -0.04469964, 1.6166764, 0.106516406, 1.1974378, 0.7198025, -0.24478756, -1.13623)
-visible = false
 
 [node name="msh_screen_03" parent="Level/Screens" unique_id=929426951 instance=ExtResource("5_g0xeg")]
 transform = Transform3D(-1.5109242e-07, -0.37068698, 3.4565916, -1.6203247e-08, 3.4565916, 0.3706871, -3.476411, 0, -1.5195876e-07, -1.7242196, -0.50498176, 0.6680301)
-visible = false
 
 [node name="ArmScreen" type="Node" parent="Level" unique_id=2123305319]
 
@@ -594,3 +594,8 @@ transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 
 
 [node name="msh_joystick-on5" parent="Level/Buttons" unique_id=943553490 instance=ExtResource("22_g0xeg")]
 transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.1850679, -0.49586606)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level" unique_id=1345617302]
+transform = Transform3D(-0.5485816, 4.795853e-08, 0, 0, 0, -0.54858166, -4.7958526e-08, -0.54858166, 0, 0.061459213, 0.1363821, 3.639226)
+material_override = ExtResource("28_sd2tt")
+mesh = SubResource("PlaneMesh_ltp5q")
