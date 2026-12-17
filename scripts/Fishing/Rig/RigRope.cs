@@ -61,7 +61,8 @@ public partial class RigRope : MeshInstance3D
 		Hook.GlobalPosition = _simulatedHook + _punch;
 
 		Vector3 span = Hook.GlobalPosition - Anchor.GlobalPosition;
-		Basis tilt = new(new Quaternion(Vector3.Down, span.Normalized()));
+		Vector3 dir = span.LengthSquared() > 0.0001f ? span.Normalized() : Vector3.Down;
+		Basis tilt = dir.Dot(Vector3.Down) > -0.9999f ? new Basis(new Quaternion(Vector3.Down, dir)) : Basis.Identity;
 		Hook.GlobalBasis = tilt * Anchor.GlobalBasis;
 		FollowHooks();
 
