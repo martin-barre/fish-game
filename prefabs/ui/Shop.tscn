@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://c0cawtetff1kt" path="res://resources/Upgrades/autoclick_1.tres" id="25_autoclick_1"]
 [ext_resource type="Resource" uid="uid://d2ll62hqh4pcx" path="res://resources/Upgrades/sales_3.tres" id="26_sales_3"]
 [ext_resource type="Resource" uid="uid://dafehq18ym2fb" path="res://resources/Upgrades/spawn_rarety_3.tres" id="27_spawn_rate_3"]
+[ext_resource type="Resource" uid="uid://cqj836djm5je6" path="res://resources/Upgrades/rig_speed_3.tres" id="30_u3l8a"]
 [ext_resource type="Resource" uid="uid://dpf5pwsrs3xv7" path="res://resources/Upgrades/pond_capacity_1.tres" id="40_pond_1"]
 [ext_resource type="Resource" uid="uid://dtddrr4j0go1w" path="res://resources/Upgrades/pond_capacity_2.tres" id="41_pond_2"]
 [ext_resource type="Resource" uid="uid://b0i81uxh4k4mq" path="res://resources/Upgrades/pond_capacity_3.tres" id="42_pond_3"]
@@ -32,4 +33,4 @@
 
 [node name="Shop" type="Node3D" unique_id=42448130]
 script = ExtResource("1_shop")
-m_upgradeList = Array[ExtResource("2_upgrade")]([ExtResource("10_click_power_1"), ExtResource("11_rig_speed_1"), ExtResource("12_time_reduction_1"), ExtResource("13_net_1"), ExtResource("25_autoclick_1"), ExtResource("14_click_power_2"), ExtResource("15_time_reduction_2"), ExtResource("16_spawn_rate_1"), ExtResource("17_sales_1"), ExtResource("18_net_2"), ExtResource("19_click_power_3"), ExtResource("20_time_reduction_3"), ExtResource("21_rig_speed_2"), ExtResource("22_spawn_rate_2"), ExtResource("23_sales_2"), ExtResource("24_net_3"), ExtResource("26_sales_3"), ExtResource("27_spawn_rate_3"), ExtResource("40_pond_1"), ExtResource("41_pond_2"), ExtResource("42_pond_3"), ExtResource("43_respawn_1"), ExtResource("44_respawn_2"), ExtResource("45_respawn_3"), ExtResource("46_hooks_1"), ExtResource("47_hooks_2"), ExtResource("48_hooks_3")])
+m_upgradeList = Array[ExtResource("2_upgrade")]([ExtResource("10_click_power_1"), ExtResource("11_rig_speed_1"), ExtResource("12_time_reduction_1"), ExtResource("13_net_1"), ExtResource("25_autoclick_1"), ExtResource("14_click_power_2"), ExtResource("15_time_reduction_2"), ExtResource("16_spawn_rate_1"), ExtResource("17_sales_1"), ExtResource("18_net_2"), ExtResource("19_click_power_3"), ExtResource("20_time_reduction_3"), ExtResource("21_rig_speed_2"), ExtResource("22_spawn_rate_2"), ExtResource("23_sales_2"), ExtResource("24_net_3"), ExtResource("26_sales_3"), ExtResource("27_spawn_rate_3"), ExtResource("40_pond_1"), ExtResource("41_pond_2"), ExtResource("42_pond_3"), ExtResource("43_respawn_1"), ExtResource("44_respawn_2"), ExtResource("45_respawn_3"), ExtResource("46_hooks_1"), ExtResource("47_hooks_2"), ExtResource("48_hooks_3"), ExtResource("30_u3l8a")])
