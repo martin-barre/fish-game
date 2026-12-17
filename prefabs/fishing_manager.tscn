@@ -1,29 +1,29 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dlttbnqslu0tv"]
 
-[ext_resource type="Script" path="res://scripts/Fishing/FishingManager.cs" id="1_manager"]
+[ext_resource type="Script" uid="uid://chsobans0dxwt" path="res://scripts/Fishing/FishingManager.cs" id="1_manager"]
 [ext_resource type="Script" uid="uid://76ph434womr3" path="res://scripts/Fishing/Core/FishingController.cs" id="2_controller"]
 [ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="3_table"]
 [ext_resource type="PackedScene" uid="uid://u18iiqf56alp" path="res://prefabs/fishing_rig.tscn" id="4_rig"]
+[ext_resource type="PackedScene" uid="uid://dxsmh37ucordc" path="res://prefabs/Assets/p_machine_rotor.tscn" id="5_6jwka"]
 [ext_resource type="Script" uid="uid://deb0ykm0skt0u" path="res://scripts/Fishing/World/Bucket.cs" id="5_bucket"]
+[ext_resource type="PackedScene" uid="uid://cr1rtncio578v" path="res://prefabs/Assets/p_machine_arm.tscn" id="6_5cmop"]
 [ext_resource type="PackedScene" uid="uid://cxgsr0x0ffgg8" path="res://prefabs/ui/duel_gauge_screen.tscn" id="6_gauge"]
 [ext_resource type="Script" uid="uid://sinpjyi0ebu1" path="res://scripts/Fishing/Feedback/FishingAudio.cs" id="7_audio"]
-[ext_resource type="Script" path="res://scripts/Fishing/Feedback/FishingShake.cs" id="8_shake"]
+[ext_resource type="Script" uid="uid://cm44h7ul8jnql" path="res://scripts/Fishing/Feedback/FishingShake.cs" id="8_shake"]
 [ext_resource type="Script" uid="uid://bxrw0ao20uycm" path="res://addons/FmodGodot/FmodEventEmitter3D.cs" id="9_emitter"]
-[ext_resource type="Script" path="res://scripts/Fishing/Feedback/FishingSplashes.cs" id="10_splashes"]
+[ext_resource type="Script" uid="uid://deekmycypy1t5" path="res://scripts/Fishing/Feedback/FishingSplashes.cs" id="10_splashes"]
 [ext_resource type="Script" uid="uid://dre33o7jhgo4y" path="res://scripts/Fishing/Pond/Pond.cs" id="11_pond"]
 [ext_resource type="Script" uid="uid://cwottqfakpdty" path="res://scripts/Fishing/Pond/PondArea.cs" id="12_area"]
-[ext_resource type="Resource" path="res://resources/Fishing/pond_settings.tres" id="13_pond_settings"]
-[ext_resource type="Resource" path="res://resources/Fishing/fishing_balance.tres" id="14_balance"]
+[ext_resource type="Resource" uid="uid://cwhf14bhkieb3" path="res://resources/Fishing/pond_settings.tres" id="13_pond_settings"]
+[ext_resource type="Resource" uid="uid://cbi7p2pml3b3j" path="res://resources/Fishing/fishing_balance.tres" id="14_balance"]
 [ext_resource type="Script" uid="uid://dql5bsymya78u" path="res://scripts/Fishing/Feedback/HookSpotlight.cs" id="15_spot"]
+[ext_resource type="PackedScene" uid="uid://cl00nfobt2r04" path="res://prefabs/Assets/p_machine_hook.tscn" id="18_h1k2p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_water"]
 size = Vector3(15, 5, 15)
 
 [sub_resource type="Resource" id="Resource_pond_area"]
 script = ExtResource("12_area")
-MinRadius = 2.5
-MaxRadius = 9.5
-HalfAngle = 35.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bucket"]
 transparency = 1
@@ -35,6 +35,9 @@ size = Vector3(2, 2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bucket"]
 size = Vector3(2, 2, 2)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_utoc8"]
+viewport_path = NodePath("SubViewport")
 
 [node name="FishingManager" type="Node3D" unique_id=1205583912]
 script = ExtResource("1_manager")
@@ -56,7 +59,24 @@ one_shot = true
 [node name="FishingRig" parent="." unique_id=2097421638 instance=ExtResource("4_rig")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -0.99999976)
 
-[node name="FishingLeds" parent="FishingRig/Pivot" unique_id=922655476 node_paths=PackedStringArray("Controller")]
+[node name="msh_machine_rotor" parent="FishingRig/Pivot/Anchor" parent_id_path=PackedInt32Array(2097421638, 1350194361) index="0" unique_id=1998987071]
+visible = false
+
+[node name="msh_machine-rotor" parent="FishingRig/Pivot/Anchor" parent_id_path=PackedInt32Array(2097421638, 1350194361) index="1" unique_id=585926935 instance=ExtResource("5_6jwka")]
+
+[node name="msh_machine-arm" parent="FishingRig/Pivot" index="1" unique_id=1322645604]
+visible = false
+
+[node name="msh_machine-arm3" parent="FishingRig/Pivot" index="2" unique_id=1754138671 instance=ExtResource("6_5cmop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.5)
+
+[node name="msh_machine-arm2" parent="FishingRig/Pivot" index="3" unique_id=56936686]
+visible = false
+
+[node name="msh_machine-arm4" parent="FishingRig/Pivot" index="4" unique_id=1491692433 instance=ExtResource("6_5cmop")]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 1.5)
+
+[node name="FishingLeds" parent="FishingRig/Pivot" index="5" unique_id=922655476 node_paths=PackedStringArray("Controller")]
 Controller = NodePath("../../../FishingController")
 
 [node name="WaterArea" type="Area3D" parent="." unique_id=269498396]
@@ -89,21 +109,22 @@ shape = SubResource("BoxShape3D_bucket")
 
 [node name="DuelGaugeScreen" parent="." unique_id=1847263051 node_paths=PackedStringArray("Controller") instance=ExtResource("6_gauge")]
 transform = Transform3D(0.8848101, -0.037867744, -0.46441066, -0.07138062, 0.97391164, -0.21540877, 0.4604519, 0.22374585, 0.85902375, 0.27005735, -0.0070648436, -1.3600373)
+texture = SubResource("ViewportTexture_utoc8")
 Controller = NodePath("../FishingController")
 
 [node name="Feedback" type="Node3D" parent="." unique_id=1530224821]
 
-[node name="FishingAudio" type="Node" parent="Feedback" unique_id=955161400 node_paths=PackedStringArray("Controller", "Rig", "ExtendEmitter", "ReelEmitter", "RotateEmitter", "DuelEmitter", "HookSplashEmitter", "CatchSoldEmitter", "FishCaughtEmitter")]
+[node name="FishingAudio" type="Node" parent="Feedback" unique_id=955161400 node_paths=PackedStringArray("Controller", "Rig", "ExtendEmitter", "RotateEmitter", "ReelEmitter", "DuelEmitter", "HookSplashEmitter", "FishCaughtEmitter", "CatchSoldEmitter")]
 script = ExtResource("7_audio")
 Controller = NodePath("../../FishingController")
 Rig = NodePath("../../FishingRig")
 ExtendEmitter = NodePath("../Sounds/ExtendEmitter")
-ReelEmitter = NodePath("../Sounds/ReelEmitter")
 RotateEmitter = NodePath("../Sounds/RotateEmitter")
+ReelEmitter = NodePath("../Sounds/ReelEmitter")
 DuelEmitter = NodePath("../Sounds/DuelEmitter")
 HookSplashEmitter = NodePath("../Sounds/HookSplashEmitter")
-CatchSoldEmitter = NodePath("../Sounds/CatchSoldEmitter")
 FishCaughtEmitter = NodePath("../Sounds/FishCaughtEmitter")
+CatchSoldEmitter = NodePath("../Sounds/CatchSoldEmitter")
 
 [node name="FishingShake" type="Node" parent="Feedback" unique_id=1530224822 node_paths=PackedStringArray("Manager", "Controller", "Rig")]
 script = ExtResource("8_shake")
@@ -167,5 +188,8 @@ script = ExtResource("9_emitter")
 event = Vector4i(1255263044, 1224792044, -642805865, 1612444629)
 preload_sample_data = true
 script = ExtResource("9_emitter")
+
+[node name="msh_machine-hook" parent="." unique_id=445888543 instance=ExtResource("18_h1k2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.543527, 0, -2.5373302)
 
 [editable path="FishingRig"]

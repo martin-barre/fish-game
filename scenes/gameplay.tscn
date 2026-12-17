@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://c514ffbi285la" path="res://scripts/Inputs/InputManager.cs" id="5_s5y6v"]
 [ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="8_28f34"]
 [ext_resource type="PackedScene" uid="uid://dhykru3qg6hp1" path="res://_Art/mesh/props/msh_screen_02.fbx" id="8_67d6o"]
-[ext_resource type="PackedScene" path="res://prefabs/fishing_manager.tscn" id="8_manager"]
+[ext_resource type="PackedScene" uid="uid://dlttbnqslu0tv" path="res://prefabs/fishing_manager.tscn" id="8_manager"]
 [ext_resource type="PackedScene" uid="uid://ckmj67xiv6xi0" path="res://_Art/mesh/props/msh_screen_01.fbx" id="9_5vu4g"]
 [ext_resource type="PackedScene" path="res://prefabs/ui/money_screen.tscn" id="9_m6b5a"]
 [ext_resource type="Material" uid="uid://bgst3k6yg1m2u" path="res://_Art/texture/Arm/M_Arm.tres" id="10_3v6uj"]
@@ -25,6 +25,7 @@
 [ext_resource type="Resource" uid="uid://br0bue5i6b143" path="res://resources/Dialogue/onboarding_dialogue.tres" id="17_ucu43"]
 [ext_resource type="Resource" uid="uid://xp4p6k1fpj2f" path="res://resources/Dialogue/first_horror_dialogue.tres" id="18_cuhxg"]
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
+[ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="20_7yuvj"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
 [ext_resource type="Material" uid="uid://3krcfdoom7ny" path="res://_Art/texture/Eyes/M_Eyes.tres" id="20_rqnht"]
 [ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
@@ -90,12 +91,8 @@ subpixel_positioning = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
 size = Vector3(0.95, 1.15, 0.12)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_fykia"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_7yuvj"]
 viewport_path = NodePath("SubViewport")
-
-[sub_resource type="BoxMesh" id="BoxMesh_3v6uj"]
-material = ExtResource("3_nt65e")
-size = Vector3(1.021, 0.331, 0.093)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4bo10"]
 shading_mode = 0
@@ -742,7 +739,10 @@ m_inputManager = NodePath("../InputManager")
 m_roomDistance = 0.4
 m_roomLookAngle = 40.0
 
-[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="1" unique_id=1944928239]
+[node name="FmodEventEmitter3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="0" unique_id=320977755]
+AutoPlay = true
+
+[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="2" unique_id=1944928239]
 transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="0" unique_id=118590072]
@@ -763,6 +763,12 @@ visible = false
 transform = Transform3D(-0.60289925, 0, -4.4760128e-07, 0, 0.67499626, 0, 1.0541425e-07, 0, -2.559981, -0.011367917, -0.020587713, 1.1455307)
 m_columns = 5
 m_debugStartMoney = 0
+
+[node name="UpgradeSuccess" parent="CameraSystem/Area3D2/Shop" index="0" unique_id=1982110663]
+AutoPlay = true
+
+[node name="UpgradeFail" parent="CameraSystem/Area3D2/Shop" index="1" unique_id=1862049642]
+AutoPlay = true
 
 [node name="MeshInstance3D" parent="CameraSystem/Area3D" parent_id_path=PackedInt32Array(692509052, 22244694) index="1" unique_id=598735186]
 visible = false
@@ -837,7 +843,7 @@ shape = SubResource("BoxShape3D_t4x03")
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.8669459, 0.11087338, -0.65596974)
-texture = SubResource("ViewportTexture_fykia")
+texture = SubResource("ViewportTexture_7yuvj")
 Player = NodePath("../CameraSystem")
 
 [node name="msh_machine-arm" parent="." unique_id=2019405170 instance=ExtResource("12_qixtg")]
@@ -855,13 +861,13 @@ HatchPlayer = NodePath("HatchPlayer")
 KnockPlayer = NodePath("KnockPlayer")
 
 [node name="HatchShutter" type="MeshInstance3D" parent="DoorDialogueRig" unique_id=795867023]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06999993)
-visible = false
-mesh = SubResource("BoxMesh_3v6uj")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+
+[node name="msh_door-open" parent="DoorDialogueRig/HatchShutter" unique_id=1208450738 instance=ExtResource("33_7yuvj")]
+transform = Transform3D(1, 0, -2.3841858e-07, 0, 1, 0, 2.3841858e-07, 0, 1, -1.2071315, -2.1544719, 0.30498314)
 
 [node name="DarkBg" type="MeshInstance3D" parent="DoorDialogueRig" unique_id=572444743]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007492015, -0.01701051, -0.024540901)
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007492015, -0.01701051, -0.054311037)
 mesh = SubResource("BoxMesh_sqtar")
 
 [node name="DoorEyes" type="Node3D" parent="DoorDialogueRig" unique_id=2051575416]
@@ -917,6 +923,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0.08)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorDialogueRig/InteractionArea" unique_id=1364257753]
 shape = SubResource("BoxShape3D_37dvx")
+
+[node name="DoorOpen" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=389817021]
+event = Vector4i(-1193204436, 1134677978, -206077017, 991049467)
+script = ExtResource("20_7yuvj")
+
+[node name="DoorClose" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=192417792]
+event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
+script = ExtResource("20_7yuvj")
 
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
 layer = 2
@@ -1074,9 +1088,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009649992, 1.7598932, -7.
 visible = false
 
 [node name="Door" type="Node" parent="Level" unique_id=957365565]
-
-[node name="msh_door-open" parent="Level/Door" unique_id=1208450738 instance=ExtResource("33_7yuvj")]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 1.2282914, -1.9949118, 3.2250168)
 
 [node name="msh_door" parent="Level/Door" unique_id=502675199 instance=ExtResource("34_h2nsf")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 1.2502384, -1.9915091, 3.4736807)
@@ -1329,7 +1340,7 @@ transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 
 transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.1850679, -0.49586606)
 
 [node name="Eyes_Plane" type="MeshInstance3D" parent="Level" unique_id=853951232]
-transform = Transform3D(-0.5485816, 4.795853e-08, 0, 0, 0, -0.54858166, -4.7958526e-08, -0.54858166, 0, 0.061459213, 0.1363821, 3.639226)
+transform = Transform3D(-0.5485816, 4.795853e-08, 0, 0, 0, -0.54858166, -4.7958526e-08, -0.54858166, 0, 0.061459213, 0.1363821, 3.6311421)
 material_override = ExtResource("20_rqnht")
 mesh = SubResource("PlaneMesh_rynmh")
 
