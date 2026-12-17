@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dvojcrm7yb7e7" path="res://_Art/mesh/msh_chair.fbx" id="13_rcqid"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="14_title_shake"]
 [ext_resource type="AudioStream" uid="uid://boe1yqmhe6hc0" path="res://banks/Desktop/Lever_Bottomv2.wav" id="15_test_sound"]
+[ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="17_j7ex8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pit"]
 sky_top_color = Color(0.17, 0.21, 0.18, 1)
@@ -250,8 +251,9 @@ shader = ExtResource("4_pixel_shader")
 size = Vector2(1280, 720)
 center_offset = Vector3(640, 360, 0)
 
-[node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("SoundScreen", "MainScreen", "CreditsScreen", "ConfirmSoundButton", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "VolumeSlider", "VolumeLabel", "TransitionPlayer")]
+[node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("m_uiClick", "SoundScreen", "MainScreen", "CreditsScreen", "ConfirmSoundButton", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "VolumeSlider", "VolumeLabel", "TransitionPlayer")]
 script = ExtResource("1_menu_script")
+m_uiClick = NodePath("FmodEventEmitter3D")
 GameScene = ExtResource("2_7b55j")
 TestSound = ExtResource("15_test_sound")
 SoundScreen = NodePath("MenuUI/SoundScreen")
@@ -1852,3 +1854,6 @@ layer = 2
 [node name="PixelArtQuad" type="MeshInstance2D" parent="MenuUI/PostProcessLayer" unique_id=1746331243]
 material = SubResource("ShaderMaterial_pixel")
 mesh = SubResource("QuadMesh_pixel")
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=1584066380]
+script = ExtResource("17_j7ex8")

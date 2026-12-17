@@ -26,6 +26,7 @@
 [ext_resource type="Resource" uid="uid://xp4p6k1fpj2f" path="res://resources/Dialogue/first_horror_dialogue.tres" id="18_cuhxg"]
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
+[ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="20_rqnht"]
 [ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="25_rqnht"]
 [ext_resource type="FmodBank" uid="uid://ckxm5uj01x04g" path="res://banks/Desktop/Master.bank" id="30_3v6uj"]
@@ -693,14 +694,21 @@ material_override = ExtResource("8_28f34")
 mesh = SubResource("BoxMesh_25e7j")
 material = SubResource("StandardMaterial3D_t4x03")
 
-[node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("m_inputManager") instance=ExtResource("1_ctvyo")]
+[node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("m_inputManager", "m_ShopZone", "m_FishZone") instance=ExtResource("1_ctvyo")]
 m_inputManager = NodePath("../InputManager")
+m_ShopZone = NodePath("Area3D2/CollisionShape3D")
+m_FishZone = NodePath("Area3D/CollisionShape3D2")
 
 [node name="CameraHolder" parent="CameraSystem" index="1" unique_id=1369929120]
 m_roomDistance = 0.4
 m_roomLookAngle = 40.0
 
-[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="1" unique_id=1944928239]
+[node name="FmodEventEmitter3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="0" unique_id=320977755]
+event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
+parameters/Ambient = 0.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51333326, -0.34232843, -0.07251763)
+
+[node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="2" unique_id=1944928239]
 transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="0" unique_id=118590072]
@@ -750,13 +758,12 @@ transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.56
 [node name="InputManager" type="Node" parent="." unique_id=1231753534]
 script = ExtResource("5_s5y6v")
 
-[node name="FishingManager" parent="." unique_id=1205583912 node_paths=PackedStringArray("InputManager", "Player", "FocusArea", "Dialogue", "CameraShake", "WaterSurface") instance=ExtResource("8_manager")]
+[node name="FishingManager" parent="." unique_id=1205583912 node_paths=PackedStringArray("InputManager", "Player", "FocusArea", "Dialogue", "CameraShake") instance=ExtResource("8_manager")]
 InputManager = NodePath("../InputManager")
 Player = NodePath("../CameraSystem")
 FocusArea = NodePath("../CameraSystem/Area3D")
 Dialogue = NodePath("../DialogueUI/DialogueController")
 CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
-WaterSurface = NodePath("../PostProcessLayer/Ambiance_Process/Sea")
 
 [node name="ControlsMemo" type="Node3D" parent="." unique_id=970269757]
 transform = Transform3D(0.09062448, 0.0022670918, -0.99588263, -0.024997396, 0.9996875, 0, 0.9955714, 0.024894474, 0.09065281, 1.41577, 0.17263758, 0.39487344)
@@ -802,9 +809,11 @@ Player = NodePath("../CameraSystem")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.185911)
 visible = false
 
-[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
+[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("m_open", "m_close", "InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
 script = ExtResource("13_mesn4")
+m_open = NodePath("OpenDoorSound")
+m_close = NodePath("CloseDoorSound")
 InteractionArea = NodePath("InteractionArea")
 Eyes = NodePath("DoorEyes")
 AlarmLight = NodePath("Alarm/AlarmLight")
@@ -873,6 +882,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0.08)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorDialogueRig/InteractionArea" unique_id=1364257753]
 shape = SubResource("BoxShape3D_37dvx")
 
+[node name="OpenDoorSound" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1869308547]
+event = Vector4i(-1193204436, 1134677978, -206077017, 991049467)
+script = ExtResource("20_rqnht")
+AutoPlay = false
+
+[node name="CloseDoorSound" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=196698564]
+event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
+one_shot = false
+script = ExtResource("20_rqnht")
+AutoPlay = false
+
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
 layer = 2
 
@@ -888,7 +908,7 @@ light_energy = 0.75
 [node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
 light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-light_energy = 2.25
+light_energy = 2.163095
 omni_attenuation = -0.19
 script = ExtResource("14_25e7j")
 base_energy = 2.25

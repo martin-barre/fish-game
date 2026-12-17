@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using FmodGodot;
 
 // tool so the screen shows in editor too. visible side is the blue arrow (+Z), face it to the camera
 // one button per BaseStat, buying it moves the button to the next tier
@@ -14,6 +15,9 @@ public partial class Shop : Node3D {
 	[Export] private Vector2I m_resolution = new Vector2I(1280, 800);
 	[Export] private Font m_font;
 	[Export] private Texture2D m_escIcon;
+
+	[Export] private FmodEventEmitter3D m_buysuccess;
+	[Export] private FmodEventEmitter3D m_buyfail;
 
 	[ExportGroup("Layout")]
 	[Export] private int m_columns = 4;
@@ -129,8 +133,10 @@ public partial class Shop : Node3D {
 		Upgrade next = GetNextTier(group);
 		if (next != null && m_playerStats.TryBuy(next)) {
 			group.Button.PlayBuyFeedback();
+			m_buysuccess.Start();
 		} else if (next != null) {
 			group.Button.PlayDeniedFeedback();
+			m_buyfail.Start();
 		}
 	}
 
