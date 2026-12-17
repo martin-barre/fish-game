@@ -16,5 +16,4 @@ normal_enabled = true
 normal_texture = ExtResource("5_j3er3")
 ao_enabled = true
 ao_texture = ExtResource("2_vgafv")
-heightmap_enabled = true
 heightmap_texture = ExtResource("3_ds7fr")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ws1ypki5ej0a"]
+
+[ext_resource type="PackedScene" uid="uid://d0eyhephhvmal" path="res://_Art/mesh/msh_fish_03.glb" id="1_yxrfb"]
+[ext_resource type="Material" uid="uid://374b6e7bknl6" path="res://_Art/texture/FishTexture/Fish03/Fish03commun/M_Fish03_commun.tres" id="2_7g3g6"]
+
+[node name="msh_fish_032" unique_id=1116263715 instance=ExtResource("1_yxrfb")]
+
+[node name="Skeleton3D" parent="rig_fish_03" parent_id_path=PackedInt32Array(402672286) index="0" unique_id=1343239592]
+bones/0/position = Vector3(-5.516132e-05, 0.060392417, 0.008769721)
+bones/0/rotation = Quaternion(-0.9990721, -0.02664221, 0.011793682, -0.031720877)
+bones/1/rotation = Quaternion(0.02050587, -0.0015366042, -0.019860705, 0.9995913)
+bones/2/rotation = Quaternion(0.01688754, 0.003577139, 0.035618987, 0.9992164)
+bones/3/rotation = Quaternion(0.021330306, 0.01902272, 0.1271252, 0.9914748)
+
+[node name="msh_fish_03" parent="rig_fish_03/Skeleton3D" index="0" unique_id=1126893417]
+material_override = ExtResource("2_7g3g6")

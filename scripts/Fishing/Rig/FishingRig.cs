@@ -31,11 +31,13 @@ public partial class FishingRig : Node3D
 
 	public event Action<RigAxis, int> MotionChanged; // only when a direction changes
 
-	public float SpeedMultiplier { get; set; } = 1f; // rig speed upgrade (extend and rotate)
+	public float SpeedMultiplier { get; set; } = 1f;     // rig speed upgrade (extend and rotate)
+	public float ReelSpeedMultiplier { get; set; } = 1f; // reel speed upgrade (hook descent and rise)
 	public Vector3 HookPosition => Rope.Hook.GlobalPosition;
 	public Vector3 HookVelocity => Rope.HookVelocity;
 	public bool HookInWater { get => Rope.InWater; set => Rope.InWater = value; }
 	public bool IsFullyReeled => Rope.Length <= RestLength + 0.001f;
+	public bool IsFullyLowered => Rope.Length >= RestLength + MaxDepth - 0.001f && !Rope.IsSlack; // rope out and the hook caught up
 
 	private readonly int[] _directions = new int[3];
 	private Basis _pivotRest;
@@ -62,7 +64,7 @@ public partial class FishingRig : Node3D
 		float extension = Mathf.Clamp(_extension + _extendVelocity * delta, 0f, MaxExtension);
 		float maxAngle = Mathf.DegToRad(MaxAngle);
 		float angle = Mathf.Clamp(_angle + _angleVelocity * delta, -maxAngle, maxAngle);
-		float length = Mathf.Clamp(Rope.Length - reel * (reel > 0 ? RiseSpeed : DescendSpeed) * delta, RestLength, RestLength + MaxDepth);
+		float length = Mathf.Clamp(Rope.Length - reel * (reel > 0 ? RiseSpeed : DescendSpeed) * ReelSpeedMultiplier * delta, RestLength, RestLength + MaxDepth);
 
 		SetDirection(RigAxis.Extend, Mathf.Sign(extension - _extension));
 		SetDirection(RigAxis.Rotate, Mathf.Sign(angle - _angle));
@@ -84,17 +86,10 @@ public partial class FishingRig : Node3D
 		for (int i = 0; i < 3; i++) SetDirection((RigAxis)i, 0);
 	}
 
-	// Shows the bonus hooks for a net tier (1, 10, 20, 40 catches)
-	public void SetUpgradeHooks(int catchCount)
+	// Shows the bonus hooks of the hooks upgrade (look only: FishingModifiers.MaxCatchPerCast decides)
+	public void SetExtraHooks(int count)
 	{
-		int desired = catchCount switch
-		{
-			<= 1 => 0,
-			<= 10 => 3,
-			<= 20 => 6,
-			_ => 10,
-		};
-		_activeExtraHooks = Mathf.Min(desired, ExtraHooks.Count);
+		_activeExtraHooks = Mathf.Clamp(count, 0, ExtraHooks.Count);
 		for (int i = 0; i < ExtraHooks.Count; i++)
 			if (ExtraHooks[i] != null) ExtraHooks[i].Visible = i < _activeExtraHooks;
 	}

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://csx28uuxgwmn1"]
+
+[ext_resource type="PackedScene" uid="uid://ui1als5yrrwu" path="res://_Art/mesh/cabin/msh_wall-up.fbx" id="1_u80f7"]
+[ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="2_eyfiu"]
+
+[node name="msh_wall-up" unique_id=1181318143 instance=ExtResource("1_u80f7")]
+
+[node name="msh_wall-up" parent="." index="0" unique_id=730766553]
+material_override = ExtResource("2_eyfiu")

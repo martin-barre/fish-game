@@ -64,13 +64,13 @@ public partial class FishingAudio : Node
 		if (emitter == null || next == state) return;
 
 		_loopStates[(int)axis] = next;
-		SetParameter(emitter, parameter, next);
+		MyFmodEventEmitter3D.SetParameter(emitter, parameter, next);
 		if (!emitter.IsPlaying()) emitter.Start(); // the loop may have stopped by itself
 	}
 
 	private void SetDuelParameter()
 	{
-		if (DuelEmitter != null) SetParameter(DuelEmitter, "Fighting", Controller.DuelProgress);
+		if (DuelEmitter != null) MyFmodEventEmitter3D.SetParameter(DuelEmitter, "Fighting", Controller.DuelProgress);
 	}
 
 	private static void PlayAt(FmodEventEmitter3D emitter, Vector3 position)
@@ -79,8 +79,4 @@ public partial class FishingAudio : Node
 		emitter.GlobalPosition = position;
 		emitter.Start();
 	}
-
-	// Through the Godot property: the native SetParameter crashes the FMOD plugin
-	private static void SetParameter(FmodEventEmitter3D emitter, string parameter, float value) =>
-		emitter.Set($"parameters/{parameter}", value);
 }

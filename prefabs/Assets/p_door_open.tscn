@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b7fhh6qe0657i"]
+
+[ext_resource type="PackedScene" uid="uid://c3ijj6sv0mjjv" path="res://_Art/mesh/cabin/msh_door-open.fbx" id="1_40uy4"]
+[ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="2_bi0bk"]
+
+[node name="msh_door-open" unique_id=1208450738 instance=ExtResource("1_40uy4")]
+
+[node name="msh_door-open" parent="." index="0" unique_id=989854750]
+material_override = ExtResource("2_bi0bk")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dwlawggikbxrn"]
+
+[ext_resource type="PackedScene" uid="uid://5qgu18b1ax5j" path="res://_Art/mesh/props/msh_joystick-on.fbx" id="1_5ydsv"]
+[ext_resource type="Material" uid="uid://bhjl3nnruq7sr" path="res://_Art/texture/Chair/M_Chair.tres" id="2_b4urf"]
+
+[node name="msh_joystick-on" unique_id=9373857 instance=ExtResource("1_5ydsv")]
+
+[node name="msh_joystick-on" parent="." index="0" unique_id=288973782]
+material_override = ExtResource("2_b4urf")
