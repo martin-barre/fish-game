@@ -1,12 +1,9 @@
-[gd_resource type="Resource" script_class="FishingBalance" format=3]
+[gd_resource type="Resource" script_class="FishingBalance" format=3 uid="uid://cbi7p2pml3b3j"]
 
-[ext_resource type="Script" path="res://scripts/Fishing/Core/FishingBalance.cs" id="1_balance"]
+[ext_resource type="Script" uid="uid://c5ixq6ulq55t6" path="res://scripts/Fishing/Core/FishingBalance.cs" id="1_balance"]
 
 [resource]
 script = ExtResource("1_balance")
 BaseCatchRadius = 0.6
 ScareRadiusFactor = 2.2
-BaseCatchPerCast = 1
-BasePondCapacity = 2
-BaseRespawnDelay = 12.0
 MinRespawnDelay = 0.3

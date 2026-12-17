@@ -73,6 +73,12 @@ Name = "Small horror fish"
 Tension = 8.0
 Value = 150
 Model = ExtResource("3_cube")
+Visual = ExtResource("4_fish1")
+VisualRotation = Vector3(0, 180, 0)
+VisualScale = 3.2
+PondAnimation = "anim_fish_01_idle"
+HookedAnimation = "anim_fish_01_idle"
+ShadowScale = 0.8
 
 [sub_resource type="Resource" id="Resource_nnjil"]
 script = ExtResource("1_n5tyw")
@@ -81,6 +87,10 @@ SpawnWeight = 0.5
 Tension = 9.0
 Value = 300
 Model = ExtResource("3_cube")
+Visual = ExtResource("5_fish2")
+VisualRotation = Vector3(0, 180, 0)
+VisualScale = 2.0
+ShadowScale = 1.1
 
 [sub_resource type="Resource" id="Resource_xc7eo"]
 script = ExtResource("1_n5tyw")
@@ -89,6 +99,10 @@ SpawnWeight = 0.3
 Tension = 12.0
 Value = 600
 Model = ExtResource("3_cube")
+Visual = ExtResource("6_fish3")
+VisualRotation = Vector3(0, 180, 0)
+VisualScale = 1.6
+ShadowScale = 1.6
 
 [sub_resource type="Resource" id="Resource_7lyh0"]
 script = ExtResource("1_n5tyw")
@@ -100,4 +114,4 @@ Model = ExtResource("3_cube")
 
 [resource]
 script = ExtResource("2_dwb3s")
-Entries = [SubResource("Resource_h324u"), SubResource("Resource_fm7wc"), SubResource("Resource_6ct7k"), SubResource("Resource_tcovu"), SubResource("Resource_pcp0x"), SubResource("Resource_6toqo"), SubResource("Resource_tvf0x"), SubResource("Resource_nnjil"), SubResource("Resource_xc7eo"), SubResource("Resource_7lyh0")]
+Entries = Array[ExtResource("1_n5tyw")]([SubResource("Resource_h324u"), SubResource("Resource_fm7wc"), SubResource("Resource_6ct7k"), SubResource("Resource_tcovu"), SubResource("Resource_pcp0x"), SubResource("Resource_6toqo"), SubResource("Resource_tvf0x"), SubResource("Resource_nnjil"), SubResource("Resource_xc7eo"), SubResource("Resource_7lyh0")])

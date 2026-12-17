@@ -15,6 +15,7 @@ public partial class CatchData : Resource
 	[Export] public PackedScene Visual { get; set; }            // null: the body's placeholder mesh and a generic pond silhouette
 	[Export] public Vector3 VisualRotation { get; set; }        // ° that make the model face -Z, head first
 	[Export] public float VisualScale { get; set; } = 1f;
+	[Export] public Material VisualMaterial { get; set; }       // species texture put on every mesh of the model; null = the model's own
 	[Export] public string PondAnimation { get; set; } = "";    // looped while it swims; empty = none
 	[Export] public string HookedAnimation { get; set; } = "";  // looped once hooked; empty = none
 	[Export] public float ShadowScale { get; set; } = 1f;       // generic silhouette size when there is no Visual

@@ -14,6 +14,9 @@ public static class CatchVisual
 		Node3D model = data.Visual.Instantiate<Node3D>();
 		model.RotationDegrees = data.VisualRotation;
 		model.Scale = Vector3.One * data.VisualScale;
+		if (data.VisualMaterial != null)
+			foreach (Node node in model.FindChildren("*", nameof(MeshInstance3D), true, false))
+				((MeshInstance3D)node).MaterialOverride = data.VisualMaterial;
 
 		Node3D pivot = new() { Name = "Visual" };
 		pivot.AddChild(model);

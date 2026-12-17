@@ -65,7 +65,8 @@ public partial class PondFish : Node3D
 
 	private void UseModel(Node3D visual)
 	{
-		CatchVisual.OverrideMaterial(visual, _material);
+		// Textured species keep their real look in the water; the others stay silhouettes
+		if (Data.VisualMaterial == null) CatchVisual.OverrideMaterial(visual, _material);
 		AddChild(visual);
 		CatchVisual.Play(visual, Data.PondAnimation);
 	}
