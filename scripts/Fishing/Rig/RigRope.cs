@@ -29,7 +29,6 @@ public partial class RigRope : MeshInstance3D
 	public bool InWater { get; set; }
 	public float Thrash { get; set; } // a hooked fish fighting: 0 = calm
 	public Vector3 HookVelocity { get; private set; }
-	public IReadOnlyList<Catch> Hooked => _hooked;
 	public bool IsSlack => _simulatedHook.DistanceTo(Anchor.GlobalPosition) < Length - 0.05f; // hook still falling toward the rope end
 
 	private readonly float _gravity = (float)ProjectSettings.GetSetting("physics/3d/default_gravity");

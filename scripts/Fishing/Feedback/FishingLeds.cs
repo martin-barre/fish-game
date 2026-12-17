@@ -2,7 +2,7 @@ using Godot;
 
 namespace FishGame.Fishing;
 
-// Red = no fish, green = carrying one; the result of a duel blinks
+// Red = no fish, green = carrying one; the result of a duel and a missed cast blink
 public partial class FishingLeds : Node3D
 {
 	[Export] public FishingController Controller { get; set; }
@@ -17,17 +17,20 @@ public partial class FishingLeds : Node3D
 	{
 		Controller.StateChanged += OnStateChanged;
 		Controller.DuelEnded += Blink;
+		Controller.CastResolved += OnCastResolved;
 	}
 
 	public override void _ExitTree()
 	{
 		Controller.StateChanged -= OnStateChanged;
 		Controller.DuelEnded -= Blink;
+		Controller.CastResolved -= OnCastResolved;
 	}
 
 	public override void _Ready() => Refresh();
 
 	private void OnStateChanged(FishingState state) => Refresh();
+	private void OnCastResolved(CastResult result) { if (!result.Hit) Blink(false); }
 
 	private void Blink(bool won)
 	{
