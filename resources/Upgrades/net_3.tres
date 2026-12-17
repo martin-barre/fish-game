@@ -19,5 +19,5 @@ Name = "Net 3"
 Cost = 25000
 RequiredUpgrades = Array[ExtResource("1_upgrade")]([ExtResource("3_wh3ro"), ExtResource("4_kdfo7"), ExtResource("5_73o17"), ExtResource("6_hv3we")])
 Stat = SubResource("Resource_stat")
-Value = 40.0
+Value = 2.6
 LogoImage = ExtResource("3_icon")

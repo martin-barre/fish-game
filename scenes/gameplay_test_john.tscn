@@ -719,6 +719,7 @@ transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.56
 
 [node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="0" unique_id=1944928239]
 transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -4.5, 0)
 
 [node name="CollisionShape3D" parent="CameraSystem/Area3D2" parent_id_path=PackedInt32Array(692509052, 1657605486) index="0" unique_id=118590072]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.656613e-08, 0, 1.0554652)
@@ -753,12 +754,13 @@ visible = false
 [node name="InputManager" type="Node" parent="." unique_id=1231753534]
 script = ExtResource("12_udhk8")
 
-[node name="FishingManager" parent="." unique_id=1205583912 node_paths=PackedStringArray("InputManager", "Player", "FocusArea", "Dialogue", "CameraShake") instance=ExtResource("15_manager")]
+[node name="FishingManager" parent="." unique_id=1205583912 node_paths=PackedStringArray("InputManager", "Player", "FocusArea", "Dialogue", "CameraShake", "WaterSurface") instance=ExtResource("15_manager")]
 InputManager = NodePath("../InputManager")
 Player = NodePath("../CameraSystem")
 FocusArea = NodePath("../CameraSystem/Area3D")
 Dialogue = NodePath("../DialogueUI/DialogueController")
 CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
+WaterSurface = NodePath("../PostProcessLayer/Ambiance_Process/Sea")
 
 [node name="ControlsMemo" type="Node3D" parent="." unique_id=970269757]
 transform = Transform3D(0.09062448, 0.0022670918, -0.99588263, -0.024997396, 0.9996875, 0, 0.9955714, 0.024894474, 0.09065281, 1.41577, 0.17263758, 0.39487344)

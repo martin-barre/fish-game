@@ -67,7 +67,7 @@ void fragment() {
         AddChild(m_icon);
 
         m_name = MakeLabel(size, 140f, 34f, 24, Green);
-        m_value = MakeLabel(size, 204f, 30f, 20, Colors.White);
+        m_value = MakeLabel(size, 204f, 30f, 24, Colors.White);
         m_cost = MakeLabel(size, 244f, 40f, 28, YELLOW);
 
         m_pips = new Control { Position = new Vector2(0, 182f), Size = new Vector2(size.X, 14f), MouseFilter = MouseFilterEnum.Ignore };
@@ -149,11 +149,11 @@ void fragment() {
         bool colored = CurrentState is State.Buyable or State.Maxed;
         float brightness = CurrentState switch {
             State.Buyable or State.Maxed => 1f,
-            State.TooExpensive => 0.6f,
-            _ => 0.35f,
+            State.TooExpensive => 0.8f,
+            _ => 0.6f,
         };
         if (m_hovered && CurrentState != State.Maxed) {
-            brightness += 0.2f;
+            brightness += 0.4f;
         }
         m_iconMaterial.SetShaderParameter("gray", colored ? 0f : 1f);
         m_iconMaterial.SetShaderParameter("brightness", brightness);

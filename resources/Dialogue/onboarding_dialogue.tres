@@ -15,12 +15,12 @@ CharactersPerSecond = 27.0
 
 [sub_resource type="Resource" id="Resource_j7ex8"]
 script = ExtResource("1_dline")
-Text = " Use [color=#c23326]Z[/color] to send the line in the fishing area. [color=#c23326]hold left click[/color] to drop the bait in the sea. "
+Text = " Use [color=#c23326]Z Q S D[/color] to aim the hook over the [color=#c23326]fish shadows[/color], then [color=#c23326]left click[/color] to drop it on them. The wider your net, the more fish you catch at once. "
 metadata/_custom_type_script = "uid://bc3006fgv1oin"
 
 [sub_resource type="Resource" id="Resource_ob2"]
 script = ExtResource("1_dline")
-Text = "[color=#c23326]spam left click[/color]  when something bite to try to pull it back. wait for it to go up then use [color=#c23326]S[/color] to drag the line back. 
+Text = "[color=#c23326]spam left click[/color] when you hook something to pull it back. wait for it to go up then use [color=#c23326]S[/color] to drag the line back. 
 "
 CharactersPerSecond = 27.0
 

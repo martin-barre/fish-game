@@ -2,19 +2,19 @@ using Godot;
 
 namespace FishGame.Fishing;
 
-// Water splashes, bubbles before a bite and the jolts of the hook (see FishingVfx for the effects)
+// Water splashes, bubbles of a missed cast and the jolts of the hook (see FishingVfx for the effects)
 public partial class FishingSplashes : Node
 {
 	[Export] public FishingController Controller { get; set; }
 	[Export] public FishingRig Rig { get; set; }
 
-	private float _bubbleTimer;
 	private FishingState _lastState;
 
 	public override void _EnterTree()
 	{
 		Controller.HookEnteredWater += OnHookCrossedWater;
 		Controller.HookExitedWater += OnHookCrossedWater;
+		Controller.CastResolved += OnCastResolved;
 		Controller.DuelStarted += OnDuelStarted;
 		Controller.DuelPulled += OnDuelPulled;
 		Controller.DuelEnded += OnDuelEnded;
@@ -25,20 +25,19 @@ public partial class FishingSplashes : Node
 	{
 		Controller.HookEnteredWater -= OnHookCrossedWater;
 		Controller.HookExitedWater -= OnHookCrossedWater;
+		Controller.CastResolved -= OnCastResolved;
 		Controller.DuelStarted -= OnDuelStarted;
 		Controller.DuelPulled -= OnDuelPulled;
 		Controller.DuelEnded -= OnDuelEnded;
 		Controller.StateChanged -= OnStateChanged;
 	}
 
-	// Bubbles while the hook waits in the water, faster as the bite gets close
-	public override void _Process(double delta)
+	// A miss: a few bubbles where the fish were not, and the hook jerks back up. A hit is shown by the duel start.
+	private void OnCastResolved(CastResult result)
 	{
-		if (Controller.State != FishingState.Idle || !Rig.HookInWater) return;
-		_bubbleTimer -= (float)delta;
-		if (_bubbleTimer > 0f) return;
-		FishingVfx.Bubble(this, Rig.HookPosition);
-		_bubbleTimer = Mathf.Lerp(0.32f, 0.08f, Controller.BiteProgress);
+		if (result.Hit) return;
+		for (int i = 0; i < 4; i++) FishingVfx.Bubble(this, result.Point);
+		Rig.Punch(Vector3.Up * 0.12f);
 	}
 
 	private void OnHookCrossedWater(Vector3 position) => FishingVfx.Splash(this, position, 10, 2.6f);

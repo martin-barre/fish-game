@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cc4rey8p3fcqo"]
+
+[ext_resource type="PackedScene" uid="uid://dvojcrm7yb7e7" path="res://_Art/mesh/msh_chair.fbx" id="1_2mnnu"]
+[ext_resource type="Material" uid="uid://bhjl3nnruq7sr" path="res://_Art/texture/Chair/M_Chair.tres" id="2_3d23x"]
+
+[node name="msh_chair" unique_id=1112286906 instance=ExtResource("1_2mnnu")]
+
+[node name="msh_chair" parent="." index="0" unique_id=1197867564]
+material_override = ExtResource("2_3d23x")
