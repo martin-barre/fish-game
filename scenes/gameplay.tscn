@@ -27,7 +27,14 @@
 [ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="25_rqnht"]
 [ext_resource type="FmodBank" uid="uid://ckxm5uj01x04g" path="res://banks/Desktop/Master.bank" id="30_3v6uj"]
-[ext_resource type="Script" path="res://scripts/Player/camera/ChairFollow.cs" id="40_chair"]
+[ext_resource type="Texture2D" uid="uid://0awxt1uacahm" path="res://_Art/texture/Walls/T_Walls_BC.png" id="30_67d6o"]
+[ext_resource type="Texture2D" uid="uid://bybnauuxxhgua" path="res://_Art/texture/Walls/T_Walls_Height.png" id="31_5vu4g"]
+[ext_resource type="Texture2D" uid="uid://br316ddaw2kli" path="res://_Art/texture/Walls/T_Walls_Metallic.png" id="32_s6y8e"]
+[ext_resource type="Texture2D" uid="uid://cyup05ra8tpc2" path="res://_Art/texture/Walls/T_Walls_Normal.png" id="33_s1tv7"]
+[ext_resource type="Texture2D" uid="uid://dh3y2vw4wkxd6" path="res://_Art/texture/Walls/T_Walls_Roughness.png" id="34_37dvx"]
+[ext_resource type="ArrayMesh" uid="uid://fn3r06uwd43d" path="res://_Art/mesh/cabin/msh_wall.fbx" id="34_s1tv7"]
+[ext_resource type="Script" uid="uid://c5qpgjw3ks71j" path="res://scripts/Player/camera/ChairFollow.cs" id="40_chair"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_28f34"]
 shader = ExtResource("4_bhmdk")
 
@@ -76,7 +83,7 @@ subpixel_positioning = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
 size = Vector3(0.95, 1.15, 0.12)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_sqtar"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_p5dy6"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3v6uj"]
@@ -464,7 +471,14 @@ _data = {
 &"typewrite": SubResource("Animation_typewrite")
 }
 
-[sub_resource type="BoxMesh" id="BoxMesh_t4x03"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7tkd"]
+albedo_texture = ExtResource("30_67d6o")
+metallic = 1.0
+metallic_texture = ExtResource("32_s6y8e")
+roughness_texture = ExtResource("34_37dvx")
+normal_enabled = true
+normal_texture = ExtResource("33_s1tv7")
+heightmap_texture = ExtResource("31_5vu4g")
 
 [node name="Gameplay" type="Node3D" unique_id=1060376364]
 
@@ -705,19 +719,6 @@ m_inputManager = NodePath("../InputManager")
 [node name="CameraHolder" parent="CameraSystem" index="1" unique_id=1369929120]
 m_roomDistance = 0.4
 
-[node name="ChairPivot" type="Node3D" parent="CameraSystem" unique_id=1733910421 node_paths=PackedStringArray("Head")]
-script = ExtResource("40_chair")
-Head = NodePath("../CameraHolder")
-
-[node name="msh_chair" parent="CameraSystem/ChairPivot" unique_id=1793145831 instance=ExtResource("5_rqnht")]
-transform = Transform3D(1.7040946, 0, 0, 0, 1.7040946, 0, 0, 0, 1.7040946, -0.0026483834, -1.905513, 0.20818287)
-
-[node name="msh_right-handle" parent="CameraSystem/ChairPivot" unique_id=327732055 instance=ExtResource("6_srvxn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334369, -0.7611687, -0.32811517)
-
-[node name="msh_left-handle" parent="CameraSystem/ChairPivot" unique_id=698973067 instance=ExtResource("7_sqtar")]
-transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.5610708, -0.7467265, -0.40952826)
-
 [node name="RayCast3D" parent="CameraSystem/CameraHolder/Camera3D" parent_id_path=PackedInt32Array(692509052, 1018311519) index="1" unique_id=1944928239]
 transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
 
@@ -750,6 +751,19 @@ visible = false
 
 [node name="OmniLight3D" parent="CameraSystem/Area3D/MeshInstance3D/MeshInstance3D" index="0" unique_id=1916098768]
 visible = false
+
+[node name="ChairPivot" type="Node3D" parent="CameraSystem" unique_id=1733910421 node_paths=PackedStringArray("Head")]
+script = ExtResource("40_chair")
+Head = NodePath("../CameraHolder")
+
+[node name="msh_chair" parent="CameraSystem/ChairPivot" unique_id=1793145831 instance=ExtResource("5_rqnht")]
+transform = Transform3D(1.7040946, 0, 0, 0, 1.7040946, 0, 0, 0, 1.7040946, -0.0026483834, -1.905513, 0.20818287)
+
+[node name="msh_right-handle" parent="CameraSystem/ChairPivot" unique_id=327732055 instance=ExtResource("6_srvxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334369, -0.7611687, -0.32811517)
+
+[node name="msh_left-handle" parent="CameraSystem/ChairPivot" unique_id=698973067 instance=ExtResource("7_sqtar")]
+transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.5610708, -0.7467265, -0.40952826)
 
 [node name="InputManager" type="Node" parent="." unique_id=1231753534]
 script = ExtResource("5_s5y6v")
@@ -798,7 +812,7 @@ shape = SubResource("BoxShape3D_t4x03")
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.6281288, -0.20822544, -0.7497308, 0.0028642798, 0.9641411, -0.2653747, 0.77810407, 0.16454205, 0.60620135, 0.8496214, 0.02657652, -1.099169)
-texture = SubResource("ViewportTexture_sqtar")
+texture = SubResource("ViewportTexture_p5dy6")
 Player = NodePath("../CameraSystem")
 
 [node name="msh_machine-arm" parent="." unique_id=2019405170 instance=ExtResource("12_qixtg")]
@@ -1012,7 +1026,12 @@ autoplay = &"intro_fade_in"
 [node name="Center2" type="CSGMesh3D" parent="." unique_id=1588023681]
 transform = Transform3D(-1.0766757e-07, 0, -0.5354177, 0, 0.083136655, 0, 0.6608586, 0, -8.7230674e-08, -0.022242576, 1.9394, 0.011551619)
 material_override = ExtResource("22_25e7j")
-mesh = SubResource("BoxMesh_t4x03")
+mesh = ExtResource("34_s1tv7")
 material = ExtResource("22_25e7j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1489337113]
+transform = Transform3D(0.27411196, 0, 0.9616978, 0, 1, 0, -0.9616978, 0, 0.27411196, -3.7676058, -2.6752462, -8.082792)
+mesh = ExtResource("34_s1tv7")
+surface_material_override/0 = SubResource("StandardMaterial3D_o7tkd")
 
 [editable path="CameraSystem"]

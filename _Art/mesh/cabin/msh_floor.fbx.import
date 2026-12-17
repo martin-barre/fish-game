@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="ArrayMesh"
 importer_version=1
-type="PackedScene"
+type="ArrayMesh"
 uid="uid://0otimbq3pj2x"
-path="res://.godot/imported/msh_floor.fbx-cf15466ac5a94f198c2217e7f5b058fa.scn"
+path="res://.godot/imported/msh_floor.fbx-cf15466ac5a94f198c2217e7f5b058fa.res"
 
 [deps]
 
 source_file="res://_Art/mesh/cabin/msh_floor.fbx"
-dest_files=["res://.godot/imported/msh_floor.fbx-cf15466ac5a94f198c2217e7f5b058fa.scn"]
+dest_files=["res://.godot/imported/msh_floor.fbx-cf15466ac5a94f198c2217e7f5b058fa.res"]
 
 [params]
 

@@ -17,5 +17,4 @@ emission_energy_multiplier = 2.6
 emission_texture = ExtResource("2_tr1ug")
 normal_enabled = true
 normal_texture = ExtResource("5_05vk1")
-heightmap_enabled = true
 heightmap_texture = ExtResource("3_gshky")
