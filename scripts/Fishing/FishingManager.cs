@@ -16,4 +16,5 @@ public partial class FishingManager : Node3D
 	[Export] public Node3D FocusArea { get; set; }            // optional
 	[Export] public DialogueController Dialogue { get; set; } // optional
 	[Export] public CameraShake CameraShake { get; set; }     // optional
+	[Export] public Node3D WaterSurface { get; set; }         // optional: the visible sea; the fish swim on it
 }

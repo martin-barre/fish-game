@@ -17,10 +17,6 @@ public partial class Upgrade : Resource {
 
 	[ExportGroup("Visuals")]
 	[Export] public Texture2D LogoImage { get; set; }
-	[Export] public Texture2D LockedBackGround { get; set; }
-	[Export] public Color LockedColor { get; set; } = new Color(0.35f, 0.35f, 0.4f);
-	[Export] public Texture2D UnlockedBackGround { get; set; }
-	[Export] public Color UnlockedColor { get; set; } = new Color(0.3f, 0.85f, 0.55f);
 
 	public IEnumerable<Upgrade> GetRequirements() {
 		if (RequiredUpgrades == null) {
@@ -39,11 +35,14 @@ public enum BaseStat {
 	RigSpeedMult,
 	NumberOfFishPerThrow,
 	SellingMult,
-	FishSpeedMult,
+	FishSpeedMult, // reel speed: multiplies the cast time (lower = faster)
 	BonusAutoClick,
 	FishSpawnRate,
-	Net,
-	NONE
+	Net,           // catch radius around the hook
+	NONE,
+	// Appended after NONE: the enum is saved as an int in the upgrade resources
+	PondCapacity,
+	RespawnRate,
 }
 
 public enum Tier {
