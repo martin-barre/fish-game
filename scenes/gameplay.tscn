@@ -71,7 +71,7 @@ size = Vector3(2, 2, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_bucket"]
 size = Vector3(2, 2, 2)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_7yuvj"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_p5dy6"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memo_board"]
@@ -98,7 +98,7 @@ subpixel_positioning = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
 size = Vector3(0.95, 1.15, 0.12)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_3v6uj"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_o7tkd"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3v6uj"]
@@ -856,7 +856,7 @@ shape = SubResource("BoxShape3D_bucket")
 
 [node name="DuelGaugeScreen" parent="FishingManager" unique_id=1847263051 node_paths=PackedStringArray("Controller") instance=ExtResource("22_wexui")]
 transform = Transform3D(0.8848101, -0.037867744, -0.46441066, -0.07138062, 0.97391164, -0.21540877, 0.4604519, 0.22374585, 0.85902375, 0.27005735, -0.0070648436, -1.3600373)
-texture = SubResource("ViewportTexture_7yuvj")
+texture = SubResource("ViewportTexture_p5dy6")
 Controller = NodePath("../FishingController")
 
 [node name="Feedback" type="Node3D" parent="FishingManager" unique_id=1530224821]
@@ -966,7 +966,7 @@ shape = SubResource("BoxShape3D_t4x03")
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.6281288, -0.20822544, -0.7497308, 0.0028642798, 0.9641411, -0.2653747, 0.77810407, 0.16454205, 0.60620135, 0.8496214, 0.02657652, -1.099169)
-texture = SubResource("ViewportTexture_3v6uj")
+texture = SubResource("ViewportTexture_o7tkd")
 Player = NodePath("../CameraSystem")
 
 [node name="msh_machine-arm" parent="." unique_id=2019405170 instance=ExtResource("12_qixtg")]
