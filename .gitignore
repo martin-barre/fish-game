@@ -6,3 +6,4 @@ builds/
 
 # Rider
 .idea/
+addons/FmodGodot/bin/windows/x86_64/~libFmodGodot.editor.dll
