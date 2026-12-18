@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Fishing/Catches/FishVisual.cs" id="1_vis"]
+[ext_resource type="PackedScene" uid="uid://d0eyhephhvmal" path="res://_Art/mesh/msh_fish_03.glb" id="1_glb"]
+[ext_resource type="Material" uid="uid://374b6e7bknl6" path="res://_Art/texture/FishTexture/Fish03/Fish03commun/M_Fish03_commun.tres" id="2_mat"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_trigger"]
+radius = 0.51
+
+[node name="Fish03" type="Node3D"]
+script = ExtResource("1_vis")
+SwimAnimation = "anim_fish_03_idle"
+HookedAnimation = "anim_fish_03_drop"
+
+[node name="Model" parent="." instance=ExtResource("1_glb")]
+transform = Transform3D(-1.4, 0, 0, 0, 1.4, 0, 0, 0, -1.4, 0, 0, 0)
+
+[node name="msh_fish_03" parent="Model/rig_fish_03/Skeleton3D" index="0"]
+material_override = ExtResource("2_mat")
+
+[node name="Trigger" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.039, -0.404, 0.024)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Trigger"]
+shape = SubResource("SphereShape3D_trigger")

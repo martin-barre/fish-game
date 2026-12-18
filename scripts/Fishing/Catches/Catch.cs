@@ -31,7 +31,7 @@ public partial class Catch : RigidBody3D
 	// would only show its tail. Across it (along X), the camera sees its whole profile.
 	private void ApplyVisual()
 	{
-		Node3D visual = CatchVisual.Instantiate(Data);
+		FishVisual visual = CatchVisual.Instantiate(Data);
 		if (visual == null) return;
 
 		foreach (Node child in GetChildren())
@@ -39,6 +39,6 @@ public partial class Catch : RigidBody3D
 
 		visual.Rotation = new Vector3(0f, Mathf.Pi / 2f, 0f);
 		AddChild(visual);
-		CatchVisual.Play(visual, Data.HookedAnimation);
+		visual.PlayHooked();
 	}
 }

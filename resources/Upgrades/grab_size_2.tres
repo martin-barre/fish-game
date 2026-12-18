@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://dcfpo2n0yptpj"]
 
-[ext_resource type="Texture2D" uid="uid://jns1l4275bna" path="res://_Art/ui/icone upgrade filet.png" id="1_ac8kc"]
+[ext_resource type="Texture2D" uid="uid://ck4lltfyw7va" path="res://_Art/ui/icon_grab_size.png" id="1_ac8kc"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="2_wwlle"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="3_t7rwi"]
 

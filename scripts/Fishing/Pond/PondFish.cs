@@ -2,8 +2,8 @@ using Godot;
 
 namespace FishGame.Fishing;
 
-// One fish in the pond, drawn as a one-colour silhouette of its species model
-// (or a generic fish shape for species without a model).
+// One fish in the pond, drawn with its species model
+// (or the common fish model for species without one).
 // It only holds its state and look: the Pond moves it.
 public partial class PondFish : Node3D
 {
@@ -12,24 +12,29 @@ public partial class PondFish : Node3D
 	// Pond local XZ plane
 	public Vector2 PlanePosition { get; set; }
 	public Vector2 Velocity { get; set; }
+
+	// Hit size: the Trigger sphere of the model, centred on the fish origin (see UseModel)
+	public float Radius { get; private set; } = 0.3f;
 	public float WanderAngle { get; set; }
 	public Vector2 FleeDirection { get; private set; }
 	public float FleeTimeLeft { get; private set; }
 
-	private Node3D _tailPivot;
-	private Material _material;
-	private float _wigglePhase;
 	private bool _leaving;
 
-	public static PondFish Create(CatchData data, PondSettings settings, Material material)
+	public static PondFish Create(CatchData data, PondSettings settings)
 	{
 		PondFish fish = new() { Name = $"PondFish_{data.Name}", Data = data };
-		fish._material = material;
-		Node3D visual = CatchVisual.Instantiate(data);
+		FishVisual visual = CatchVisual.Instantiate(data) ?? FallbackVisual();
 		if (visual != null) fish.UseModel(visual);
-		else fish.BuildShadow(settings.ShadowSize * data.ShadowScale);
+		else GD.PushWarning($"{fish.Name}: no model and no fallback model");
 		return fish;
 	}
+
+	// Species without a model swim in the pond as the common fish
+	private const string FallbackVisualPath = "res://prefabs/Assets/p_fish_01_common.tscn";
+
+	private static FishVisual FallbackVisual() =>
+		ResourceLoader.Load<PackedScene>(FallbackVisualPath)?.Instantiate() as FishVisual;
 
 	public void Appear(float duration)
 	{
@@ -55,45 +60,15 @@ public partial class PondFish : Node3D
 
 	public void TickFlee(float delta) => FleeTimeLeft = Mathf.Max(FleeTimeLeft - delta, 0f);
 
-	// Generic silhouette only: the tail wags faster when the fish swims faster (models play their own animation)
-	public void Animate(float delta, float speedRatio)
+	// The fish origin sits SwimDepth under the surface: the model is turned flat and moved so the centre of
+	// its Trigger sphere is on the origin, half a radius lower so the back stays just under the water
+	private void UseModel(FishVisual visual)
 	{
-		if (_tailPivot == null) return;
-		_wigglePhase += delta * Mathf.Lerp(4f, 16f, Mathf.Clamp(speedRatio, 0f, 1f));
-		_tailPivot.Rotation = new Vector3(0f, Mathf.Sin(_wigglePhase) * 0.45f, 0f);
-	}
-
-	private void UseModel(Node3D visual)
-	{
-		// Textured species keep their real look in the water; the others stay silhouettes
-		if (Data.VisualMaterial == null) CatchVisual.OverrideMaterial(visual, _material);
+		visual.RotationDegrees = visual.SwimRotationDegrees;
+		Radius = visual.TriggerRadius;
+		Vector3 center = visual.Trigger == null ? Vector3.Zero : visual.Basis * visual.Trigger.Position;
+		visual.Position = new Vector3(-center.X, -center.Y - Radius * 0.5f, -center.Z);
 		AddChild(visual);
-		CatchVisual.Play(visual, Data.PondAnimation);
-	}
-
-	private void BuildShadow(Vector3 size)
-	{
-		// Flattened ellipsoid body + a small flat tail: reads as a fish from above. Forward is -Z.
-		MeshInstance3D body = new()
-		{
-			Mesh = new SphereMesh { Radius = 0.5f, Height = 1f, RadialSegments = 16, Rings = 6 },
-			Scale = size,
-			MaterialOverride = _material,
-			CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
-		};
-		AddChild(body);
-
-		// The wag rotates the pivot around Y, so the mesh keeps its lay-flat rotation
-		_tailPivot = new Node3D { Position = new Vector3(0f, 0f, size.Z * 0.4f) };
-		AddChild(_tailPivot);
-		MeshInstance3D tail = new()
-		{
-			Mesh = new PrismMesh { Size = new Vector3(size.X * 1.1f, size.Z * 0.35f, size.Y) },
-			Rotation = new Vector3(-Mathf.Pi / 2f, 0f, 0f), // prism tip (+Y) turned towards the body (-Z)
-			Position = new Vector3(0f, 0f, size.Z * 0.17f),
-			MaterialOverride = _material,
-			CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
-		};
-		_tailPivot.AddChild(tail);
+		visual.PlaySwim();
 	}
 }

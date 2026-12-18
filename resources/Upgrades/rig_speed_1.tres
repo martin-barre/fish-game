@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://b55uc80x3w2bi"]
 
-[ext_resource type="Texture2D" uid="uid://b4wmieu3m2tqv" path="res://_Art/ui/icone_vitesse_grue.png" id="1_hmfqu"]
+[ext_resource type="Texture2D" uid="uid://b4wmieu3m2tqv" path="res://_Art/ui/icon_rig_speed.png" id="1_tqw1l"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
 
@@ -15,4 +15,4 @@ Name = "Rig Speed 1"
 Description = "Increases lateral crane speed."
 Stat = SubResource("Resource_stat")
 Value = 1.2
-LogoImage = ExtResource("1_hmfqu")
+LogoImage = ExtResource("1_tqw1l")
