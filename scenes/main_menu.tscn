@@ -121,24 +121,43 @@ subpixel_positioning = 0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_plain"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tcusk"]
+shader = ExtResource("14_title_shake")
+shader_parameter/float_speed = 0.0
+shader_parameter/float_amplitude = 0.0
+shader_parameter/shake_speed = 3.3
+shader_parameter/shake_amplitude = 3.3
+
+[sub_resource type="SystemFont" id="SystemFont_4puye"]
+font_names = PackedStringArray("Courier New", "Consolas", "Monospace")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q13xq"]
+shader = ExtResource("14_title_shake")
+shader_parameter/float_speed = 1.6
+shader_parameter/float_amplitude = 1.5
+shader_parameter/shake_speed = 18.0
+shader_parameter/shake_amplitude = 0.7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u43bj"]
+content_margin_top = 18.0
+content_margin_bottom = 18.0
 bg_color = Color(0.1, 0.11, 0.09, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
 border_color = Color(0.5, 0.48, 0.4, 0.9)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvjdd"]
+content_margin_top = 18.0
+content_margin_bottom = 18.0
 bg_color = Color(0.75, 0.22, 0.18, 0.95)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_hi"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yxnar"]
+content_margin_top = 18.0
+content_margin_bottom = 18.0
 bg_color = Color(0.92, 0.28, 0.22, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7b55j"]
@@ -258,7 +277,7 @@ CreditsButton = NodePath("MenuUI/MainScreen/MenuColumn/CreditsButton")
 BackCreditsButton = NodePath("MenuUI/CreditsScreen/CreditsColumn/BackCreditsButton")
 QuitButton = NodePath("MenuUI/MainScreen/MenuColumn/QuitButton")
 VolumeSlider = NodePath("MenuUI/SoundScreen/SoundColumn/VolumeRow/VolumeSlider")
-VolumeLabel = NodePath("MenuUI/SoundScreen/SoundColumn/VolumeRow/VolumeLabel2")
+VolumeLabel = NodePath("MenuUI/SoundScreen/SoundColumn/VolumeRow/VolumeCountLabel")
 TransitionPlayer = NodePath("MenuUI/TransitionPlayer")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2105745392]
@@ -383,7 +402,6 @@ flat = true
 alignment = 0
 
 [node name="SoundScreen" type="Control" parent="MenuUI" unique_id=1002811670]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -423,35 +441,37 @@ theme_override_fonts/font = SubResource("SystemFont_hstxw")
 theme_override_font_sizes/font_size = 46
 text = "ADJUST SOUND"
 
-[node name="VolumeRow" type="HBoxContainer" parent="MenuUI/SoundScreen/SoundColumn" unique_id=1002811663]
+[node name="VolumeRow" type="HBoxContainer" parent="MenuUI/SoundScreen/SoundColumn" unique_id=1282343397]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="VolumeLabel" type="Label" parent="MenuUI/SoundScreen/SoundColumn/VolumeRow" unique_id=1002811661]
+[node name="VolumeLabel" type="Label" parent="MenuUI/SoundScreen/SoundColumn/VolumeRow" unique_id=817997267]
+material = SubResource("ShaderMaterial_tcusk")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 0.95)
 theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = SubResource("SystemFont_horror")
-theme_override_font_sizes/font_size = 34
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_4puye")
+theme_override_font_sizes/font_size = 38
 text = "Sound :"
 
-[node name="VolumeSlider" type="HSlider" parent="MenuUI/SoundScreen/SoundColumn/VolumeRow" unique_id=1002811662]
+[node name="VolumeSlider" type="HSlider" parent="MenuUI/SoundScreen/SoundColumn/VolumeRow" unique_id=1231648953]
+material = SubResource("ShaderMaterial_q13xq")
 custom_minimum_size = Vector2(260, 44)
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_hi")
+theme_override_styles/slider = SubResource("StyleBoxFlat_u43bj")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_jvjdd")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_yxnar")
 step = 5.0
 
-[node name="VolumeLabel2" type="Label" parent="MenuUI/SoundScreen/SoundColumn/VolumeRow" unique_id=740035080]
+[node name="VolumeCountLabel" type="Label" parent="MenuUI/SoundScreen/SoundColumn/VolumeRow" unique_id=1225096328]
+material = SubResource("ShaderMaterial_tcusk")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 0.95)
 theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = SubResource("SystemFont_horror")
-theme_override_font_sizes/font_size = 34
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_4puye")
+theme_override_font_sizes/font_size = 38
 text = "0%"
 
 [node name="ConfirmSoundButton" type="Button" parent="MenuUI/SoundScreen/SoundColumn" unique_id=1002811674]
@@ -531,6 +551,7 @@ flat = true
 alignment = 0
 
 [node name="FadeOverlay" type="ColorRect" parent="MenuUI" unique_id=2143234393]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
