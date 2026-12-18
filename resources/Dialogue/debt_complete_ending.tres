@@ -25,6 +25,7 @@ CameraShake = 0.035
 script = ExtResource("1_dline")
 Text = "[shake rate=20 level=8][color=#c23326]your real shift starts now.[/color][/shake]"
 TriggerKnock = true
+TriggerEndGame = true
 metadata/_custom_type_script = "uid://bc3006fgv1oin"
 
 [resource]

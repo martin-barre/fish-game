@@ -1,6 +1,5 @@
 using Godot;
 using System;
-using FmodGodot;
 
 [GlobalClass]
 public partial class Player : Node
@@ -10,10 +9,6 @@ public partial class Player : Node
 	[Export] private float m_roomFOV;
 	[Export] private float m_cockpitFOV;
 	[Export] private Shop m_shop;
-    [Export] private FmodEventEmitter3D m_ambianceEmitter;
-    [Export] private CollisionShape3D m_ShopZone;
-    [Export] private CollisionShape3D m_FishZone;
-    //[Export] private Area3D m_DoorZone;
 
 	public PlayerStats Stats { get; } = new();
 
@@ -34,7 +29,6 @@ public partial class Player : Node
 		BindEvents();
 		m_cameraHolder.Init();
 		m_shop?.Init(Stats);
-        m_ambianceEmitter?.Start();
 	}
 
 	public override void _ExitTree()
@@ -62,19 +56,6 @@ public partial class Player : Node
 	// The FOV follows the actual view: a click that hits nothing changes nothing
 	private void OnFocusChanged(bool focused)
 	{
-        GD.Print("SJGDJKGJHKK");
-        if (focused) {
-            if (IsFocusedOn(m_FishZone)) {
-                GD.Print("CACA");
-                MyFmodEventEmitter3D.SetParameter(m_ambianceEmitter, "Ambiant", 1);
-            } else if (IsFocusedOn(m_ShopZone)) {
-                MyFmodEventEmitter3D.SetParameter(m_ambianceEmitter, "Ambiant", 2);
-                GD.Print("aaaaaaaaAA");
-            }
-        }
-        else {
-            MyFmodEventEmitter3D.SetParameter(m_ambianceEmitter, "Ambiant", 0);
-        }
 		m_cameraHolder.ChangeFOV(focused ? m_roomFOV : m_cockpitFOV);
 	}
 }

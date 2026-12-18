@@ -6,7 +6,6 @@ namespace FishGame.Menu;
 // Gère l'écran son initial, les boutons et le volume du menu principal
 public partial class MainMenu : Node
 {
-
 	[Export] private FmodEventEmitter3D m_uiClick;
 	[Export] public PackedScene GameScene { get; set; }
 	[Export] public AudioStream TestSound { get; set; }
@@ -82,7 +81,7 @@ public partial class MainMenu : Node
 	private void UpdateVolume(double value, bool playTest)
 	{
 		GameAudio.SetVolume((float)value / 100f);
-		if (VolumeLabel != null) VolumeLabel.Text = $"Sound : {(int)value}%";
+		if (VolumeLabel != null) VolumeLabel.Text = $"{(int)value}%";
 		if (playTest) GameAudio.PlayTestSound(this, TestSound);
 	}
 

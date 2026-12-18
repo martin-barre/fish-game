@@ -10,14 +10,14 @@ config_version=5
 
 [application]
 
-config/name="fish-game"
-run/main_scene="uid://dpepwd1glk6rm"
+config/name="Bukvrak"
+config/version="1.0.0"
+run/main_scene="uid://5ssayfhyl1e3"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
-window/size/mode=3
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 

@@ -14,5 +14,5 @@ public partial class MyFmodEventEmitter3D : FmodEventEmitter3D
 
 	public static void SetParameter(FmodEventEmitter3D emitter, string parameter, float value) {
 		emitter.Set($"parameters/{parameter}", value);
-    }
+	}
 }

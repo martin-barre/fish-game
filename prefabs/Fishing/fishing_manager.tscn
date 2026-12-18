@@ -124,28 +124,28 @@ Pond = NodePath("../../Pond")
 event = Vector4i(68215675, 1313420349, -1752214640, 870533791)
 one_shot = false
 preload_sample_data = true
-parameters/Slider_Idle = nan
+parameters/Slider_Idle = 0.0
 script = ExtResource("9_emitter")
 
 [node name="ReelEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=1848196737]
 event = Vector4i(-1628125042, 1074022350, 629438620, 1543139857)
 one_shot = false
 preload_sample_data = true
-parameters/Lever_Idle = nan
+parameters/Lever_Idle = 0.0
 script = ExtResource("9_emitter")
 
 [node name="RotateEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=1381041274]
 event = Vector4i(68215675, 1313420349, -1752214640, 870533791)
 one_shot = false
 preload_sample_data = true
-parameters/Slider_Idle = nan
+parameters/Slider_Idle = 0.0
 script = ExtResource("9_emitter")
 
 [node name="DuelEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=1084824911]
 event = Vector4i(1090786496, 1241540201, -414938736, 1008769990)
 one_shot = false
 preload_sample_data = true
-parameters/Fighting = nan
+parameters/Fighting = 0.0
 script = ExtResource("9_emitter")
 
 [node name="HookSplashEmitter" type="FmodEventEmitter3D" parent="Feedback/Sounds" unique_id=213504701]

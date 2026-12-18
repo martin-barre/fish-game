@@ -24,6 +24,7 @@ public partial class CameraHolder : Node3D
 	private Node3D m_pendingTarget; // focused once the zoom ends
 
 	public Node3D FocusedTarget { get; private set; }
+	public Node3D PendingTarget => m_pendingTarget;
 	public bool IsTransitioning => m_transitionTween != null && m_transitionTween.IsRunning();
 
 	// true = zoomed on a target, false = back in the cockpit

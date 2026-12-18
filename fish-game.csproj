@@ -5,4 +5,7 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>FishGame</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Content Include="scripts\Player\FocusAmbiance.cs.uid" />
+  </ItemGroup>
 </Project>

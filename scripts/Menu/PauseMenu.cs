@@ -65,7 +65,7 @@ public partial class PauseMenu : CanvasLayer
 	private void UpdateVolume(double value, bool playTest)
 	{
 		GameAudio.SetVolume((float)value / 100f);
-		if (VolumeLabel != null) VolumeLabel.Text = $"Sound : {(int)value}%";
+		if (VolumeLabel != null) VolumeLabel.Text = $"{(int)value}%";
 		if (playTest) GameAudio.PlayTestSound(this, TestSound);
 	}
 

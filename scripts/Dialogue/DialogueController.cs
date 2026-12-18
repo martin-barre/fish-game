@@ -21,10 +21,12 @@ public partial class DialogueController : Node
 	[Export] public Timer ClickTimer { get; set; }
 	[Export] public Timer CooldownTimer { get; set; }
 	[Export] public Timer ExitTimer { get; set; }
+	[Export(PropertyHint.File, "*.tscn")] public string EndGameScenePath { get; set; }
 
 	private DialogueSequence _queued;
 	private DialogueSequence _active;
 	private int _lineIndex;
+	private bool _endGamePending;
 	private float _remindTimer;
 	private Array<InputEvent> _savedRightClick;
 
@@ -127,6 +129,7 @@ public partial class DialogueController : Node
 		if (line.TriggerKnock) Door.PlayKnock();
 		if (line.TriggerKnock || line.CameraShake > 0f) CameraShakePlayer.Play("camera_shake");
 		if (line.TriggerAlarm) Door.PlayAlarm();
+		if (line.TriggerEndGame) _endGamePending = true;
 		LineChanged?.Invoke(index);
 	}
 
@@ -140,6 +143,14 @@ public partial class DialogueController : Node
 		CooldownTimer.Start();
 		ExitTimer.Start();
 		DialogueFinished?.Invoke();
+
+		if (_endGamePending)
+		{
+			_endGamePending = false;
+			ExitTimer.Stop();
+			if (!string.IsNullOrEmpty(EndGameScenePath))
+				GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, EndGameScenePath);
+		}
 	}
 
 	public void LockRightClick()

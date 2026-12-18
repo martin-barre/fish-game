@@ -31,9 +31,16 @@
 [ext_resource type="PackedScene" uid="uid://ceybyt0kex1ct" path="res://scenes/pause_menu.tscn" id="48_pause_menu"]
 [ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="59_dwp7m"]
 [ext_resource type="PackedScene" uid="uid://1aoa4a20dfm4" path="res://scenes/room_polished.tscn" id="99_roompolished"]
+[ext_resource type="Script" uid="uid://cwxv24e7mtw3x" path="res://scripts/Player/FocusAmbiance.cs" id="100_focusamb"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6hmdl"]
 data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
+size = Vector3(0.95, 1.15, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_37dvx"]
+size = Vector3(1.6, 2.2, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memo_board"]
 albedo_color = Color(0.11, 0.1, 0.09, 1)
@@ -56,13 +63,10 @@ font_names = PackedStringArray("Courier New")
 font_weight = 950
 subpixel_positioning = 0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
-size = Vector3(0.95, 1.15, 0.12)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_rqnht"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_srvxn"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_srvxn"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_sqtar"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4bo10"]
@@ -140,9 +144,6 @@ _data = {
 &"hatch_open": SubResource("Animation_hatch_open"),
 &"knock": SubResource("Animation_knock")
 }
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_37dvx"]
-size = Vector3(1.6, 2.2, 0.1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vrqbj"]
 shader = ExtResource("4_bhmdk")
@@ -467,18 +468,35 @@ preload_sample_data = true
 [node name="InputManager" type="Node" parent="." unique_id=1231753534]
 script = ExtResource("5_s5y6v")
 
+[node name="FocusAmbiance" type="Node" parent="." unique_id=1456406910 node_paths=PackedStringArray("_cameraHolder", "_emitter", "_zones")]
+script = ExtResource("100_focusamb")
+_cameraHolder = NodePath("../CameraSystem/CameraHolder")
+_emitter = NodePath("../Sfx_Ambiance")
+_zones = [NodePath("../FishZone"), NodePath("../ShopZone"), NodePath("../MemoArea"), NodePath("../DoorZone")]
+_values = PackedFloat32Array(1, 2, 2, 3)
+metadata/_custom_type_script = "uid://cwxv24e7mtw3x"
+
+[node name="Sfx_Ambiance" type="FmodEventEmitter3D" parent="." unique_id=1456406909]
+event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
+one_shot = false
+preload_sample_data = true
+parameters/Ambiant = 0.0
+script = ExtResource("20_7yuvj")
+metadata/_custom_type_script = "uid://cgfwudovb3u70"
+
 [node name="RoomPolished" parent="." unique_id=916301027 instance=ExtResource("99_roompolished")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001026392, -0.0010093898, -0.00022369623)
 
-[node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("m_inputManager", "m_shop", "m_ambianceEmitter") instance=ExtResource("1_ctvyo")]
+[node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("m_inputManager", "m_shop") instance=ExtResource("1_ctvyo")]
 m_inputManager = NodePath("../InputManager")
 m_shop = NodePath("../ShopZone/Shop")
-m_ambianceEmitter = NodePath("../Ambiance")
 
-[node name="Ambiance" type="FmodEventEmitter3D" parent="." unique_id=320977755]
-one_shot = false
-preload_sample_data = true
-script = ExtResource("20_7yuvj")
+[node name="FishZone" type="Area3D" parent="." unique_id=22244694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15846351)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishZone" unique_id=511821696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9115548e-08, 0, -0.88958156)
+shape = SubResource("ConcavePolygonShape3D_6hmdl")
 
 [node name="ShopZone" type="Area3D" parent="." unique_id=1657605486]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.16052333, 0, 0.023343503)
@@ -490,24 +508,30 @@ shape = SubResource("ConcavePolygonShape3D_6hmdl")
 [node name="Shop" parent="ShopZone" unique_id=42448130 node_paths=PackedStringArray("m_interactionRay", "m_buysuccess", "m_buyfail") instance=ExtResource("3_br5go")]
 transform = Transform3D(-0.60289925, 0, -4.4760128e-07, 0, 0.67499626, 0, 1.0541425e-07, 0, -2.559981, -0.011367917, -0.020587713, 1.1455307)
 m_interactionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
-m_buysuccess = NodePath("UpgradeSuccess")
-m_buyfail = NodePath("UpgradeFail")
-m_debugStartMoney = 999999999
+m_buysuccess = NodePath("Sfx_UpgradeSuccess")
+m_buyfail = NodePath("Sfx_UpgradeFail")
 
-[node name="UpgradeSuccess" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1982110663]
+[node name="Sfx_UpgradeSuccess" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1982110663]
 event = Vector4i(638537952, 1327535987, 2012594355, 838367595)
 script = ExtResource("20_7yuvj")
+AutoPlay = false
 
-[node name="UpgradeFail" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1862049642]
+[node name="Sfx_UpgradeFail" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1862049642]
 event = Vector4i(-396849471, 1317391273, -545736013, -2012481159)
 script = ExtResource("20_7yuvj")
+AutoPlay = false
 
-[node name="FishZone" type="Area3D" parent="." unique_id=22244694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15846351)
+[node name="MemoArea" type="Area3D" parent="." unique_id=1327149186]
+transform = Transform3D(0.0044518486, 0.00011232286, -0.99999017, -0.024997402, 0.9996876, 6.301798e-11, 0.9996778, 0.024997242, 0.004453227, 1.909338, 0.6684185, 0.30108994)
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="FishZone" unique_id=511821696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9115548e-08, 0, -0.88958156)
-shape = SubResource("ConcavePolygonShape3D_6hmdl")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MemoArea" unique_id=37425895]
+shape = SubResource("BoxShape3D_t4x03")
+
+[node name="DoorZone" type="Area3D" parent="." unique_id=667166965]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.021159992, -0.19044, 3.52)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorZone" unique_id=1364257753]
+shape = SubResource("BoxShape3D_37dvx")
 
 [node name="ChairPivot" type="Node3D" parent="." unique_id=1733910421 node_paths=PackedStringArray("Head")]
 script = ExtResource("40_chair")
@@ -559,33 +583,30 @@ font_size = 24
 outline_size = 0
 line_spacing = 10.0
 
-[node name="InteractArea" type="Area3D" parent="ControlsMemo" unique_id=1327149186]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ControlsMemo/InteractArea" unique_id=37425895]
-shape = SubResource("BoxShape3D_t4x03")
-
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.9319526, 0.11266755, -0.7040329)
-texture = SubResource("ViewportTexture_rqnht")
+texture = SubResource("ViewportTexture_srvxn")
 Player = NodePath("../CameraSystem")
 
 [node name="DebtScreen" parent="." unique_id=1516465642 node_paths=PackedStringArray("Player") instance=ExtResource("9_debt")]
 transform = Transform3D(0.058671694, 0.3976057, -0.9156787, 0.04346045, 0.91537154, 0.40025726, 0.99733084, -0.06327958, 0.03642628, 1.3645918, -0.27575803, 0.17582273)
-texture = SubResource("ViewportTexture_srvxn")
+texture = SubResource("ViewportTexture_sqtar")
 Player = NodePath("../CameraSystem")
 StartingDebt = 1000000000
 
-[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer", "KnockFmodEmitter", "AlarmFmodEmitter")]
+[node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer", "OpenEmitter", "CloseEmitter", "KnockEmitter", "AlarmEmitter")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
 script = ExtResource("13_mesn4")
-InteractionArea = NodePath("InteractionArea")
+InteractionArea = NodePath("../DoorZone")
 Eyes = NodePath("../RoomPolished/Level/Eyes_Plane")
 AlarmLight = NodePath("Alarm/AlarmLight")
 AlarmPlayer = NodePath("AlarmPlayer")
 HatchPlayer = NodePath("HatchPlayer")
 KnockPlayer = NodePath("KnockPlayer")
-KnockFmodEmitter = NodePath("DoorKnock")
-AlarmFmodEmitter = NodePath("DoorAlarm")
+OpenEmitter = NodePath("Sfx_DoorOpen")
+CloseEmitter = NodePath("Sfx_DoorClose")
+KnockEmitter = NodePath("Sfx_Knock")
+AlarmEmitter = NodePath("Sfx_Alarm")
 
 [node name="HatchShutter" type="Node3D" parent="DoorDialogueRig" unique_id=702422025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
@@ -619,28 +640,30 @@ libraries/ = SubResource("AnimationLibrary_s1tv7")
 [node name="KnockPlayer" type="AnimationPlayer" parent="DoorDialogueRig" unique_id=885709991]
 libraries/ = SubResource("AnimationLibrary_s1tv7")
 
-[node name="InteractionArea" type="Area3D" parent="DoorDialogueRig" unique_id=667166965]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0.08)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorDialogueRig/InteractionArea" unique_id=1364257753]
-shape = SubResource("BoxShape3D_37dvx")
-
-[node name="DoorOpen" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=389817021]
+[node name="Sfx_DoorOpen" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1960185192]
 event = Vector4i(-1193204436, 1134677978, -206077017, 991049467)
+preload_sample_data = true
 script = ExtResource("20_7yuvj")
+AutoPlay = false
 
-[node name="DoorClose" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=192417792]
+[node name="Sfx_DoorClose" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=193546234]
 event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
+preload_sample_data = true
 script = ExtResource("20_7yuvj")
+AutoPlay = false
 
-[node name="DoorKnock" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=192417793]
-event = Vector4i(1914278192, 1240615323, 1417191839, -1626712698)
+[node name="Sfx_Knock" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1264736464]
+event = Vector4i(-759328885, 1208378965, 828783793, 1564768593)
+preload_sample_data = true
 script = ExtResource("20_7yuvj")
+AutoPlay = false
 
-[node name="DoorAlarm" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=192417794]
+[node name="Sfx_Alarm" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=333638501]
 event = Vector4i(251611083, 1240942013, 1415911321, -409749460)
 one_shot = false
+preload_sample_data = true
 script = ExtResource("20_7yuvj")
+AutoPlay = false
 
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
 layer = 2
@@ -696,6 +719,7 @@ CameraShakePlayer = NodePath("CameraShakePlayer")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")
 ExitTimer = NodePath("ExitTimer")
+EndGameScenePath = "uid://dh51eo56yivuf"
 
 [node name="CameraShakePlayer" type="AnimationPlayer" parent="DialogueUI/DialogueController" unique_id=737391950]
 libraries/ = SubResource("AnimationLibrary_81iov")
@@ -716,6 +740,7 @@ one_shot = true
 script = ExtResource("35_narrative")
 Player = NodePath("../../CameraSystem")
 FishingController = NodePath("../../FishingManager/FishingController")
+DebtGoal = 300000
 
 [node name="OnboardingController" type="Node" parent="DialogueUI" unique_id=1746542155 node_paths=PackedStringArray("DialogueController", "CameraHolder", "InteractionRay", "InputManager", "CameraAnimPlayer", "PrepareTimer", "ZoomTimer")]
 script = ExtResource("19_vrqbj")
