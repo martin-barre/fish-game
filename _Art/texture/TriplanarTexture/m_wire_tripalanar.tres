@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://nrl7rw0yfc0a"]
+
+[ext_resource type="Texture2D" uid="uid://cfk26uealddj5" path="res://_Art/texture/TriplanarTexture/tex_wire_triplanar.png" id="1_3yxuj"]
+
+[resource]
+albedo_texture = ExtResource("1_3yxuj")
+uv1_triplanar = true
+uv1_world_triplanar = true

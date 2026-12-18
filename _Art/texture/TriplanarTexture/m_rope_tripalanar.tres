@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://csmm8062se83r"]
+
+[ext_resource type="Texture2D" uid="uid://d1vj5tfb1gigp" path="res://_Art/texture/TriplanarTexture/tex_rope_triplanar.png" id="1_ihlbj"]
+
+[resource]
+albedo_texture = ExtResource("1_ihlbj")
+uv1_triplanar = true
+uv1_world_triplanar = true

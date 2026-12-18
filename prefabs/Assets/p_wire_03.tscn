@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://brbdtvjsn6yqe"]
+
+[ext_resource type="PackedScene" uid="uid://c7hnwbskfhyjy" path="res://_Art/mesh/props/msh_wire_03.fbx" id="1_7iqdw"]
+[ext_resource type="Material" uid="uid://nrl7rw0yfc0a" path="res://_Art/texture/TriplanarTexture/m_wire_tripalanar.tres" id="2_8n7li"]
+
+[node name="msh_wire_03" unique_id=2023397642 instance=ExtResource("1_7iqdw")]
+
+[node name="msh_wire_03" parent="." index="0" unique_id=995461145]
+material_override = ExtResource("2_8n7li")

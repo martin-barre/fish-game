@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bm75q6xu56g1r"]
+
+[ext_resource type="PackedScene" uid="uid://b4evqbak34k0f" path="res://_Art/mesh/corals/msh_coral_07.fbx" id="1_3l20u"]
+[ext_resource type="Material" uid="uid://d1cim3nn0bg35" path="res://_Art/texture/Corals/M_Corals.tres" id="2_8h5iw"]
+
+[node name="msh_coral_07" unique_id=836847959 instance=ExtResource("1_3l20u")]
+
+[node name="msh_coral_07" parent="." index="0" unique_id=503902569]
+material_override = ExtResource("2_8h5iw")
