@@ -237,9 +237,12 @@ fog_enabled = true
 fog_light_color = Color(0.38431373, 0.5058824, 0.69803923, 1)
 fog_light_energy = 0.02
 fog_density = 0.1
-volumetric_fog_emission_energy = 0.0
+volumetric_fog_density = 0.0026
+volumetric_fog_albedo = Color(0.5679205, 0.16320488, 6.256998e-07, 1)
+volumetric_fog_emission = Color(1, 0.4221336, 0.35343465, 1)
+volumetric_fog_emission_energy = 0.4
 volumetric_fog_gi_inject = 0.47
-volumetric_fog_length = 17.45
+volumetric_fog_length = 20.8
 volumetric_fog_sky_affect = 0.217
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p5dy6"]
@@ -807,7 +810,7 @@ CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
 WaterSurface = NodePath("../PostProcessLayer/Ambiance_Process/Sea")
 
 [node name="ControlsMemo" type="Node3D" parent="." unique_id=970269757]
-transform = Transform3D(0.0044518486, 0.00011232286, -0.99999017, -0.024997402, 0.9996876, 6.301798e-11, 0.9996778, 0.024997242, 0.004453227, 2.0045736, 0.6684185, 0.30108994)
+transform = Transform3D(0.0044518486, 0.00011232286, -0.99999017, -0.024997402, 0.9996876, 6.301798e-11, 0.9996778, 0.024997242, 0.004453227, 1.9109833, 0.8097466, 0.23847234)
 
 [node name="BackingMesh" type="MeshInstance3D" parent="ControlsMemo" unique_id=285379795]
 mesh = SubResource("BoxMesh_mesn4")
@@ -969,6 +972,7 @@ mesh = SubResource("PlaneMesh_3v6uj")
 environment = SubResource("Environment_rqnht")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="PostProcessLayer" unique_id=1869786606]
+visible = false
 material = SubResource("ShaderMaterial_p5dy6")
 mesh = SubResource("QuadMesh_o7tkd")
 
@@ -1300,14 +1304,11 @@ transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07,
 [node name="msh_pipe-tiny7" parent="Level/Pipes" unique_id=1307023329 instance=ExtResource("11_s1tv7")]
 transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, 1.5609548, 1.6859099, -1.1490068)
 
-[node name="msh_pipe-tiny20" parent="Level/Pipes" unique_id=2119427110 instance=ExtResource("11_s1tv7")]
-transform = Transform3D(-2.6645353e-15, -1.7881393e-07, 3.6037636, 3.911147, 1.1920928e-07, -1.4348726e-15, 5.9604623e-08, 3.8696227, -1.1920929e-07, 1.8859742, -1.66324, -1.0759687)
-
 [node name="msh_pipe-tiny21" parent="Level/Pipes" unique_id=1591054399 instance=ExtResource("11_s1tv7")]
-transform = Transform3D(-2.6645353e-15, -1.7881393e-07, 3.6037636, 3.911147, 1.1920928e-07, -1.4348726e-15, 5.9604623e-08, 3.8696227, -1.1920929e-07, 1.885974, -1.66324, -0.30204418)
+transform = Transform3D(-2.6645353e-15, -1.7881393e-07, 3.6037636, 3.911147, 1.1920928e-07, -1.4348726e-15, 5.9604623e-08, 3.8696227, -1.1920929e-07, 1.9557433, -1.6632403, -0.9303409)
 
 [node name="msh_pipe-tiny22" parent="Level/Pipes" unique_id=218499201 instance=ExtResource("11_s1tv7")]
-transform = Transform3D(-2.6645353e-15, -1.7881393e-07, 3.6037636, 3.911147, 1.1920928e-07, -1.4348726e-15, 5.9604623e-08, 3.8696227, -1.1920929e-07, 1.885974, -1.6632402, 0.47188058)
+transform = Transform3D(-2.6645353e-15, -1.7881393e-07, 3.6037636, 3.911147, 1.1920928e-07, -1.4348726e-15, 5.9604623e-08, 3.8696227, -1.1920929e-07, 1.9557432, -1.6632402, 0.23054591)
 
 [node name="msh_pipe-tiny8" parent="Level/Pipes" unique_id=1084474048 instance=ExtResource("11_s1tv7")]
 transform = Transform3D(-5.9604645e-08, -3.8696237, 0, 3.9111476, 1.1920929e-07, 0, 0, 0, 3.603764, -0.76081926, 1.6859099, -1.1490068)
