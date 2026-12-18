@@ -14,17 +14,22 @@
 [ext_resource type="PackedScene" uid="uid://c5el2prcx5gpw" path="res://_Art/mesh/corals/msh_coral_06.fbx" id="12_coral6"]
 [ext_resource type="PackedScene" uid="uid://bygctvr7bctbu" path="res://_Art/mesh/corals/msh_coral_08.fbx" id="13_coral8"]
 [ext_resource type="PackedScene" uid="uid://dvojcrm7yb7e7" path="res://_Art/mesh/msh_chair.fbx" id="13_rcqid"]
+[ext_resource type="PackedScene" uid="uid://bm75q6xu56g1r" path="res://prefabs/Assets/p_coral_07.tscn" id="14_jvjdd"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="14_title_shake"]
 [ext_resource type="AudioStream" uid="uid://boe1yqmhe6hc0" path="res://banks/Desktop/Lever_Bottomv2.wav" id="15_test_sound"]
+[ext_resource type="PackedScene" uid="uid://dgwdv05gvdc5y" path="res://prefabs/Assets/p_coral_05.tscn" id="16_yxnar"]
+[ext_resource type="PackedScene" uid="uid://by2mjtbgh26id" path="res://prefabs/Assets/p_coral_04.tscn" id="17_eku7s"]
 [ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="17_j7ex8"]
 [ext_resource type="PackedScene" uid="uid://cl00nfobt2r04" path="res://prefabs/Assets/p_machine_hook.tscn" id="18_4puye"]
 [ext_resource type="PackedScene" uid="uid://bki1laid858up" path="res://prefabs/Assets/p_bucket.tscn" id="18_xyero"]
+[ext_resource type="PackedScene" uid="uid://b867o4nhnudej" path="res://prefabs/Assets/p_coral_08.tscn" id="18_yxnar"]
 [ext_resource type="PackedScene" uid="uid://dxsmh37ucordc" path="res://prefabs/Assets/p_machine_rotor.tscn" id="19_q13xq"]
 [ext_resource type="PackedScene" uid="uid://bntdymxwvuakj" path="res://prefabs/Assets/p_door.tscn" id="19_tcusk"]
 [ext_resource type="PackedScene" uid="uid://cl65px6ouutf5" path="res://prefabs/Assets/p_roof.tscn" id="20_4puye"]
 [ext_resource type="PackedScene" uid="uid://bg0jhmw5quwju" path="res://prefabs/Assets/p_floor.tscn" id="21_q13xq"]
 [ext_resource type="PackedScene" uid="uid://cahs6fdu7wfeo" path="res://prefabs/Assets/p_wall_thin.tscn" id="22_u43bj"]
 [ext_resource type="PackedScene" uid="uid://csx28uuxgwmn1" path="res://prefabs/Assets/p_wall_up.tscn" id="23_jvjdd"]
+[ext_resource type="Material" uid="uid://csmm8062se83r" path="res://_Art/texture/TriplanarTexture/m_rope_tripalanar.tres" id="24_eku7s"]
 [ext_resource type="PackedScene" uid="uid://bhl06hjyal13m" path="res://prefabs/Assets/p_wall_down.tscn" id="24_yxnar"]
 [ext_resource type="PackedScene" uid="uid://da5uvy2qn1ckb" path="res://prefabs/Assets/p_wall.tscn" id="25_eku7s"]
 [ext_resource type="PackedScene" uid="uid://bfok1m041pp4d" path="res://prefabs/Assets/p_air_duct.tscn" id="26_c6nra"]
@@ -37,6 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://cq4v38f6ka4tj" path="res://prefabs/Assets/p_button_01.tscn" id="33_68b7m"]
 [ext_resource type="PackedScene" uid="uid://dwlawggikbxrn" path="res://prefabs/Assets/p_joystick_on.tscn" id="34_vanrq"]
 [ext_resource type="PackedScene" uid="uid://cr1rtncio578v" path="res://prefabs/Assets/p_machine_arm.tscn" id="35_ybca7"]
+[ext_resource type="PackedScene" uid="uid://bb1nmncyv8g0x" path="res://prefabs/Assets/p_chair.tscn" id="43_c6nra"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pit"]
 sky_top_color = Color(0.17, 0.21, 0.18, 1)
@@ -1620,27 +1626,52 @@ transform = Transform3D(-1.7840283, 0, 0.18098456, 0, 1.7931852, 0, -0.18098456,
 
 [node name="CoralFarLeft" parent="corals" unique_id=335259672 instance=ExtResource("12_coral6")]
 transform = Transform3D(11, -2.2, 0, 2.2, 11, 0, 0, 0, 11, -24, 0.2619521, -32)
+visible = false
 
 [node name="CoralFarLeft2" parent="corals" unique_id=1307593582 instance=ExtResource("12_coral6")]
 transform = Transform3D(11, -2.2, 0, 2.2, 11, 0, 0, 0, 11, 3.6511612, 0.2619521, -47.327297)
+visible = false
 
 [node name="CoralMidLeft" parent="corals" unique_id=1040507875 instance=ExtResource("10_coral1")]
 transform = Transform3D(7, -1.4, 0, 1.4, 7, 0, 0, 0, 7, -16, -0.6, -19)
 
 [node name="CoralFarRight" parent="corals" unique_id=1133448919 instance=ExtResource("13_coral8")]
-transform = Transform3D(-6.497364, -8.02116, -12.4740715, -13.528835, 7.6862807, 3.3152328, 3.8673074, 13.412458, -9.35983, 31.664762, 0.26011342, -36.4855)
+transform = Transform3D(-6.497364, -8.02116, -12.4740715, -13.528835, 7.6862807, 3.3152328, 3.8673074, 13.412458, -9.35983, 31.67042, 0.2674982, -36.490425)
+visible = false
+
+[node name="msh_coral_07" parent="corals" unique_id=836847959 instance=ExtResource("14_jvjdd")]
+transform = Transform3D(7.675945, -7.1184845, -10.879183, -4.4657903, 7.723644, -12.258859, 12.194606, 7.3092356, 2.3586273, 31.576687, 0.29072422, -36.20022)
+
+[node name="msh_coral_09" parent="corals" unique_id=1058858582 instance=ExtResource("14_jvjdd")]
+transform = Transform3D(4.747605, -0.97412604, -3.0378919, -1.7806772, 2.548782, -4.4739847, 2.6468883, 3.4619231, 2.4390855, 33.558994, 0.29072422, -37.123966)
 
 [node name="CoralFarRight3" parent="corals" unique_id=791408217 instance=ExtResource("13_coral8")]
 transform = Transform3D(-2.611691, -3.197335, -5.671893, -5.948666, 3.2004924, 1.3867275, 1.7629597, 6.0626493, -3.723315, 33.736908, 0.26011342, -37.312878)
+visible = false
 
 [node name="CoralFarRight2" parent="corals" unique_id=1910441890 instance=ExtResource("13_coral8")]
 transform = Transform3D(-5.0310187, -8.243442, -6.386308, -9.594958, 4.778198, 2.5449364, 0.721401, 6.0627875, -10.689035, 34.93997, 0.26011342, -36.03941)
+visible = false
 
 [node name="CoralDeepHorizon" parent="corals" unique_id=1613225659 instance=ExtResource("11_coral3")]
-transform = Transform3D(15, 0, 0, 0, 16, 0, 0, 0, 15, 2, 0.31735146, -48)
+transform = Transform3D(13.249914, 0, -7.031342, 0, 16, 0, 7.031342, 0, 13.249914, 2, 0.31735146, -48)
+visible = false
 
 [node name="CoralFarLeft3" parent="corals" unique_id=994310115 instance=ExtResource("12_coral6")]
 transform = Transform3D(2.0530512, 6.4091034, 0, -3.2950213, 3.9933636, 0, 0, 0, 3.7281723, 17.829594, 7.435259, -27.56078)
+visible = false
+
+[node name="msh_coral_05" parent="corals" unique_id=1947527421 instance=ExtResource("16_yxnar")]
+transform = Transform3D(12.138908, 0, 0, 0, 14.230451, 0, 0, 0, 8.877874, -24.612135, -0.04586935, -31.484156)
+
+[node name="msh_coral_06" parent="corals" unique_id=536273438 instance=ExtResource("16_yxnar")]
+transform = Transform3D(12.138908, 0, 0, 0, 14.230451, 0, 0, 0, 8.877874, 3.328342, -0.04586935, -46.446632)
+
+[node name="msh_coral_04" parent="corals" unique_id=893576293 instance=ExtResource("17_eku7s")]
+transform = Transform3D(9.6446, 0, 0, 0, 15.589592, 0, 0, 0, 16.066359, 1.9632562, 0, -48.078995)
+
+[node name="msh_coral_08" parent="corals" unique_id=1405226716 instance=ExtResource("18_yxnar")]
+transform = Transform3D(8.935522, -6.1979804, 4.392894, 10.12007, 5.2776613, -4.29391, 0.40753096, 4.838619, 10.310558, 34.66943, 0.2282893, -35.972023)
 
 [node name="MenuUI" type="CanvasLayer" parent="." unique_id=602670900]
 
@@ -1920,6 +1951,7 @@ transform = Transform3D(-0.9951232, 0, -0.09863922, 0, 1, 0, 0.09863922, 0, -0.9
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin" unique_id=1051189178]
 transform = Transform3D(-0.091426246, 0, -0.013674233, 0, 0.09244319, 0, 0.013674233, 0, -0.091426246, -0.5856705, 2.0290613, -6.9408264)
+material_override = ExtResource("24_eku7s")
 mesh = SubResource("CylinderMesh_qeq5k")
 
 [node name="msh_bucket" parent="FishCabin" unique_id=1729920643 instance=ExtResource("18_xyero")]
@@ -2188,6 +2220,20 @@ transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 
 
 [node name="msh_machine-arm" parent="FishCabin" unique_id=1754138671 instance=ExtResource("35_ybca7")]
 transform = Transform3D(0.9897454, 0.028763248, 0.13991706, 0, 0.97951674, -0.20136274, -0.14284295, 0.19929785, 0.96947217, -0.53852, 2.8645062, -6.9199305)
+
+[node name="msh_chair" parent="FishCabin" unique_id=1793145831 instance=ExtResource("43_c6nra")]
+transform = Transform3D(0.9999736, 0, -0.0072638392, 0, 1, 0, 0.0072638392, 0, 0.9999736, -0.13277824, -1.310952, -0.75424266)
+
+[node name="RedBeaconLight" type="OmniLight3D" parent="FishCabin" unique_id=1402736450]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, -0.13726425, -0.24797535, -0.84724045)
+light_color = Color(1, 0.14, 0.08, 1)
+light_energy = 0.0
+omni_range = 19.95
+omni_attenuation = 0.8
+
+[node name="BeaconPlayer" type="AnimationPlayer" parent="FishCabin" unique_id=624493833]
+libraries/ = SubResource("AnimationLibrary_beacon")
+autoplay = &"red_blink"
 
 [node name="FishCabin2" type="Node3D" parent="." unique_id=1716964708]
 transform = Transform3D(-0.9376592, 0, -0.3475563, 0, 1, 0, 0.3475563, 0, -0.9376592, -47.51847, 5.825588, -48.454475)
@@ -3438,3 +3484,9 @@ transform = Transform3D(5.206135, 0, -5.206134, 0, 4.496697, 0, 5.206134, 0, 5.2
 
 [node name="msh_metal-beam21" parent="Structure" unique_id=1637881989 instance=ExtResource("27_qw82i")]
 transform = Transform3D(5.206135, 0, -5.206134, 0, 4.496697, 0, 5.206134, 0, 5.206135, 76.22159, 16.130922, -86.646545)
+
+[node name="msh_coral_08" parent="." unique_id=958339997 instance=ExtResource("18_yxnar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.116917, 0, -35.92577)
+
+[node name="msh_coral_05" parent="." unique_id=955177157 instance=ExtResource("16_yxnar")]
+transform = Transform3D(2.4646842, 6.3069234, 0, -3.2754993, 4.745711, 0, 0, 0, 1.7374653, 17.837013, 7.3568096, -27.523645)

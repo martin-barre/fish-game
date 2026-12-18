@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://byyh3rkvpxtj8"]
+
+[ext_resource type="PackedScene" uid="uid://cc7rx3y6337g0" path="res://_Art/mesh/msh_light-frame.fbx" id="1_yxbm0"]
+[ext_resource type="Material" uid="uid://d2lsbjgc4wimv" path="res://_Art/texture/props/M_Props.tres" id="2_blslr"]
+
+[node name="msh_light-frame" unique_id=1553449378 instance=ExtResource("1_yxbm0")]
+
+[node name="msh_light-frame" parent="." index="0" unique_id=1632438432]
+material_override = ExtResource("2_blslr")
