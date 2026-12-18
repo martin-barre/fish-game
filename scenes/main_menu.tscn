@@ -104,7 +104,7 @@ shader_parameter/shake_speed = 3.83
 shader_parameter/shake_amplitude = 3.49
 
 [sub_resource type="SystemFont" id="SystemFont_hstxw"]
-font_names = PackedStringArray("Papyrus", "Parchment", "Palatino Linotype")
+font_names = PackedStringArray("Palatino Linotype", "Parchment", "Papyrus")
 subpixel_positioning = 0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1ajci"]
@@ -573,14 +573,13 @@ mesh = SubResource("QuadMesh_pixel")
 
 [node name="AmbianceSound" type="FmodEventEmitter3D" parent="." unique_id=1584066380]
 event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
-parameters/Ambiant = 0.0
+parameters/Ambient = 0.0
 script = ExtResource("17_j7ex8")
 
 [node name="ButtonSound" type="FmodEventEmitter3D" parent="." unique_id=1792909684]
 event = Vector4i(143057988, 1340832287, -1957118071, -5890559)
 volume = 0.43
 script = ExtResource("17_j7ex8")
-AutoPlay = false
 
 [node name="corals" type="Node3D" parent="." unique_id=1252130640]
 

@@ -13,7 +13,7 @@ shader_parameter/shake_speed = 3.83
 shader_parameter/shake_amplitude = 3.49
 
 [sub_resource type="SystemFont" id="SystemFont_title"]
-font_names = PackedStringArray("Papyrus", "Parchment", "Palatino Linotype")
+font_names = PackedStringArray("Palatino Linotype", "Papyrus", "Parchment")
 font_weight = 700
 subpixel_positioning = 0
 
