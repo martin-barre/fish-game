@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="CatchData" format=3 uid="uid://djnbp1ktkm3k5"]
 
 [ext_resource type="Script" uid="uid://btjw4jmyq4rgk" path="res://scripts/Fishing/Catches/CatchData.cs" id="1_data"]
-[ext_resource type="PackedScene" uid="uid://cx18tb28vg34o" path="res://resources/Fishing/catch_body.tscn" id="2_body"]
 [ext_resource type="PackedScene" uid="uid://r4ofa5u57f10" path="res://prefabs/Assets/p_fish_01_rare.tscn" id="3_visual"]
 
 [resource]
@@ -9,5 +8,4 @@ script = ExtResource("1_data")
 Name = "Small horror fish"
 Tension = 8.0
 Value = 150
-Model = ExtResource("2_body")
 Visual = ExtResource("3_visual")

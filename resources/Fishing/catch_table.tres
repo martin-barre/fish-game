@@ -5,14 +5,10 @@
 [ext_resource type="Resource" uid="uid://coyv32mk10k6o" path="res://resources/Catches/small_fish.tres" id="c0"]
 [ext_resource type="Resource" uid="uid://de3b3mv325dh" path="res://resources/Catches/medium_fish.tres" id="c1"]
 [ext_resource type="Resource" uid="uid://ddjbhqf5hgvpa" path="res://resources/Catches/large_fish.tres" id="c2"]
-[ext_resource type="Resource" uid="uid://cbihi2u50taqj" path="res://resources/Catches/small_object.tres" id="c3"]
-[ext_resource type="Resource" uid="uid://cnt6tvbjj25dg" path="res://resources/Catches/medium_object.tres" id="c4"]
-[ext_resource type="Resource" uid="uid://dibgvcnjbbvkp" path="res://resources/Catches/large_object.tres" id="c5"]
 [ext_resource type="Resource" uid="uid://djnbp1ktkm3k5" path="res://resources/Catches/small_horror_fish.tres" id="c6"]
 [ext_resource type="Resource" uid="uid://dr3uyuywc4l7a" path="res://resources/Catches/medium_horror_fish.tres" id="c7"]
 [ext_resource type="Resource" uid="uid://dynioahoj3o1w" path="res://resources/Catches/large_horror_fish.tres" id="c8"]
-[ext_resource type="Resource" uid="uid://cvhvbp8q0gd61" path="res://resources/Catches/horror_object.tres" id="c9"]
 
 [resource]
 script = ExtResource("2_table")
-Entries = Array[ExtResource("1_data")]([ExtResource("c0"), ExtResource("c1"), ExtResource("c2"), ExtResource("c3"), ExtResource("c4"), ExtResource("c5"), ExtResource("c6"), ExtResource("c7"), ExtResource("c8"), ExtResource("c9")])
+Entries = Array[ExtResource("1_data")]([ExtResource("c0"), ExtResource("c1"), ExtResource("c2"), ExtResource("c6"), ExtResource("c7"), ExtResource("c8")])
