@@ -24,17 +24,11 @@ public partial class PondFish : Node3D
 	public static PondFish Create(CatchData data, PondSettings settings)
 	{
 		PondFish fish = new() { Name = $"PondFish_{data.Name}", Data = data };
-		FishVisual visual = CatchVisual.Instantiate(data) ?? FallbackVisual();
-		if (visual != null) fish.UseModel(visual);
-		else GD.PushWarning($"{fish.Name}: no model and no fallback model");
+		FishVisual visual = CatchVisual.Instantiate(data);
+		fish.UseModel(visual);
 		return fish;
 	}
 
-	// Species without a model swim in the pond as the common fish
-	private const string FallbackVisualPath = "res://prefabs/Assets/p_fish_01_common.tscn";
-
-	private static FishVisual FallbackVisual() =>
-		ResourceLoader.Load<PackedScene>(FallbackVisualPath)?.Instantiate() as FishVisual;
 
 	public void Appear(float duration)
 	{
