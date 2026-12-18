@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bg70rn1kbnsjy"]
+
+[ext_resource type="PackedScene" uid="uid://xx2bursjb7vm" path="res://_Art/mesh/msh_light-glass.fbx" id="1_wdwck"]
+[ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="2_ugqwn"]
+
+[node name="msh_light-glass" unique_id=425500014 instance=ExtResource("1_wdwck")]
+
+[node name="msh_light-glass" parent="." index="0" unique_id=1007106720]
+material_override = ExtResource("2_ugqwn")

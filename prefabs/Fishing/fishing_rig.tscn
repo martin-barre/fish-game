@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cl00nfobt2r04" path="res://prefabs/Assets/p_machine_hook.tscn" id="2_tr4dr"]
 [ext_resource type="PackedScene" uid="uid://dxsmh37ucordc" path="res://prefabs/Assets/p_machine_rotor.tscn" id="4_l8g2u"]
 [ext_resource type="PackedScene" uid="uid://cr1rtncio578v" path="res://prefabs/Assets/p_machine_arm.tscn" id="4_wpx2h"]
+[ext_resource type="PackedScene" uid="uid://byyh3rkvpxtj8" path="res://prefabs/Assets/msh_light_frame.tscn" id="5_fqeeo"]
 [ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="6_bgt1i"]
 [ext_resource type="Script" uid="uid://48ke6ptbti0e" path="res://scripts/Fishing/Rig/RigRope.cs" id="7_rope"]
 
@@ -50,16 +51,22 @@ light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
 omni_range = 9.0
 
 [node name="Center3" type="CSGMesh3D" parent="Pivot" unique_id=822793667]
-transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, -1.281739, -0.74192107, -7.447445)
+transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, -1.281739, -0.43008536, -7.447445)
 material_override = ExtResource("6_bgt1i")
 mesh = SubResource("BoxMesh_govrq")
 material = ExtResource("6_bgt1i")
 
+[node name="msh_light-frame" parent="Pivot/Center3" unique_id=1553449378 instance=ExtResource("5_fqeeo")]
+transform = Transform3D(3.2992802, 0, 1.1368684e-13, 0, 6.4854093, 0, -1.1368684e-13, 0, 3.0322275, 0, 0.25355315, 0)
+
 [node name="Center4" type="CSGMesh3D" parent="Pivot" unique_id=821155887]
-transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, 1.2710202, -0.764433, -7.447445)
+transform = Transform3D(-2.2684723e-08, 0, -0.14101039, 0, 0.17426878, 0, 0.13923779, 0, -2.2973532e-08, 1.2710202, -0.45259732, -7.447445)
 material_override = ExtResource("6_bgt1i")
 mesh = SubResource("BoxMesh_govrq")
 material = ExtResource("6_bgt1i")
+
+[node name="msh_light-frame2" parent="Pivot/Center4" unique_id=591554549 instance=ExtResource("5_fqeeo")]
+transform = Transform3D(3.2992814, 0, 5.684342e-14, 0, 6.4854093, 0, -1.7053026e-13, 0, 3.0322278, -1.1444092e-05, 0.2656014, 0.069657326)
 
 [node name="Rope" type="MeshInstance3D" parent="." unique_id=2103241863 node_paths=PackedStringArray("Anchor", "Hook")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5038085, -2.5000002)

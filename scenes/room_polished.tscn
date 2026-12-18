@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://1aoa4a20dfm4"]
 
 [ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="8_28f34"]
+[ext_resource type="PackedScene" uid="uid://bg70rn1kbnsjy" path="res://prefabs/Assets/msh_light_glass.tscn" id="9_kinu2"]
+[ext_resource type="PackedScene" uid="uid://byyh3rkvpxtj8" path="res://prefabs/Assets/msh_light_frame.tscn" id="10_13j8p"]
 [ext_resource type="PackedScene" uid="uid://dlemuusgy345h" path="res://_Art/mesh/msh_machine-arm.fbx" id="12_qixtg"]
 [ext_resource type="PackedScene" uid="uid://coyv2m3n4gf23" path="res://prefabs/Assets/p_screen_01.tscn" id="15_4agw8"]
 [ext_resource type="PackedScene" uid="uid://mv6nqndjko" path="res://prefabs/Assets/p_screen_arm.tscn" id="17_g0xeg"]
@@ -96,6 +98,7 @@ material = ExtResource("8_28f34")
 
 [node name="Center2" type="CSGMesh3D" parent="." unique_id=1588023681]
 transform = Transform3D(-1.0766757e-07, 0, -0.5354177, 0, 0.083136655, 0, 0.6608586, 0, -8.7230674e-08, -0.022242576, 1.9394, 0.011551619)
+visible = false
 material_override = ExtResource("22_25e7j")
 mesh = SubResource("BoxMesh_t4x03")
 material = ExtResource("22_25e7j")
@@ -137,6 +140,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, 2.57468
 
 [node name="msh_roof3" parent="Level/Roof" unique_id=1742868046 instance=ExtResource("36_mgl3x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, 2.5746887)
+
+[node name="msh_light-frame2" parent="Level/Roof" unique_id=1553449378 instance=ExtResource("10_13j8p")]
+transform = Transform3D(1.2303897, 0.0021483784, -0.0007323888, -0.0019876095, 1.3298546, 0.00018277581, 0.00064984267, -0.00017409949, 1.3872303, -0.024998967, 1.945967, 0.04325701)
+
+[node name="msh_light-glass2" parent="Level/Roof/msh_light-frame2" unique_id=425500014 instance=ExtResource("9_kinu2")]
+transform = Transform3D(1, 4.0287773e-12, 1.1641532e-10, 6.1930905e-11, 1, -2.910383e-11, -5.820766e-11, 0, 1, 0, 0, 0)
+
+[node name="msh_light-frame3" parent="Level/Roof" unique_id=2137799964 instance=ExtResource("10_13j8p")]
+transform = Transform3D(0.49753755, -0.0010204534, -0.0008571293, -0.00080373755, 0.0004823661, -0.5305445, 0.00026277933, 1.9335619, 0.0001318848, 0.017277816, 1.4857119, 3.6370366)
+
+[node name="msh_light-glass2" parent="Level/Roof/msh_light-frame3" unique_id=953574885 instance=ExtResource("9_kinu2")]
+transform = Transform3D(1, 4.0287773e-12, 1.1641532e-10, 6.1930905e-11, 1, -2.910383e-11, -5.820766e-11, 0, 1, 0, 0, 0)
+visible = false
 
 [node name="Floor" type="Node" parent="Level" unique_id=1630226641]
 
