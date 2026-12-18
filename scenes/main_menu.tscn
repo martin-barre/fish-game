@@ -17,6 +17,26 @@
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="14_title_shake"]
 [ext_resource type="AudioStream" uid="uid://boe1yqmhe6hc0" path="res://banks/Desktop/Lever_Bottomv2.wav" id="15_test_sound"]
 [ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="17_j7ex8"]
+[ext_resource type="PackedScene" uid="uid://cl00nfobt2r04" path="res://prefabs/Assets/p_machine_hook.tscn" id="18_4puye"]
+[ext_resource type="PackedScene" uid="uid://bki1laid858up" path="res://prefabs/Assets/p_bucket.tscn" id="18_xyero"]
+[ext_resource type="PackedScene" uid="uid://dxsmh37ucordc" path="res://prefabs/Assets/p_machine_rotor.tscn" id="19_q13xq"]
+[ext_resource type="PackedScene" uid="uid://bntdymxwvuakj" path="res://prefabs/Assets/p_door.tscn" id="19_tcusk"]
+[ext_resource type="PackedScene" uid="uid://cl65px6ouutf5" path="res://prefabs/Assets/p_roof.tscn" id="20_4puye"]
+[ext_resource type="PackedScene" uid="uid://bg0jhmw5quwju" path="res://prefabs/Assets/p_floor.tscn" id="21_q13xq"]
+[ext_resource type="PackedScene" uid="uid://cahs6fdu7wfeo" path="res://prefabs/Assets/p_wall_thin.tscn" id="22_u43bj"]
+[ext_resource type="PackedScene" uid="uid://csx28uuxgwmn1" path="res://prefabs/Assets/p_wall_up.tscn" id="23_jvjdd"]
+[ext_resource type="PackedScene" uid="uid://bhl06hjyal13m" path="res://prefabs/Assets/p_wall_down.tscn" id="24_yxnar"]
+[ext_resource type="PackedScene" uid="uid://da5uvy2qn1ckb" path="res://prefabs/Assets/p_wall.tscn" id="25_eku7s"]
+[ext_resource type="PackedScene" uid="uid://bfok1m041pp4d" path="res://prefabs/Assets/p_air_duct.tscn" id="26_c6nra"]
+[ext_resource type="PackedScene" uid="uid://c62uoxu254sxm" path="res://prefabs/Assets/p_metal_beam.tscn" id="27_qw82i"]
+[ext_resource type="PackedScene" uid="uid://coyv2m3n4gf23" path="res://prefabs/Assets/p_screen_01.tscn" id="28_1468l"]
+[ext_resource type="PackedScene" uid="uid://mv6nqndjko" path="res://prefabs/Assets/p_screen_arm.tscn" id="29_01xyg"]
+[ext_resource type="PackedScene" uid="uid://db6thtvl7u1iu" path="res://prefabs/Assets/p_pipe_tiny_curve.tscn" id="30_764ux"]
+[ext_resource type="PackedScene" uid="uid://b7ry3a0rbro5a" path="res://prefabs/Assets/p_pipe_tiny.tscn" id="31_wadof"]
+[ext_resource type="PackedScene" uid="uid://c8fygqov4ip1y" path="res://prefabs/Assets/p_pipe.tscn" id="32_b4jiv"]
+[ext_resource type="PackedScene" uid="uid://cq4v38f6ka4tj" path="res://prefabs/Assets/p_button_01.tscn" id="33_68b7m"]
+[ext_resource type="PackedScene" uid="uid://dwlawggikbxrn" path="res://prefabs/Assets/p_joystick_on.tscn" id="34_vanrq"]
+[ext_resource type="PackedScene" uid="uid://cr1rtncio578v" path="res://prefabs/Assets/p_machine_arm.tscn" id="35_ybca7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pit"]
 sky_top_color = Color(0.17, 0.21, 0.18, 1)
@@ -251,6 +271,17 @@ shader = ExtResource("4_pixel_shader")
 size = Vector2(1280, 720)
 center_offset = Vector3(640, 360, 0)
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_qeq5k"]
+height = 16.533112
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k5xsf"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_71lbq"]
+material = SubResource("StandardMaterial3D_k5xsf")
+
+[sub_resource type="SphereMesh" id="SphereMesh_qeq5k"]
+
 [node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("m_uiClick", "SoundScreen", "MainScreen", "CreditsScreen", "ConfirmSoundButton", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "VolumeSlider", "VolumeLabel", "TransitionPlayer")]
 script = ExtResource("1_menu_script")
 m_uiClick = NodePath("ButtonSound")
@@ -292,6 +323,7 @@ mesh = SubResource("PlaneMesh_water")
 
 [node name="grue" type="Node3D" parent="." unique_id=209686372]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 13.5, 5.2, -28)
+visible = false
 
 [node name="CSGCombiner3D2" type="CSGCombiner3D" parent="grue" unique_id=2045832291]
 transform = Transform3D(-6.9944077, 0, -0.27976227, 0, 7, 0, 0.27976227, 0, -6.9944077, 0, 0, 0)
@@ -548,6 +580,7 @@ transform = Transform3D(-1.7840283, 0, 0.18098456, 0, 1.7931852, 0, -0.18098456,
 
 [node name="grue2" type="Node3D" parent="." unique_id=2060032540]
 transform = Transform3D(0.5358491, 0, -0.84431386, 0, 1, 0, 0.84431386, 0, 0.5358491, 68.32458, 10.043708, -90.155106)
+visible = false
 
 [node name="CSGCombiner3D2" type="CSGCombiner3D" parent="grue2" unique_id=1128466191]
 transform = Transform3D(-6.9944077, 0, -0.27976227, 0, 7, 0, 0.27976227, 0, -6.9944077, 0, 0, 0)
@@ -805,6 +838,7 @@ autoplay = &"red_blink"
 
 [node name="grue3" type="Node3D" parent="." unique_id=2140877930]
 transform = Transform3D(0.9948233, 0, 0.101621315, 0, 1, 0, -0.101621315, 0, 0.9948233, -32.065727, 11.434424, -112.27583)
+visible = false
 
 [node name="CSGCombiner3D2" type="CSGCombiner3D" parent="grue3" unique_id=1255849294]
 transform = Transform3D(-6.9944077, 0, -0.27976227, 0, 7, 0, 0.27976227, 0, -6.9944077, 0, 0, 0)
@@ -1053,6 +1087,13 @@ light_energy = 0.0
 omni_range = 19.95
 omni_attenuation = 0.8
 
+[node name="RedBeaconLight2" type="OmniLight3D" parent="grue3" unique_id=1022822178]
+transform = Transform3D(0.9999999, 0, -7.450581e-09, 0, 1, 0, 7.450581e-09, 0, 0.9999999, 0.2574501, -0.1420002, -3.040451)
+light_color = Color(1, 0.14, 0.08, 1)
+light_energy = 0.0
+omni_range = 19.95
+omni_attenuation = 0.8
+
 [node name="BeaconPlayer" type="AnimationPlayer" parent="grue3" unique_id=476451494]
 libraries/ = SubResource("AnimationLibrary_beacon")
 autoplay = &"red_blink"
@@ -1062,6 +1103,7 @@ transform = Transform3D(-1.7840283, 0, 0.18098456, 0, 1.7931852, 0, -0.18098456,
 
 [node name="grue5" type="Node3D" parent="." unique_id=173617393]
 transform = Transform3D(0.98398465, 0, 0.17825364, 0, 1, 0, -0.17825364, 0, 0.98398465, -48.108067, 7.1679068, -48.086166)
+visible = false
 
 [node name="CSGCombiner3D2" type="CSGCombiner3D" parent="grue5" unique_id=1234687622]
 transform = Transform3D(-6.9944077, 0, -0.27976227, 0, 7, 0, 0.27976227, 0, -6.9944077, 0, 0, 0)
@@ -1318,6 +1360,7 @@ omni_attenuation = 0.8
 
 [node name="grue4" type="Node3D" parent="." unique_id=546599562]
 transform = Transform3D(0.9186352, 0, -0.3951072, 0, 1, 0, 0.3951072, 0, 0.9186352, 13.391453, 9.107638, -117.45476)
+visible = false
 
 [node name="CSGCombiner3D2" type="CSGCombiner3D" parent="grue4" unique_id=1001555921]
 transform = Transform3D(-6.9944077, 0, -0.27976227, 0, 7, 0, 0.27976227, 0, -6.9944077, 0, 0, 0)
@@ -1556,6 +1599,7 @@ transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, 0, 0, 2.6, 0, -5.2, 3.2)
 
 [node name="RedBeaconBulb" type="MeshInstance3D" parent="grue4" unique_id=799507786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23953682, 0.11113548, -2.3779209)
+visible = false
 mesh = SubResource("SphereMesh_red_bulb")
 
 [node name="RedBeaconLight" type="OmniLight3D" parent="grue4" unique_id=2130745942]
@@ -1596,7 +1640,7 @@ transform = Transform3D(-5.0310187, -8.243442, -6.386308, -9.594958, 4.778198, 2
 transform = Transform3D(15, 0, 0, 0, 16, 0, 0, 0, 15, 2, 0.31735146, -48)
 
 [node name="CoralFarLeft3" parent="corals" unique_id=994310115 instance=ExtResource("12_coral6")]
-transform = Transform3D(2.0530512, 6.4091034, 0, -3.2950213, 3.9933636, 0, 0, 0, 3.7281723, 18.016079, 7.1359606, -28.368011)
+transform = Transform3D(2.0530512, 6.4091034, 0, -3.2950213, 3.9933636, 0, 0, 0, 3.7281723, 17.829594, 7.435259, -27.56078)
 
 [node name="MenuUI" type="CanvasLayer" parent="." unique_id=602670900]
 
@@ -1864,3 +1908,1533 @@ script = ExtResource("17_j7ex8")
 event = Vector4i(1914278192, 1240615323, 1417191839, -1626712698)
 volume = 0.43
 script = ExtResource("17_j7ex8")
+
+[node name="FishCabin" type="Node3D" parent="." unique_id=629375088]
+transform = Transform3D(-0.5661618, 0, 0.8242942, 0, 1, 0, -0.8242942, 0, -0.5661618, 13.2841425, 5.1463346, -27.022655)
+
+[node name="msh_machine-hook" parent="FishCabin" unique_id=445888543 instance=ExtResource("18_4puye")]
+transform = Transform3D(-0.9889992, 0, -0.1479204, 0, 1, 0, 0.1479204, 0, -0.9889992, -0.5884266, 1.3398929, -6.950653)
+
+[node name="msh_machine-rotor" parent="FishCabin" unique_id=585926935 instance=ExtResource("19_q13xq")]
+transform = Transform3D(-0.9951232, 0, -0.09863922, 0, 1, 0, 0.09863922, 0, -0.9951232, -0.56863403, 2.8883858, -6.946911)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin" unique_id=1051189178]
+transform = Transform3D(-0.091426246, 0, -0.013674233, 0, 0.09244319, 0, 0.013674233, 0, -0.091426246, -0.5856705, 2.0290613, -6.9408264)
+mesh = SubResource("CylinderMesh_qeq5k")
+
+[node name="msh_bucket" parent="FishCabin" unique_id=1729920643 instance=ExtResource("18_xyero")]
+transform = Transform3D(0.103370756, 0.18431248, 0.10127663, 4.656613e-10, 0.11284964, -0.20537412, -0.21030463, 0.09059487, 0.04978037, -0.92963225, -1.5403287, -1.170857)
+
+[node name="msh_door" parent="FishCabin" unique_id=502675199 instance=ExtResource("19_tcusk")]
+transform = Transform3D(-1.0009164, 0, 1.5113417e-07, 0, 1.0009164, 0, -1.5113417e-07, 0, -1.0009164, 1.2502384, -1.9915091, 3.4736807)
+
+[node name="msh_roof5" parent="FishCabin" unique_id=1245330929 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, -0.42531127)
+
+[node name="msh_roof" parent="FishCabin" unique_id=1139285586 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, -0.42531127)
+
+[node name="msh_roof2" parent="FishCabin" unique_id=232661979 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, 2.5746887)
+
+[node name="msh_roof3" parent="FishCabin" unique_id=409292861 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, 2.5746887)
+
+[node name="msh_floor5" parent="FishCabin" unique_id=15535530 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, -0.42531133)
+
+[node name="msh_floor6" parent="FishCabin" unique_id=152726777 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, -0.42531133)
+
+[node name="msh_floor7" parent="FishCabin" unique_id=667794901 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, 2.5746887)
+
+[node name="msh_floor8" parent="FishCabin" unique_id=1678440018 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, 2.5746887)
+
+[node name="msh_wall-thin13" parent="FishCabin" unique_id=1933701147 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4748964, -1.9373509, 1.0769974)
+
+[node name="msh_wall-thin14" parent="FishCabin" unique_id=942402209 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.723237, -1.9373509, -1.1738441)
+
+[node name="msh_wall-thin" parent="FishCabin" unique_id=911702816 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7280347, -1.9373509, -2.173844)
+
+[node name="msh_wall-thin11" parent="FishCabin" unique_id=104947953 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin3" parent="FishCabin" unique_id=1134264617 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, 0.8583118)
+
+[node name="msh_wall-thin7" parent="FishCabin" unique_id=116069944 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin8" parent="FishCabin" unique_id=816416910 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin9" parent="FishCabin" unique_id=1502375065 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, 0.8974556)
+
+[node name="msh_wall-thin10" parent="FishCabin" unique_id=1717561490 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin4" parent="FishCabin" unique_id=1502869345 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin5" parent="FishCabin" unique_id=2121769553 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin6" parent="FishCabin" unique_id=703713234 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7307849, -1.9373509, 1.0769974)
+
+[node name="msh_wall-up2" parent="FishCabin" unique_id=1181318143 instance=ExtResource("23_jvjdd")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, -1.6157699, 2.147505, 0.96186733)
+
+[node name="msh_wall-down2" parent="FishCabin" unique_id=676794223 instance=ExtResource("24_yxnar")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5963387, -1.9283044, 1.0459299)
+
+[node name="msh_wall5" parent="FishCabin" unique_id=1032326367 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2154028, -1.8612292, 0.9787446)
+
+[node name="msh_wall" parent="FishCabin" unique_id=1457841627 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9977164, -1.8612294, 3.6750765)
+
+[node name="msh_wall3" parent="FishCabin" unique_id=417772689 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.0022835732, -1.8612294, 3.6750765)
+
+[node name="msh_wall4" parent="FishCabin" unique_id=1564161919 instance=ExtResource("25_eku7s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.880013, -1.8612292, -0.99857295)
+
+[node name="msh_air-duct2" parent="FishCabin" unique_id=1930115271 instance=ExtResource("26_c6nra")]
+transform = Transform3D(-1.0000001, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1.0000001, 2.6406782, 2.1489935, -2.6399908)
+
+[node name="msh_metal-beam7" parent="FishCabin" unique_id=1520136055 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, 0.7769974)
+
+[node name="msh_metal-beam" parent="FishCabin" unique_id=1537863095 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam6" parent="FishCabin" unique_id=1317379750 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 0, 0, 1.0706421, 0, 0, 0, 1.7529964, 1.3805094, -6.352563, -1.1738472)
+
+[node name="msh_metal-beam8" parent="FishCabin" unique_id=873476438 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 0, 0, 1.0706421, 0, 0, 0, 1.7529964, -2.1765282, -6.352563, -1.1738472)
+
+[node name="msh_metal-beam9" parent="FishCabin" unique_id=1546929293 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 0, 0, 1.0706421, 0, 0, 0, 1.7529964, -2.1765282, -6.352563, 2.769802)
+
+[node name="msh_metal-beam10" parent="FishCabin" unique_id=1848640806 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 0, 0, 1.0706421, 0, 0, 0, 1.7529964, 1.0614462, -6.352563, 2.769802)
+
+[node name="msh_metal-beam2" parent="FishCabin" unique_id=946414812 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam3" parent="FishCabin" unique_id=291435470 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, 0.81075513)
+
+[node name="msh_metal-beam4" parent="FishCabin" unique_id=87751621 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3478982, -1.9373509, 1.991734)
+
+[node name="msh_metal-beam5" parent="FishCabin" unique_id=1368490159 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1068149, -1.9373509, 1.991734)
+
+[node name="msh_screen_04" parent="FishCabin" unique_id=598258860 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.9983422, 0.019358672, -1.3495963, -0.082860224, 1.676371, -0.037248578, 1.3471894, 0.08876101, 0.9978348, 0.61256355, -0.13629152, -1.1529403)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin/msh_screen_04" unique_id=581193176]
+transform = Transform3D(0.30648187, 0, -3.7252903e-09, -4.656613e-09, -0.0014961348, -0.16660006, 1.4901161e-08, 0.22304294, -0.0011175261, 0.29538244, 0.17404877, 0.001499474)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_06" parent="FishCabin" unique_id=172756969 instance=ExtResource("28_1468l")]
+transform = Transform3D(-7.178909e-08, 0.013495595, 1.8270193, -7.648971e-09, 1.882974, -0.013094558, -1.6410887, -9.366739e-09, -7.986155e-08, -0.9986617, -0.31383067, 0.508772)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin/msh_screen_06" unique_id=1204491470]
+transform = Transform3D(0.30253494, 3.5527137e-15, 6.3558544e-15, 1.398881e-14, -8.8475645e-09, -0.17187658, 4.440892e-15, 0.21342802, -7.0011925e-09, 0.29733738, 0.17128225, 0.0026999703)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_05" parent="FishCabin" unique_id=916111294 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.10343989, 0.64327353, -1.3538338, 0.07220991, 1.353339, 0.64855605, 1.4971484, -0.10971833, 0.062257193, 1.2277471, -0.54943585, -0.26373363)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin/msh_screen_05" unique_id=1124772455]
+transform = Transform3D(0.31280896, -0.00032784804, -0.0018890625, -0.0034627877, 0.0005063497, -0.17058998, 0.0004890533, 0.21325119, 0.00040211994, 0.28998166, 0.16729322, 0.0025906563)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen-arm9" parent="FishCabin" unique_id=1179648706 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.6883722, 0.67374927, -0.26871097, 0, 0.37045306, 0.9288512, 0.72535765, -0.6393953, 0.2550096, 1.0181805, 0.08215761, -0.8404991)
+
+[node name="msh_screen-arm14" parent="FishCabin" unique_id=1365262785 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.19085796, 0.9117767, -0.36364332, 0, 0.37045306, 0.9288512, 0.9816177, -0.17727862, 0.07070392, 1.5993674, -0.37204325, 0.13630131)
+
+[node name="msh_screen-arm10" parent="FishCabin" unique_id=1444782309 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.9966575, -0.06487472, 0.049648125, 0.07099217, 0.98850924, -0.13345107, -0.04042004, 0.13652965, 0.98981076, 1.3039067, 0.26091966, -1.1136777)
+
+[node name="msh_screen-arm11" parent="FishCabin" unique_id=1737675541 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.99665743, -0.06487472, 0.049648117, 0.07099217, 0.9885092, -0.13345106, -0.04042004, 0.13652965, 0.98981065, 1.2649819, 0.8540252, -1.03176)
+
+[node name="msh_screen-arm12" parent="FishCabin" unique_id=1000100818 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.248543, 1.0542907, -0.9997653)
+
+[node name="msh_screen-arm13" parent="FishCabin" unique_id=1628632097 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.0113364, 1.5574341, -0.7748662)
+
+[node name="msh_pipe-tiny-curve6" parent="FishCabin" unique_id=1234320153 instance=ExtResource("30_764ux")]
+transform = Transform3D(2.8933446, 0, -2.8933446, 0, 4.0918074, 0, 2.8933446, 0, 2.8933446, 1.1147331, 1.14253, 1.8492246)
+
+[node name="msh_pipe-tiny23" parent="FishCabin" unique_id=1929098080 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -1.1792439, 1.7729107)
+
+[node name="msh_pipe-tiny24" parent="FishCabin" unique_id=1071671652 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1255698, -2.3401308, 1.7836279)
+
+[node name="msh_pipe-tiny2" parent="FishCabin" unique_id=236194608 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -0.01835692, 1.7729107)
+
+[node name="msh_pipe-tiny-curve" parent="FishCabin" unique_id=1818190239 instance=ExtResource("30_764ux")]
+transform = Transform3D(4.0918074, 0, 0, 0, 4.091807, 0, 0, 0, 4.0918074, -1.2204736, 1.3650525, 3.4150949)
+
+[node name="msh_pipe-tiny4" parent="FishCabin" unique_id=862909613 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.91278976, -2.1340013, 3.376852)
+
+[node name="msh_pipe-tiny10" parent="FishCabin" unique_id=242614379 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, -0.97311413, 3.397581)
+
+[node name="msh_pipe-tiny11" parent="FishCabin" unique_id=1706023041 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, 0.18777275, 3.397581)
+
+[node name="msh_pipe-tiny-curve2" parent="FishCabin" unique_id=1849895558 instance=ExtResource("30_764ux")]
+transform = Transform3D(-1.7885858e-07, 4.091807, -1.7885858e-07, 0, -1.7885856e-07, -4.0918074, -4.0918074, -1.7885856e-07, 7.8181565e-15, -1.89119, 1.6465346, 0.35348552)
+
+[node name="msh_pipe-tiny-curve3" parent="FishCabin" unique_id=1096443398 instance=ExtResource("30_764ux")]
+transform = Transform3D(-4.0918074, -3.5771708e-07, -1.3669698e-21, 3.5771717e-07, -4.0918064, 3.5771717e-07, -3.1272626e-14, 3.5771708e-07, 4.0918074, -0.15522444, 1.6995823, -1.4456222)
+
+[node name="msh_pipe-tiny-curve5" parent="FishCabin" unique_id=413206630 instance=ExtResource("30_764ux")]
+transform = Transform3D(3.5771725e-07, -3.0892292e-07, -4.0918083, 4.0918083, -1.788586e-07, 3.5771725e-07, -1.7885866e-07, -4.091808, 3.0892295e-07, -1.6196674, 0.86912286, 0.8061084)
+
+[node name="msh_pipe" parent="FishCabin" unique_id=501046000 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419405, -1.66324, 0.1505616)
+
+[node name="msh_pipe2" parent="FishCabin" unique_id=1480749490 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419407, -1.66324, -1.0494384)
+
+[node name="msh_pipe3" parent="FishCabin" unique_id=1548557700 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.4910022, 1.5786146, 3.4061234)
+
+[node name="msh_pipe4" parent="FishCabin" unique_id=1479286051 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6910021, 1.5786146, 3.4061234)
+
+[node name="msh_pipe5" parent="FishCabin" unique_id=167787727 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.43918067, 1.6801233, -1.1447481)
+
+[node name="msh_pipe7" parent="FishCabin" unique_id=1525935635 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.76081926, 1.6801233, -1.1447482)
+
+[node name="msh_pipe9" parent="FishCabin" unique_id=1297652473 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.6667004, 1.1917025, -1.4422903)
+
+[node name="msh_pipe11" parent="FishCabin" unique_id=549593991 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(1, 0, 5.1878502e-15, -3.26138e-37, 1, 1.1920929e-07, -5.1878506e-15, -1.1920929e-07, 1, -0.4610001, 1.6995823, -1.446732)
+
+[node name="msh_pipe8" parent="FishCabin" unique_id=376415228 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953197e-17, 4.371139e-08, 1, 7.54979e-08, -1.380824, 1.6523103, -1.3579903)
+
+[node name="msh_pipe10" parent="FishCabin" unique_id=488302457 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, -8.742278e-08, -1, -7.54979e-08, 1, -8.742278e-08, -3.3230712e-15, -1.3138915, 2.5805988, 0.29822046)
+
+[node name="msh_pipe6" parent="FishCabin" unique_id=424547801 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6391807, 1.6801233, -1.1447481)
+
+[node name="msh_button_01" parent="FishCabin" unique_id=336617696 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.2858068)
+
+[node name="msh_button_05" parent="FishCabin" unique_id=199600212 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.2858068)
+
+[node name="msh_button_06" parent="FishCabin" unique_id=1929004690 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.2858068)
+
+[node name="msh_button_08" parent="FishCabin" unique_id=739918337 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.1157054)
+
+[node name="msh_button_09" parent="FishCabin" unique_id=69404655 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.1157054)
+
+[node name="msh_button_10" parent="FishCabin" unique_id=1928654812 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.1157054)
+
+[node name="msh_button_02" parent="FishCabin" unique_id=860748536 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, 0.5728015)
+
+[node name="msh_button_03" parent="FishCabin" unique_id=1835076911 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.1297466, -0.68944633)
+
+[node name="msh_button_04" parent="FishCabin" unique_id=1624146014 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, -0.68944633)
+
+[node name="msh_joystick-on6" parent="FishCabin" unique_id=9373857 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.6065075)
+
+[node name="msh_joystick-on7" parent="FishCabin" unique_id=1460868171 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.4278618)
+
+[node name="msh_joystick-on8" parent="FishCabin" unique_id=651130710 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.24957973)
+
+[node name="msh_joystick-on9" parent="FishCabin" unique_id=554439413 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-2.9095938e-07, 3.853874, -3.3691637e-07, 3.8538742, 2.909594e-07, 3.5762787e-07, 3.576279e-07, -3.3691634e-07, -3.8538742, -1.5451491, -1.0232606, 0.067726225)
+
+[node name="msh_joystick-on10" parent="FishCabin" unique_id=1929353249 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.2361264, -0.458744)
+
+[node name="msh_machine-arm" parent="FishCabin" unique_id=1754138671 instance=ExtResource("35_ybca7")]
+transform = Transform3D(0.9897454, 0.028763248, 0.13991706, 0, 0.97951674, -0.20136274, -0.14284295, 0.19929785, 0.96947217, -0.53852, 2.8645062, -6.9199305)
+
+[node name="FishCabin2" type="Node3D" parent="." unique_id=1716964708]
+transform = Transform3D(-0.9376592, 0, -0.3475563, 0, 1, 0, 0.3475563, 0, -0.9376592, -47.51847, 5.825588, -48.454475)
+
+[node name="Node3D" type="Node3D" parent="FishCabin2" unique_id=886944078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20607783, -0.8589592, -1.1175871e-08)
+
+[node name="msh_machine-hook" parent="FishCabin2/Node3D" unique_id=1182208457 instance=ExtResource("18_4puye")]
+transform = Transform3D(-0.98899907, 0, -0.1479204, 0, 1, 0, 0.1479204, 0, -0.98899907, -0.5884285, 1.3398929, -6.950653)
+
+[node name="msh_machine-rotor" parent="FishCabin2/Node3D" unique_id=1387490850 instance=ExtResource("19_q13xq")]
+transform = Transform3D(-0.99512315, 0, -0.09863925, 0, 1, 0, 0.09863925, 0, -0.99512315, -0.5686321, 2.8883858, -6.946907)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin2/Node3D" unique_id=780909632]
+transform = Transform3D(-0.09142624, 0, -0.013674237, 0, 0.09244319, 0, 0.013674237, 0, -0.09142624, -0.5856724, 2.0290613, -6.9408226)
+mesh = SubResource("CylinderMesh_qeq5k")
+
+[node name="msh_machine-arm" parent="FishCabin2/Node3D" unique_id=1849004143 instance=ExtResource("35_ybca7")]
+transform = Transform3D(0.98974526, 0.005477619, 0.14273787, 0, 0.9992645, -0.0383472, -0.14284295, 0.037953958, 0.98901725, -0.5385227, 2.8645058, -6.9199295)
+
+[node name="msh_bucket" parent="FishCabin2" unique_id=1084632374 instance=ExtResource("18_xyero")]
+transform = Transform3D(0.103370756, 0.18431248, 0.10127663, 4.656613e-10, 0.11284964, -0.20537412, -0.21030463, 0.09059487, 0.04978037, -0.92963225, -1.5403287, -1.170857)
+
+[node name="msh_door" parent="FishCabin2" unique_id=1681292479 instance=ExtResource("19_tcusk")]
+transform = Transform3D(-1.0009164, 0, 1.5113417e-07, 0, 1.0009164, 0, -1.5113417e-07, 0, -1.0009164, 1.2502384, -1.9915091, 3.4736807)
+
+[node name="msh_roof5" parent="FishCabin2" unique_id=1282750635 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, -0.42531127)
+
+[node name="msh_roof" parent="FishCabin2" unique_id=1466980169 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, -0.42531127)
+
+[node name="msh_roof2" parent="FishCabin2" unique_id=1685888926 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, 2.5746887)
+
+[node name="msh_roof3" parent="FishCabin2" unique_id=1494004492 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, 2.5746887)
+
+[node name="msh_floor5" parent="FishCabin2" unique_id=136677718 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, -0.42531133)
+
+[node name="msh_floor6" parent="FishCabin2" unique_id=1127753351 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, -0.42531133)
+
+[node name="msh_floor7" parent="FishCabin2" unique_id=1021191921 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, 2.5746887)
+
+[node name="msh_floor8" parent="FishCabin2" unique_id=520074662 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, 2.5746887)
+
+[node name="msh_wall-thin13" parent="FishCabin2" unique_id=1363909938 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4748964, -1.9373509, 1.0769974)
+
+[node name="msh_wall-thin14" parent="FishCabin2" unique_id=55019341 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.723237, -1.9373509, -1.1738441)
+
+[node name="msh_wall-thin" parent="FishCabin2" unique_id=906752579 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7280347, -1.9373509, -2.173844)
+
+[node name="msh_wall-thin11" parent="FishCabin2" unique_id=1766917303 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin3" parent="FishCabin2" unique_id=89018823 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, 0.8583118)
+
+[node name="msh_wall-thin7" parent="FishCabin2" unique_id=1435408126 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin8" parent="FishCabin2" unique_id=957419211 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin9" parent="FishCabin2" unique_id=1800857052 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, 0.8974556)
+
+[node name="msh_wall-thin10" parent="FishCabin2" unique_id=284173019 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin4" parent="FishCabin2" unique_id=513821242 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin5" parent="FishCabin2" unique_id=1178305421 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin6" parent="FishCabin2" unique_id=1556458875 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7307849, -1.9373509, 1.0769974)
+
+[node name="msh_wall-up2" parent="FishCabin2" unique_id=444399859 instance=ExtResource("23_jvjdd")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, -1.6157699, 2.147505, 0.96186733)
+
+[node name="msh_wall-down2" parent="FishCabin2" unique_id=1812609839 instance=ExtResource("24_yxnar")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5963387, -1.9283044, 1.0459299)
+
+[node name="msh_wall5" parent="FishCabin2" unique_id=567055203 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2154028, -1.8612292, 0.9787446)
+
+[node name="msh_wall" parent="FishCabin2" unique_id=976042978 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9977164, -1.8612294, 3.6750765)
+
+[node name="msh_wall3" parent="FishCabin2" unique_id=3385664 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.0022835732, -1.8612294, 3.6750765)
+
+[node name="msh_wall4" parent="FishCabin2" unique_id=1755949129 instance=ExtResource("25_eku7s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.880013, -1.8612292, -0.99857295)
+
+[node name="msh_air-duct2" parent="FishCabin2" unique_id=554461665 instance=ExtResource("26_c6nra")]
+transform = Transform3D(-1.0000001, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1.0000001, 2.6406782, 2.1489935, -2.6399908)
+
+[node name="msh_metal-beam7" parent="FishCabin2" unique_id=831954892 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, 0.7769974)
+
+[node name="msh_metal-beam" parent="FishCabin2" unique_id=803008171 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam6" parent="FishCabin2" unique_id=1854939701 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 0, 0, 1.0706421, 0, 0, 0, 1.7529964, 1.3805094, -6.352563, -1.1738472)
+
+[node name="msh_metal-beam8" parent="FishCabin2" unique_id=1386126307 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 0, 0, 1.0706421, 0, 0, 0, 1.7529964, -2.1765282, -6.352563, -1.1738472)
+
+[node name="msh_metal-beam9" parent="FishCabin2" unique_id=2045091127 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 0, 0, 1.0706421, 0, 0, 0, 1.7529964, -2.1765282, -6.352563, 2.769802)
+
+[node name="msh_metal-beam10" parent="FishCabin2" unique_id=800419207 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 0, 0, 1.0706421, 0, 0, 0, 1.7529964, 1.0614462, -6.352563, 2.769802)
+
+[node name="msh_metal-beam2" parent="FishCabin2" unique_id=1579597560 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam3" parent="FishCabin2" unique_id=1493861404 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, 0.81075513)
+
+[node name="msh_metal-beam4" parent="FishCabin2" unique_id=911409604 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3478982, -1.9373509, 1.991734)
+
+[node name="msh_metal-beam5" parent="FishCabin2" unique_id=212440735 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1068149, -1.9373509, 1.991734)
+
+[node name="msh_screen_04" parent="FishCabin2" unique_id=28995463 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.9983422, 0.019358672, -1.3495963, -0.082860224, 1.676371, -0.037248578, 1.3471894, 0.08876101, 0.9978348, 0.61256355, -0.13629152, -1.1529403)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin2/msh_screen_04" unique_id=2014001400]
+transform = Transform3D(0.30648187, 0, -3.7252903e-09, -4.656613e-09, -0.0014961348, -0.16660006, 1.4901161e-08, 0.22304294, -0.0011175261, 0.29538244, 0.17404877, 0.001499474)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_06" parent="FishCabin2" unique_id=604589106 instance=ExtResource("28_1468l")]
+transform = Transform3D(-7.178909e-08, 0.013495595, 1.8270193, -7.648971e-09, 1.882974, -0.013094558, -1.6410887, -9.366739e-09, -7.986155e-08, -0.9986617, -0.31383067, 0.508772)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin2/msh_screen_06" unique_id=1430218034]
+transform = Transform3D(0.30253494, 3.5527137e-15, 6.3558544e-15, 1.398881e-14, -8.8475645e-09, -0.17187658, 4.440892e-15, 0.21342802, -7.0011925e-09, 0.29733738, 0.17128225, 0.0026999703)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_05" parent="FishCabin2" unique_id=1648513476 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.10343989, 0.64327353, -1.3538338, 0.07220991, 1.353339, 0.64855605, 1.4971484, -0.10971833, 0.062257193, 1.2277471, -0.54943585, -0.26373363)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin2/msh_screen_05" unique_id=1038989864]
+transform = Transform3D(0.31280896, -0.00032784804, -0.0018890625, -0.0034627877, 0.0005063497, -0.17058998, 0.0004890533, 0.21325119, 0.00040211994, 0.28998166, 0.16729322, 0.0025906563)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen-arm9" parent="FishCabin2" unique_id=891185671 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.6883722, 0.67374927, -0.26871097, 0, 0.37045306, 0.9288512, 0.72535765, -0.6393953, 0.2550096, 1.0181805, 0.08215761, -0.8404991)
+
+[node name="msh_screen-arm14" parent="FishCabin2" unique_id=236009930 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.19085796, 0.9117767, -0.36364332, 0, 0.37045306, 0.9288512, 0.9816177, -0.17727862, 0.07070392, 1.5993674, -0.37204325, 0.13630131)
+
+[node name="msh_screen-arm10" parent="FishCabin2" unique_id=1340949863 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.9966575, -0.06487472, 0.049648125, 0.07099217, 0.98850924, -0.13345107, -0.04042004, 0.13652965, 0.98981076, 1.3039067, 0.26091966, -1.1136777)
+
+[node name="msh_screen-arm11" parent="FishCabin2" unique_id=1862313692 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.99665743, -0.06487472, 0.049648117, 0.07099217, 0.9885092, -0.13345106, -0.04042004, 0.13652965, 0.98981065, 1.2649819, 0.8540252, -1.03176)
+
+[node name="msh_screen-arm12" parent="FishCabin2" unique_id=1322464283 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.248543, 1.0542907, -0.9997653)
+
+[node name="msh_screen-arm13" parent="FishCabin2" unique_id=674191430 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.0113364, 1.5574341, -0.7748662)
+
+[node name="msh_pipe-tiny-curve6" parent="FishCabin2" unique_id=698672758 instance=ExtResource("30_764ux")]
+transform = Transform3D(2.8933446, 0, -2.8933446, 0, 4.0918074, 0, 2.8933446, 0, 2.8933446, 1.1147331, 1.14253, 1.8492246)
+
+[node name="msh_pipe-tiny23" parent="FishCabin2" unique_id=1272789899 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -1.1792439, 1.7729107)
+
+[node name="msh_pipe-tiny24" parent="FishCabin2" unique_id=1696456694 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1255698, -2.3401308, 1.7836279)
+
+[node name="msh_pipe-tiny2" parent="FishCabin2" unique_id=1561869817 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -0.01835692, 1.7729107)
+
+[node name="msh_pipe-tiny-curve" parent="FishCabin2" unique_id=2086598970 instance=ExtResource("30_764ux")]
+transform = Transform3D(4.0918074, 0, 0, 0, 4.091807, 0, 0, 0, 4.0918074, -1.2204736, 1.3650525, 3.4150949)
+
+[node name="msh_pipe-tiny4" parent="FishCabin2" unique_id=1757487623 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.91278976, -2.1340013, 3.376852)
+
+[node name="msh_pipe-tiny10" parent="FishCabin2" unique_id=823774569 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, -0.97311413, 3.397581)
+
+[node name="msh_pipe-tiny11" parent="FishCabin2" unique_id=886848784 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, 0.18777275, 3.397581)
+
+[node name="msh_pipe-tiny-curve2" parent="FishCabin2" unique_id=1228143218 instance=ExtResource("30_764ux")]
+transform = Transform3D(-1.7885858e-07, 4.091807, -1.7885858e-07, 0, -1.7885856e-07, -4.0918074, -4.0918074, -1.7885856e-07, 7.8181565e-15, -1.89119, 1.6465346, 0.35348552)
+
+[node name="msh_pipe-tiny-curve3" parent="FishCabin2" unique_id=1432858927 instance=ExtResource("30_764ux")]
+transform = Transform3D(-4.0918074, -3.5771708e-07, -1.3669698e-21, 3.5771717e-07, -4.0918064, 3.5771717e-07, -3.1272626e-14, 3.5771708e-07, 4.0918074, -0.15522444, 1.6995823, -1.4456222)
+
+[node name="msh_pipe-tiny-curve5" parent="FishCabin2" unique_id=3910810 instance=ExtResource("30_764ux")]
+transform = Transform3D(3.5771725e-07, -3.0892292e-07, -4.0918083, 4.0918083, -1.788586e-07, 3.5771725e-07, -1.7885866e-07, -4.091808, 3.0892295e-07, -1.6196674, 0.86912286, 0.8061084)
+
+[node name="msh_pipe" parent="FishCabin2" unique_id=1590329768 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419405, -1.66324, 0.1505616)
+
+[node name="msh_pipe2" parent="FishCabin2" unique_id=867607250 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419407, -1.66324, -1.0494384)
+
+[node name="msh_pipe3" parent="FishCabin2" unique_id=1504720533 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.4910022, 1.5786146, 3.4061234)
+
+[node name="msh_pipe4" parent="FishCabin2" unique_id=251097089 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6910021, 1.5786146, 3.4061234)
+
+[node name="msh_pipe5" parent="FishCabin2" unique_id=1035786949 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.43918067, 1.6801233, -1.1447481)
+
+[node name="msh_pipe7" parent="FishCabin2" unique_id=200438340 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.76081926, 1.6801233, -1.1447482)
+
+[node name="msh_pipe9" parent="FishCabin2" unique_id=657063483 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.6667004, 1.1917025, -1.4422903)
+
+[node name="msh_pipe11" parent="FishCabin2" unique_id=1458937894 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(1, 0, 5.1878502e-15, -3.26138e-37, 1, 1.1920929e-07, -5.1878506e-15, -1.1920929e-07, 1, -0.4610001, 1.6995823, -1.446732)
+
+[node name="msh_pipe8" parent="FishCabin2" unique_id=279548998 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953197e-17, 4.371139e-08, 1, 7.54979e-08, -1.380824, 1.6523103, -1.3579903)
+
+[node name="msh_pipe10" parent="FishCabin2" unique_id=1102971336 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, -8.742278e-08, -1, -7.54979e-08, 1, -8.742278e-08, -3.3230712e-15, -1.3138915, 2.5805988, 0.29822046)
+
+[node name="msh_pipe6" parent="FishCabin2" unique_id=883332932 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6391807, 1.6801233, -1.1447481)
+
+[node name="msh_button_01" parent="FishCabin2" unique_id=511902518 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.2858068)
+
+[node name="msh_button_05" parent="FishCabin2" unique_id=174647845 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.2858068)
+
+[node name="msh_button_06" parent="FishCabin2" unique_id=1091963155 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.2858068)
+
+[node name="msh_button_08" parent="FishCabin2" unique_id=491519389 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.1157054)
+
+[node name="msh_button_09" parent="FishCabin2" unique_id=1787325297 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.1157054)
+
+[node name="msh_button_10" parent="FishCabin2" unique_id=2093909859 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.1157054)
+
+[node name="msh_button_02" parent="FishCabin2" unique_id=1015240168 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, 0.5728015)
+
+[node name="msh_button_03" parent="FishCabin2" unique_id=637355984 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.1297466, -0.68944633)
+
+[node name="msh_button_04" parent="FishCabin2" unique_id=1381706235 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, -0.68944633)
+
+[node name="msh_joystick-on6" parent="FishCabin2" unique_id=569351435 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.6065075)
+
+[node name="msh_joystick-on7" parent="FishCabin2" unique_id=1823822084 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.4278618)
+
+[node name="msh_joystick-on8" parent="FishCabin2" unique_id=10794023 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.24957973)
+
+[node name="msh_joystick-on9" parent="FishCabin2" unique_id=1497215550 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-2.9095938e-07, 3.853874, -3.3691637e-07, 3.8538742, 2.909594e-07, 3.5762787e-07, 3.576279e-07, -3.3691634e-07, -3.8538742, -1.5451491, -1.0232606, 0.067726225)
+
+[node name="msh_joystick-on10" parent="FishCabin2" unique_id=183862722 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.2361264, -0.458744)
+
+[node name="FishCabin3" type="Node3D" parent="." unique_id=1861147809]
+transform = Transform3D(-0.55836993, 0, 0.829592, 0, 1, 0, -0.829592, 0, -0.55836993, 68.29892, 10.978945, -88.69458)
+
+[node name="Node3D" type="Node3D" parent="FishCabin3" unique_id=265783429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20607783, -0.8589592, -1.1175871e-08)
+
+[node name="msh_machine-hook" parent="FishCabin3/Node3D" unique_id=1879995994 instance=ExtResource("18_4puye")]
+transform = Transform3D(-0.98899907, 0, -0.1479204, 0, 1, 0, 0.1479204, 0, -0.98899907, -0.5884285, 1.3398929, -6.950653)
+
+[node name="msh_machine-rotor" parent="FishCabin3/Node3D" unique_id=2049706956 instance=ExtResource("19_q13xq")]
+transform = Transform3D(-0.99512315, 0, -0.09863925, 0, 1, 0, 0.09863925, 0, -0.99512315, -0.5686321, 2.8883858, -6.946907)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin3/Node3D" unique_id=103291603]
+transform = Transform3D(-0.09142624, 0, -0.013674237, 0, 0.09244319, 0, 0.013674237, 0, -0.09142624, -0.5856724, 2.0290613, -6.9408226)
+mesh = SubResource("CylinderMesh_qeq5k")
+
+[node name="msh_machine-arm" parent="FishCabin3/Node3D" unique_id=43374559 instance=ExtResource("35_ybca7")]
+transform = Transform3D(0.98974526, 0.005477619, 0.14273787, 0, 0.9992645, -0.0383472, -0.14284295, 0.037953958, 0.98901725, -0.5385227, 2.8645058, -6.9199295)
+
+[node name="msh_bucket" parent="FishCabin3" unique_id=1511640088 instance=ExtResource("18_xyero")]
+transform = Transform3D(0.103370756, 0.18431248, 0.10127663, 4.656613e-10, 0.11284964, -0.20537412, -0.21030463, 0.09059487, 0.04978037, -0.92963225, -1.5403287, -1.170857)
+
+[node name="msh_door" parent="FishCabin3" unique_id=1680134775 instance=ExtResource("19_tcusk")]
+transform = Transform3D(-1.0009164, 0, 1.5113417e-07, 0, 1.0009164, 0, -1.5113417e-07, 0, -1.0009164, 1.2502384, -1.9915091, 3.4736807)
+
+[node name="msh_roof5" parent="FishCabin3" unique_id=1629199075 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, -0.42531127)
+
+[node name="msh_roof" parent="FishCabin3" unique_id=283482872 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, -0.42531127)
+
+[node name="msh_roof2" parent="FishCabin3" unique_id=152156529 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, 2.5746887)
+
+[node name="msh_roof3" parent="FishCabin3" unique_id=997411098 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, 2.5746887)
+
+[node name="msh_floor5" parent="FishCabin3" unique_id=1257889320 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, -0.42531133)
+
+[node name="msh_floor6" parent="FishCabin3" unique_id=1693963430 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, -0.42531133)
+
+[node name="msh_floor7" parent="FishCabin3" unique_id=720634314 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, 2.5746887)
+
+[node name="msh_floor8" parent="FishCabin3" unique_id=2142463239 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, 2.5746887)
+
+[node name="msh_wall-thin13" parent="FishCabin3" unique_id=1492472498 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4748964, -1.9373509, 1.0769974)
+
+[node name="msh_wall-thin14" parent="FishCabin3" unique_id=925543850 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.723237, -1.9373509, -1.1738441)
+
+[node name="msh_wall-thin" parent="FishCabin3" unique_id=2077108684 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7280347, -1.9373509, -2.173844)
+
+[node name="msh_wall-thin11" parent="FishCabin3" unique_id=1803295342 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin3" parent="FishCabin3" unique_id=986592940 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, 0.8583118)
+
+[node name="msh_wall-thin7" parent="FishCabin3" unique_id=1955875866 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin8" parent="FishCabin3" unique_id=856227630 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin9" parent="FishCabin3" unique_id=2037249186 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, 0.8974556)
+
+[node name="msh_wall-thin10" parent="FishCabin3" unique_id=209694445 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin4" parent="FishCabin3" unique_id=1710444666 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin5" parent="FishCabin3" unique_id=349857479 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin6" parent="FishCabin3" unique_id=1586116541 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7307849, -1.9373509, 1.0769974)
+
+[node name="msh_wall-up2" parent="FishCabin3" unique_id=816395495 instance=ExtResource("23_jvjdd")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, -1.6157699, 2.147505, 0.96186733)
+
+[node name="msh_wall-down2" parent="FishCabin3" unique_id=1488332530 instance=ExtResource("24_yxnar")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5963387, -1.9283044, 1.0459299)
+
+[node name="msh_wall5" parent="FishCabin3" unique_id=298979595 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2154028, -1.8612292, 0.9787446)
+
+[node name="msh_wall" parent="FishCabin3" unique_id=507693008 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9977164, -1.8612294, 3.6750765)
+
+[node name="msh_wall3" parent="FishCabin3" unique_id=291513211 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.0022835732, -1.8612294, 3.6750765)
+
+[node name="msh_wall4" parent="FishCabin3" unique_id=379928087 instance=ExtResource("25_eku7s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.880013, -1.8612292, -0.99857295)
+
+[node name="msh_air-duct2" parent="FishCabin3" unique_id=1939100908 instance=ExtResource("26_c6nra")]
+transform = Transform3D(-1.0000001, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1.0000001, 2.6406782, 2.1489935, -2.6399908)
+
+[node name="msh_metal-beam7" parent="FishCabin3" unique_id=1362573507 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, 0.7769974)
+
+[node name="msh_metal-beam" parent="FishCabin3" unique_id=252351680 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam6" parent="FishCabin3" unique_id=1016737429 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, 1.3805122, -10.63996, -1.1738358)
+
+[node name="msh_metal-beam8" parent="FishCabin3" unique_id=1638465657 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, -2.176529, -10.63996, -1.1738281)
+
+[node name="msh_metal-beam9" parent="FishCabin3" unique_id=546136162 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, -2.1765366, -10.63996, 2.7698135)
+
+[node name="msh_metal-beam10" parent="FishCabin3" unique_id=78758134 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, 1.0614395, -10.63996, 2.7698135)
+
+[node name="msh_metal-beam2" parent="FishCabin3" unique_id=606708867 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam3" parent="FishCabin3" unique_id=490781723 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, 0.81075513)
+
+[node name="msh_metal-beam4" parent="FishCabin3" unique_id=619494092 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3478982, -1.9373509, 1.991734)
+
+[node name="msh_metal-beam5" parent="FishCabin3" unique_id=1004909612 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1068149, -1.9373509, 1.991734)
+
+[node name="msh_screen_04" parent="FishCabin3" unique_id=1836547321 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.9983422, 0.019358672, -1.3495963, -0.082860224, 1.676371, -0.037248578, 1.3471894, 0.08876101, 0.9978348, 0.61256355, -0.13629152, -1.1529403)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin3/msh_screen_04" unique_id=1792335561]
+transform = Transform3D(0.30648187, 0, -3.7252903e-09, -4.656613e-09, -0.0014961348, -0.16660006, 1.4901161e-08, 0.22304294, -0.0011175261, 0.29538244, 0.17404877, 0.001499474)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_06" parent="FishCabin3" unique_id=714551165 instance=ExtResource("28_1468l")]
+transform = Transform3D(-7.178909e-08, 0.013495595, 1.8270193, -7.648971e-09, 1.882974, -0.013094558, -1.6410887, -9.366739e-09, -7.986155e-08, -0.9986617, -0.31383067, 0.508772)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin3/msh_screen_06" unique_id=456814864]
+transform = Transform3D(0.30253494, 3.5527137e-15, 6.3558544e-15, 1.398881e-14, -8.8475645e-09, -0.17187658, 4.440892e-15, 0.21342802, -7.0011925e-09, 0.29733738, 0.17128225, 0.0026999703)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_05" parent="FishCabin3" unique_id=798288389 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.10343989, 0.64327353, -1.3538338, 0.07220991, 1.353339, 0.64855605, 1.4971484, -0.10971833, 0.062257193, 1.2277471, -0.54943585, -0.26373363)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin3/msh_screen_05" unique_id=289543141]
+transform = Transform3D(0.31280896, -0.00032784804, -0.0018890625, -0.0034627877, 0.0005063497, -0.17058998, 0.0004890533, 0.21325119, 0.00040211994, 0.28998166, 0.16729322, 0.0025906563)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen-arm9" parent="FishCabin3" unique_id=946087716 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.6883722, 0.67374927, -0.26871097, 0, 0.37045306, 0.9288512, 0.72535765, -0.6393953, 0.2550096, 1.0181805, 0.08215761, -0.8404991)
+
+[node name="msh_screen-arm14" parent="FishCabin3" unique_id=2057846549 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.19085796, 0.9117767, -0.36364332, 0, 0.37045306, 0.9288512, 0.9816177, -0.17727862, 0.07070392, 1.5993674, -0.37204325, 0.13630131)
+
+[node name="msh_screen-arm10" parent="FishCabin3" unique_id=2056796920 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.9966575, -0.06487472, 0.049648125, 0.07099217, 0.98850924, -0.13345107, -0.04042004, 0.13652965, 0.98981076, 1.3039067, 0.26091966, -1.1136777)
+
+[node name="msh_screen-arm11" parent="FishCabin3" unique_id=250406974 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.99665743, -0.06487472, 0.049648117, 0.07099217, 0.9885092, -0.13345106, -0.04042004, 0.13652965, 0.98981065, 1.2649819, 0.8540252, -1.03176)
+
+[node name="msh_screen-arm12" parent="FishCabin3" unique_id=1384421791 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.248543, 1.0542907, -0.9997653)
+
+[node name="msh_screen-arm13" parent="FishCabin3" unique_id=1311936340 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.0113364, 1.5574341, -0.7748662)
+
+[node name="msh_pipe-tiny-curve6" parent="FishCabin3" unique_id=471632854 instance=ExtResource("30_764ux")]
+transform = Transform3D(2.8933446, 0, -2.8933446, 0, 4.0918074, 0, 2.8933446, 0, 2.8933446, 1.1147331, 1.14253, 1.8492246)
+
+[node name="msh_pipe-tiny23" parent="FishCabin3" unique_id=49681637 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -1.1792439, 1.7729107)
+
+[node name="msh_pipe-tiny24" parent="FishCabin3" unique_id=1084609340 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1255698, -2.3401308, 1.7836279)
+
+[node name="msh_pipe-tiny2" parent="FishCabin3" unique_id=1811981315 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -0.01835692, 1.7729107)
+
+[node name="msh_pipe-tiny-curve" parent="FishCabin3" unique_id=1478132042 instance=ExtResource("30_764ux")]
+transform = Transform3D(4.0918074, 0, 0, 0, 4.091807, 0, 0, 0, 4.0918074, -1.2204736, 1.3650525, 3.4150949)
+
+[node name="msh_pipe-tiny4" parent="FishCabin3" unique_id=2120084876 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.91278976, -2.1340013, 3.376852)
+
+[node name="msh_pipe-tiny10" parent="FishCabin3" unique_id=1735562361 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, -0.97311413, 3.397581)
+
+[node name="msh_pipe-tiny11" parent="FishCabin3" unique_id=1702822558 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, 0.18777275, 3.397581)
+
+[node name="msh_pipe-tiny-curve2" parent="FishCabin3" unique_id=256078021 instance=ExtResource("30_764ux")]
+transform = Transform3D(-1.7885858e-07, 4.091807, -1.7885858e-07, 0, -1.7885856e-07, -4.0918074, -4.0918074, -1.7885856e-07, 7.8181565e-15, -1.89119, 1.6465346, 0.35348552)
+
+[node name="msh_pipe-tiny-curve3" parent="FishCabin3" unique_id=1052288812 instance=ExtResource("30_764ux")]
+transform = Transform3D(-4.0918074, -3.5771708e-07, -1.3669698e-21, 3.5771717e-07, -4.0918064, 3.5771717e-07, -3.1272626e-14, 3.5771708e-07, 4.0918074, -0.15522444, 1.6995823, -1.4456222)
+
+[node name="msh_pipe-tiny-curve5" parent="FishCabin3" unique_id=1385050762 instance=ExtResource("30_764ux")]
+transform = Transform3D(3.5771725e-07, -3.0892292e-07, -4.0918083, 4.0918083, -1.788586e-07, 3.5771725e-07, -1.7885866e-07, -4.091808, 3.0892295e-07, -1.6196674, 0.86912286, 0.8061084)
+
+[node name="msh_pipe" parent="FishCabin3" unique_id=1578482737 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419405, -1.66324, 0.1505616)
+
+[node name="msh_pipe2" parent="FishCabin3" unique_id=1659803162 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419407, -1.66324, -1.0494384)
+
+[node name="msh_pipe3" parent="FishCabin3" unique_id=1698202465 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.4910022, 1.5786146, 3.4061234)
+
+[node name="msh_pipe4" parent="FishCabin3" unique_id=1224122668 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6910021, 1.5786146, 3.4061234)
+
+[node name="msh_pipe5" parent="FishCabin3" unique_id=2049994526 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.43918067, 1.6801233, -1.1447481)
+
+[node name="msh_pipe7" parent="FishCabin3" unique_id=529944522 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.76081926, 1.6801233, -1.1447482)
+
+[node name="msh_pipe9" parent="FishCabin3" unique_id=1948090051 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.6667004, 1.1917025, -1.4422903)
+
+[node name="msh_pipe11" parent="FishCabin3" unique_id=1620149453 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(1, 0, 5.1878502e-15, -3.26138e-37, 1, 1.1920929e-07, -5.1878506e-15, -1.1920929e-07, 1, -0.4610001, 1.6995823, -1.446732)
+
+[node name="msh_pipe8" parent="FishCabin3" unique_id=443830061 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953197e-17, 4.371139e-08, 1, 7.54979e-08, -1.380824, 1.6523103, -1.3579903)
+
+[node name="msh_pipe10" parent="FishCabin3" unique_id=1023324896 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, -8.742278e-08, -1, -7.54979e-08, 1, -8.742278e-08, -3.3230712e-15, -1.3138915, 2.5805988, 0.29822046)
+
+[node name="msh_pipe6" parent="FishCabin3" unique_id=468650132 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6391807, 1.6801233, -1.1447481)
+
+[node name="msh_button_01" parent="FishCabin3" unique_id=1128190291 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.2858068)
+
+[node name="msh_button_05" parent="FishCabin3" unique_id=33588905 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.2858068)
+
+[node name="msh_button_06" parent="FishCabin3" unique_id=2008731955 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.2858068)
+
+[node name="msh_button_08" parent="FishCabin3" unique_id=740676653 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.1157054)
+
+[node name="msh_button_09" parent="FishCabin3" unique_id=1891204555 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.1157054)
+
+[node name="msh_button_10" parent="FishCabin3" unique_id=1043120472 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.1157054)
+
+[node name="msh_button_02" parent="FishCabin3" unique_id=1517974443 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, 0.5728015)
+
+[node name="msh_button_03" parent="FishCabin3" unique_id=644045090 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.1297466, -0.68944633)
+
+[node name="msh_button_04" parent="FishCabin3" unique_id=906480758 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, -0.68944633)
+
+[node name="msh_joystick-on6" parent="FishCabin3" unique_id=1442329437 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.6065075)
+
+[node name="msh_joystick-on7" parent="FishCabin3" unique_id=1781827864 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.4278618)
+
+[node name="msh_joystick-on8" parent="FishCabin3" unique_id=1700250290 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.24957973)
+
+[node name="msh_joystick-on9" parent="FishCabin3" unique_id=1114477865 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-2.9095938e-07, 3.853874, -3.3691637e-07, 3.8538742, 2.909594e-07, 3.5762787e-07, 3.576279e-07, -3.3691634e-07, -3.8538742, -1.5451491, -1.0232606, 0.067726225)
+
+[node name="msh_joystick-on10" parent="FishCabin3" unique_id=815390707 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.2361264, -0.458744)
+
+[node name="RedBeaconLight" type="OmniLight3D" parent="FishCabin3" unique_id=601224927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26442528, -0.1420002, 0.11663818)
+light_color = Color(1, 0.14, 0.08, 1)
+light_energy = 0.0
+omni_range = 19.95
+omni_attenuation = 0.8
+
+[node name="BeaconPlayer" type="AnimationPlayer" parent="FishCabin3" unique_id=2081742133]
+libraries/ = SubResource("AnimationLibrary_beacon")
+autoplay = &"red_blink"
+
+[node name="FishCabin4" type="Node3D" parent="." unique_id=1189911880]
+transform = Transform3D(-0.989486, 0, -0.14462858, 0, 1, 0, 0.14462858, 0, -0.989486, -42.988014, 10.978945, -103.61003)
+
+[node name="Node3D" type="Node3D" parent="FishCabin4" unique_id=734660375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20607783, -0.8589592, -1.1175871e-08)
+
+[node name="msh_machine-hook" parent="FishCabin4/Node3D" unique_id=380087398 instance=ExtResource("18_4puye")]
+transform = Transform3D(-0.98899907, 0, -0.1479204, 0, 1, 0, 0.1479204, 0, -0.98899907, -0.5884285, 1.3398929, -6.950653)
+
+[node name="msh_machine-rotor" parent="FishCabin4/Node3D" unique_id=581600260 instance=ExtResource("19_q13xq")]
+transform = Transform3D(-0.99512315, 0, -0.09863925, 0, 1, 0, 0.09863925, 0, -0.99512315, -0.5686321, 2.8883858, -6.946907)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin4/Node3D" unique_id=1481316905]
+transform = Transform3D(-0.09142624, 0, -0.013674237, 0, 0.09244319, 0, 0.013674237, 0, -0.09142624, -0.5856724, 2.0290613, -6.9408226)
+mesh = SubResource("CylinderMesh_qeq5k")
+
+[node name="msh_machine-arm" parent="FishCabin4/Node3D" unique_id=1594531489 instance=ExtResource("35_ybca7")]
+transform = Transform3D(0.98974526, 0.005477619, 0.14273787, 0, 0.9992645, -0.0383472, -0.14284295, 0.037953958, 0.98901725, -0.5385227, 2.8645058, -6.9199295)
+
+[node name="msh_bucket" parent="FishCabin4" unique_id=777444898 instance=ExtResource("18_xyero")]
+transform = Transform3D(0.103370756, 0.18431248, 0.10127663, 4.656613e-10, 0.11284964, -0.20537412, -0.21030463, 0.09059487, 0.04978037, -0.92963225, -1.5403287, -1.170857)
+
+[node name="msh_door" parent="FishCabin4" unique_id=901518276 instance=ExtResource("19_tcusk")]
+transform = Transform3D(-1.0009164, 0, 1.5113417e-07, 0, 1.0009164, 0, -1.5113417e-07, 0, -1.0009164, 1.2502384, -1.9915091, 3.4736807)
+
+[node name="msh_roof5" parent="FishCabin4" unique_id=1635844179 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, -0.42531127)
+
+[node name="msh_roof" parent="FishCabin4" unique_id=133606844 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, -0.42531127)
+
+[node name="msh_roof2" parent="FishCabin4" unique_id=862023616 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, 2.5746887)
+
+[node name="msh_roof3" parent="FishCabin4" unique_id=1310051169 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, 2.5746887)
+
+[node name="msh_floor5" parent="FishCabin4" unique_id=426849638 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, -0.42531133)
+
+[node name="msh_floor6" parent="FishCabin4" unique_id=2004484789 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, -0.42531133)
+
+[node name="msh_floor7" parent="FishCabin4" unique_id=1550762018 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, 2.5746887)
+
+[node name="msh_floor8" parent="FishCabin4" unique_id=400828302 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, 2.5746887)
+
+[node name="msh_wall-thin13" parent="FishCabin4" unique_id=47982067 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4748964, -1.9373509, 1.0769974)
+
+[node name="msh_wall-thin14" parent="FishCabin4" unique_id=842851297 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.723237, -1.9373509, -1.1738441)
+
+[node name="msh_wall-thin" parent="FishCabin4" unique_id=908548088 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7280347, -1.9373509, -2.173844)
+
+[node name="msh_wall-thin11" parent="FishCabin4" unique_id=910823308 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin3" parent="FishCabin4" unique_id=529516930 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, 0.8583118)
+
+[node name="msh_wall-thin7" parent="FishCabin4" unique_id=924114757 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin8" parent="FishCabin4" unique_id=663123059 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin9" parent="FishCabin4" unique_id=2138433106 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, 0.8974556)
+
+[node name="msh_wall-thin10" parent="FishCabin4" unique_id=953697634 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin4" parent="FishCabin4" unique_id=1321458310 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin5" parent="FishCabin4" unique_id=449600999 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin6" parent="FishCabin4" unique_id=933100370 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7307849, -1.9373509, 1.0769974)
+
+[node name="msh_wall-up2" parent="FishCabin4" unique_id=1594525661 instance=ExtResource("23_jvjdd")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, -1.6157699, 2.147505, 0.96186733)
+
+[node name="msh_wall-down2" parent="FishCabin4" unique_id=972972091 instance=ExtResource("24_yxnar")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5963387, -1.9283044, 1.0459299)
+
+[node name="msh_wall5" parent="FishCabin4" unique_id=243837887 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2154028, -1.8612292, 0.9787446)
+
+[node name="msh_wall" parent="FishCabin4" unique_id=387329802 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9977164, -1.8612294, 3.6750765)
+
+[node name="msh_wall3" parent="FishCabin4" unique_id=1645800484 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.0022835732, -1.8612294, 3.6750765)
+
+[node name="msh_wall4" parent="FishCabin4" unique_id=1767952640 instance=ExtResource("25_eku7s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.880013, -1.8612292, -0.99857295)
+
+[node name="msh_air-duct2" parent="FishCabin4" unique_id=2134251939 instance=ExtResource("26_c6nra")]
+transform = Transform3D(-1.0000001, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1.0000001, 2.6406782, 2.1489935, -2.6399908)
+
+[node name="msh_metal-beam7" parent="FishCabin4" unique_id=278528419 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, 0.7769974)
+
+[node name="msh_metal-beam" parent="FishCabin4" unique_id=222613073 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam6" parent="FishCabin4" unique_id=1949710465 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, 1.3805122, -10.63996, -1.1738358)
+
+[node name="msh_metal-beam8" parent="FishCabin4" unique_id=134565021 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, -2.176529, -10.63996, -1.1738281)
+
+[node name="msh_metal-beam9" parent="FishCabin4" unique_id=1551032957 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, -2.1765366, -10.63996, 2.7698135)
+
+[node name="msh_metal-beam10" parent="FishCabin4" unique_id=399286715 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, 1.0614395, -10.63996, 2.7698135)
+
+[node name="msh_metal-beam2" parent="FishCabin4" unique_id=1631915768 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam3" parent="FishCabin4" unique_id=1388525534 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, 0.81075513)
+
+[node name="msh_metal-beam4" parent="FishCabin4" unique_id=323876659 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3478982, -1.9373509, 1.991734)
+
+[node name="msh_metal-beam5" parent="FishCabin4" unique_id=1857674549 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1068149, -1.9373509, 1.991734)
+
+[node name="msh_screen_04" parent="FishCabin4" unique_id=619190665 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.9983422, 0.019358672, -1.3495963, -0.082860224, 1.676371, -0.037248578, 1.3471894, 0.08876101, 0.9978348, 0.61256355, -0.13629152, -1.1529403)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin4/msh_screen_04" unique_id=152309979]
+transform = Transform3D(0.30648187, 0, -3.7252903e-09, -4.656613e-09, -0.0014961348, -0.16660006, 1.4901161e-08, 0.22304294, -0.0011175261, 0.29538244, 0.17404877, 0.001499474)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_06" parent="FishCabin4" unique_id=698965694 instance=ExtResource("28_1468l")]
+transform = Transform3D(-7.178909e-08, 0.013495595, 1.8270193, -7.648971e-09, 1.882974, -0.013094558, -1.6410887, -9.366739e-09, -7.986155e-08, -0.9986617, -0.31383067, 0.508772)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin4/msh_screen_06" unique_id=605271849]
+transform = Transform3D(0.30253494, 3.5527137e-15, 6.3558544e-15, 1.398881e-14, -8.8475645e-09, -0.17187658, 4.440892e-15, 0.21342802, -7.0011925e-09, 0.29733738, 0.17128225, 0.0026999703)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_05" parent="FishCabin4" unique_id=1676758918 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.10343989, 0.64327353, -1.3538338, 0.07220991, 1.353339, 0.64855605, 1.4971484, -0.10971833, 0.062257193, 1.2277471, -0.54943585, -0.26373363)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin4/msh_screen_05" unique_id=1686964560]
+transform = Transform3D(0.31280896, -0.00032784804, -0.0018890625, -0.0034627877, 0.0005063497, -0.17058998, 0.0004890533, 0.21325119, 0.00040211994, 0.28998166, 0.16729322, 0.0025906563)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen-arm9" parent="FishCabin4" unique_id=1307369034 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.6883722, 0.67374927, -0.26871097, 0, 0.37045306, 0.9288512, 0.72535765, -0.6393953, 0.2550096, 1.0181805, 0.08215761, -0.8404991)
+
+[node name="msh_screen-arm14" parent="FishCabin4" unique_id=521128853 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.19085796, 0.9117767, -0.36364332, 0, 0.37045306, 0.9288512, 0.9816177, -0.17727862, 0.07070392, 1.5993674, -0.37204325, 0.13630131)
+
+[node name="msh_screen-arm10" parent="FishCabin4" unique_id=401084632 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.9966575, -0.06487472, 0.049648125, 0.07099217, 0.98850924, -0.13345107, -0.04042004, 0.13652965, 0.98981076, 1.3039067, 0.26091966, -1.1136777)
+
+[node name="msh_screen-arm11" parent="FishCabin4" unique_id=416169219 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.99665743, -0.06487472, 0.049648117, 0.07099217, 0.9885092, -0.13345106, -0.04042004, 0.13652965, 0.98981065, 1.2649819, 0.8540252, -1.03176)
+
+[node name="msh_screen-arm12" parent="FishCabin4" unique_id=1014729643 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.248543, 1.0542907, -0.9997653)
+
+[node name="msh_screen-arm13" parent="FishCabin4" unique_id=151271751 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.0113364, 1.5574341, -0.7748662)
+
+[node name="msh_pipe-tiny-curve6" parent="FishCabin4" unique_id=1156844085 instance=ExtResource("30_764ux")]
+transform = Transform3D(2.8933446, 0, -2.8933446, 0, 4.0918074, 0, 2.8933446, 0, 2.8933446, 1.1147331, 1.14253, 1.8492246)
+
+[node name="msh_pipe-tiny23" parent="FishCabin4" unique_id=1297137207 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -1.1792439, 1.7729107)
+
+[node name="msh_pipe-tiny24" parent="FishCabin4" unique_id=713248539 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1255698, -2.3401308, 1.7836279)
+
+[node name="msh_pipe-tiny2" parent="FishCabin4" unique_id=1772639703 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -0.01835692, 1.7729107)
+
+[node name="msh_pipe-tiny-curve" parent="FishCabin4" unique_id=1930341940 instance=ExtResource("30_764ux")]
+transform = Transform3D(4.0918074, 0, 0, 0, 4.091807, 0, 0, 0, 4.0918074, -1.2204736, 1.3650525, 3.4150949)
+
+[node name="msh_pipe-tiny4" parent="FishCabin4" unique_id=1193807443 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.91278976, -2.1340013, 3.376852)
+
+[node name="msh_pipe-tiny10" parent="FishCabin4" unique_id=1478745347 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, -0.97311413, 3.397581)
+
+[node name="msh_pipe-tiny11" parent="FishCabin4" unique_id=644588437 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, 0.18777275, 3.397581)
+
+[node name="msh_pipe-tiny-curve2" parent="FishCabin4" unique_id=2048245233 instance=ExtResource("30_764ux")]
+transform = Transform3D(-1.7885858e-07, 4.091807, -1.7885858e-07, 0, -1.7885856e-07, -4.0918074, -4.0918074, -1.7885856e-07, 7.8181565e-15, -1.89119, 1.6465346, 0.35348552)
+
+[node name="msh_pipe-tiny-curve3" parent="FishCabin4" unique_id=650759503 instance=ExtResource("30_764ux")]
+transform = Transform3D(-4.0918074, -3.5771708e-07, -1.3669698e-21, 3.5771717e-07, -4.0918064, 3.5771717e-07, -3.1272626e-14, 3.5771708e-07, 4.0918074, -0.15522444, 1.6995823, -1.4456222)
+
+[node name="msh_pipe-tiny-curve5" parent="FishCabin4" unique_id=2021138701 instance=ExtResource("30_764ux")]
+transform = Transform3D(3.5771725e-07, -3.0892292e-07, -4.0918083, 4.0918083, -1.788586e-07, 3.5771725e-07, -1.7885866e-07, -4.091808, 3.0892295e-07, -1.6196674, 0.86912286, 0.8061084)
+
+[node name="msh_pipe" parent="FishCabin4" unique_id=2030975010 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419405, -1.66324, 0.1505616)
+
+[node name="msh_pipe2" parent="FishCabin4" unique_id=1062077828 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419407, -1.66324, -1.0494384)
+
+[node name="msh_pipe3" parent="FishCabin4" unique_id=113992822 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.4910022, 1.5786146, 3.4061234)
+
+[node name="msh_pipe4" parent="FishCabin4" unique_id=1043313772 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6910021, 1.5786146, 3.4061234)
+
+[node name="msh_pipe5" parent="FishCabin4" unique_id=782642182 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.43918067, 1.6801233, -1.1447481)
+
+[node name="msh_pipe7" parent="FishCabin4" unique_id=678533788 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.76081926, 1.6801233, -1.1447482)
+
+[node name="msh_pipe9" parent="FishCabin4" unique_id=1765553631 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.6667004, 1.1917025, -1.4422903)
+
+[node name="msh_pipe11" parent="FishCabin4" unique_id=701615401 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(1, 0, 5.1878502e-15, -3.26138e-37, 1, 1.1920929e-07, -5.1878506e-15, -1.1920929e-07, 1, -0.4610001, 1.6995823, -1.446732)
+
+[node name="msh_pipe8" parent="FishCabin4" unique_id=729864938 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953197e-17, 4.371139e-08, 1, 7.54979e-08, -1.380824, 1.6523103, -1.3579903)
+
+[node name="msh_pipe10" parent="FishCabin4" unique_id=604786584 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, -8.742278e-08, -1, -7.54979e-08, 1, -8.742278e-08, -3.3230712e-15, -1.3138915, 2.5805988, 0.29822046)
+
+[node name="msh_pipe6" parent="FishCabin4" unique_id=1115161907 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6391807, 1.6801233, -1.1447481)
+
+[node name="msh_button_01" parent="FishCabin4" unique_id=886639778 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.2858068)
+
+[node name="msh_button_05" parent="FishCabin4" unique_id=254202562 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.2858068)
+
+[node name="msh_button_06" parent="FishCabin4" unique_id=1607601448 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.2858068)
+
+[node name="msh_button_08" parent="FishCabin4" unique_id=1974822855 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.1157054)
+
+[node name="msh_button_09" parent="FishCabin4" unique_id=1665850246 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.1157054)
+
+[node name="msh_button_10" parent="FishCabin4" unique_id=921591404 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.1157054)
+
+[node name="msh_button_02" parent="FishCabin4" unique_id=1003672664 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, 0.5728015)
+
+[node name="msh_button_03" parent="FishCabin4" unique_id=691148258 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.1297466, -0.68944633)
+
+[node name="msh_button_04" parent="FishCabin4" unique_id=1704283245 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, -0.68944633)
+
+[node name="msh_joystick-on6" parent="FishCabin4" unique_id=1165058775 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.6065075)
+
+[node name="msh_joystick-on7" parent="FishCabin4" unique_id=281110028 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.4278618)
+
+[node name="msh_joystick-on8" parent="FishCabin4" unique_id=460768804 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.24957973)
+
+[node name="msh_joystick-on9" parent="FishCabin4" unique_id=2058202351 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-2.9095938e-07, 3.853874, -3.3691637e-07, 3.8538742, 2.909594e-07, 3.5762787e-07, 3.576279e-07, -3.3691634e-07, -3.8538742, -1.5451491, -1.0232606, 0.067726225)
+
+[node name="msh_joystick-on10" parent="FishCabin4" unique_id=1345927812 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.2361264, -0.458744)
+
+[node name="RedBeaconLight" type="OmniLight3D" parent="FishCabin4" unique_id=1828922968]
+transform = Transform3D(1.0000001, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 1.0000001, 0.05486679, -0.1420002, 2.9138489)
+light_color = Color(1, 0.14, 0.08, 1)
+light_energy = 0.0
+omni_range = 19.95
+omni_attenuation = 0.8
+
+[node name="BeaconPlayer" type="AnimationPlayer" parent="FishCabin4" unique_id=1499946383]
+libraries/ = SubResource("AnimationLibrary_beacon")
+autoplay = &"red_blink"
+
+[node name="FishCabin5" type="Node3D" parent="." unique_id=1976699394]
+transform = Transform3D(-0.99481446, 0, -0.1017071, 0, 1, 0, 0.1017071, 0, -0.99481446, 22.574314, 10.699901, -98.27136)
+
+[node name="Node3D" type="Node3D" parent="FishCabin5" unique_id=129046388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20607783, -0.8589592, -1.1175871e-08)
+
+[node name="msh_machine-hook" parent="FishCabin5/Node3D" unique_id=1864641735 instance=ExtResource("18_4puye")]
+transform = Transform3D(-0.98899907, 0, -0.1479204, 0, 1, 0, 0.1479204, 0, -0.98899907, -0.5884285, 1.3398929, -6.950653)
+
+[node name="msh_machine-rotor" parent="FishCabin5/Node3D" unique_id=818724792 instance=ExtResource("19_q13xq")]
+transform = Transform3D(-0.99512315, 0, -0.09863925, 0, 1, 0, 0.09863925, 0, -0.99512315, -0.5686321, 2.8883858, -6.946907)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin5/Node3D" unique_id=1489205802]
+transform = Transform3D(-0.09142624, 0, -0.013674237, 0, 0.09244319, 0, 0.013674237, 0, -0.09142624, -0.5856724, 2.0290613, -6.9408226)
+mesh = SubResource("CylinderMesh_qeq5k")
+
+[node name="msh_machine-arm" parent="FishCabin5/Node3D" unique_id=516996777 instance=ExtResource("35_ybca7")]
+transform = Transform3D(0.98974526, 0.005477619, 0.14273787, 0, 0.9992645, -0.0383472, -0.14284295, 0.037953958, 0.98901725, -0.5385227, 2.8645058, -6.9199295)
+
+[node name="msh_bucket" parent="FishCabin5" unique_id=1828203887 instance=ExtResource("18_xyero")]
+transform = Transform3D(0.103370756, 0.18431248, 0.10127663, 4.656613e-10, 0.11284964, -0.20537412, -0.21030463, 0.09059487, 0.04978037, -0.92963225, -1.5403287, -1.170857)
+
+[node name="msh_door" parent="FishCabin5" unique_id=1163551184 instance=ExtResource("19_tcusk")]
+transform = Transform3D(-1.0009164, 0, 1.5113417e-07, 0, 1.0009164, 0, -1.5113417e-07, 0, -1.0009164, 1.2502384, -1.9915091, 3.4736807)
+
+[node name="msh_roof5" parent="FishCabin5" unique_id=1327207195 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, -0.42531127)
+
+[node name="msh_roof" parent="FishCabin5" unique_id=1017258075 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, -0.42531127)
+
+[node name="msh_roof2" parent="FishCabin5" unique_id=2141165748 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, 2.5746887)
+
+[node name="msh_roof3" parent="FishCabin5" unique_id=977007801 instance=ExtResource("20_4puye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, 2.5746887)
+
+[node name="msh_floor5" parent="FishCabin5" unique_id=1034991910 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, -0.42531133)
+
+[node name="msh_floor6" parent="FishCabin5" unique_id=1435885257 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, -0.42531133)
+
+[node name="msh_floor7" parent="FishCabin5" unique_id=687139255 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, -1.8583102, 2.5746887)
+
+[node name="msh_floor8" parent="FishCabin5" unique_id=766225551 instance=ExtResource("21_q13xq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, -1.8583102, 2.5746887)
+
+[node name="msh_wall-thin13" parent="FishCabin5" unique_id=1336174901 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4748964, -1.9373509, 1.0769974)
+
+[node name="msh_wall-thin14" parent="FishCabin5" unique_id=120032679 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.723237, -1.9373509, -1.1738441)
+
+[node name="msh_wall-thin" parent="FishCabin5" unique_id=1332194292 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7280347, -1.9373509, -2.173844)
+
+[node name="msh_wall-thin11" parent="FishCabin5" unique_id=861289761 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin3" parent="FishCabin5" unique_id=1165745764 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, 0.8583118)
+
+[node name="msh_wall-thin7" parent="FishCabin5" unique_id=1488294185 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.6706562, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin8" parent="FishCabin5" unique_id=446796146 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, -1.2212182)
+
+[node name="msh_wall-thin9" parent="FishCabin5" unique_id=1854478822 instance=ExtResource("22_u43bj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6312859, -1.9373509, 0.8974556)
+
+[node name="msh_wall-thin10" parent="FishCabin5" unique_id=1259939359 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.208241, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin4" parent="FishCabin5" unique_id=349611986 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 2.089308)
+
+[node name="msh_wall-thin5" parent="FishCabin5" unique_id=1344165079 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4545565, -1.9373509, 3.089308)
+
+[node name="msh_wall-thin6" parent="FishCabin5" unique_id=1599597940 instance=ExtResource("22_u43bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7307849, -1.9373509, 1.0769974)
+
+[node name="msh_wall-up2" parent="FishCabin5" unique_id=488256446 instance=ExtResource("23_jvjdd")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, -1.6157699, 2.147505, 0.96186733)
+
+[node name="msh_wall-down2" parent="FishCabin5" unique_id=457902581 instance=ExtResource("24_yxnar")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5963387, -1.9283044, 1.0459299)
+
+[node name="msh_wall5" parent="FishCabin5" unique_id=1002511204 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2154028, -1.8612292, 0.9787446)
+
+[node name="msh_wall" parent="FishCabin5" unique_id=888718979 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9977164, -1.8612294, 3.6750765)
+
+[node name="msh_wall3" parent="FishCabin5" unique_id=1865514932 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.0022835732, -1.8612294, 3.6750765)
+
+[node name="msh_wall4" parent="FishCabin5" unique_id=2082566380 instance=ExtResource("25_eku7s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.880013, -1.8612292, -0.99857295)
+
+[node name="msh_air-duct2" parent="FishCabin5" unique_id=92320484 instance=ExtResource("26_c6nra")]
+transform = Transform3D(-1.0000001, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1.0000001, 2.6406782, 2.1489935, -2.6399908)
+
+[node name="msh_metal-beam7" parent="FishCabin5" unique_id=1749327780 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, 0.7769974)
+
+[node name="msh_metal-beam" parent="FishCabin5" unique_id=396172025 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3805108, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam6" parent="FishCabin5" unique_id=1495552933 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, 1.3805122, -10.63996, -1.1738358)
+
+[node name="msh_metal-beam8" parent="FishCabin5" unique_id=1100485406 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, -2.176529, -10.63996, -1.1738281)
+
+[node name="msh_metal-beam9" parent="FishCabin5" unique_id=329918319 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, -2.1765366, -10.63996, 2.7698135)
+
+[node name="msh_metal-beam10" parent="FishCabin5" unique_id=2054069307 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1.7529964, 0, 5.9604645e-08, 0, 2.2864492, 0, -5.9604645e-08, 0, 1.7529964, 1.0614395, -10.63996, 2.7698135)
+
+[node name="msh_metal-beam2" parent="FishCabin5" unique_id=1939792126 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, -1.1738441)
+
+[node name="msh_metal-beam3" parent="FishCabin5" unique_id=775732500 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6451905, -1.9373509, 0.81075513)
+
+[node name="msh_metal-beam4" parent="FishCabin5" unique_id=734135920 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3478982, -1.9373509, 1.991734)
+
+[node name="msh_metal-beam5" parent="FishCabin5" unique_id=2018180158 instance=ExtResource("27_qw82i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1068149, -1.9373509, 1.991734)
+
+[node name="msh_screen_04" parent="FishCabin5" unique_id=721990880 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.9983422, 0.019358672, -1.3495963, -0.082860224, 1.676371, -0.037248578, 1.3471894, 0.08876101, 0.9978348, 0.61256355, -0.13629152, -1.1529403)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FishCabin5/msh_screen_04" unique_id=1787982066]
+transform = Transform3D(0.30648187, 0, -3.7252903e-09, -4.656613e-09, -0.0014961348, -0.16660006, 1.4901161e-08, 0.22304294, -0.0011175261, 0.29538244, 0.17404877, 0.001499474)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_06" parent="FishCabin5" unique_id=1887239743 instance=ExtResource("28_1468l")]
+transform = Transform3D(-7.178909e-08, 0.013495595, 1.8270193, -7.648971e-09, 1.882974, -0.013094558, -1.6410887, -9.366739e-09, -7.986155e-08, -0.9986617, -0.31383067, 0.508772)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin5/msh_screen_06" unique_id=1777909877]
+transform = Transform3D(0.30253494, 3.5527137e-15, 6.3558544e-15, 1.398881e-14, -8.8475645e-09, -0.17187658, 4.440892e-15, 0.21342802, -7.0011925e-09, 0.29733738, 0.17128225, 0.0026999703)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen_05" parent="FishCabin5" unique_id=1091815679 instance=ExtResource("28_1468l")]
+transform = Transform3D(0.10343989, 0.64327353, -1.3538338, 0.07220991, 1.353339, 0.64855605, 1.4971484, -0.10971833, 0.062257193, 1.2277471, -0.54943585, -0.26373363)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FishCabin5/msh_screen_05" unique_id=247720074]
+transform = Transform3D(0.31280896, -0.00032784804, -0.0018890625, -0.0034627877, 0.0005063497, -0.17058998, 0.0004890533, 0.21325119, 0.00040211994, 0.28998166, 0.16729322, 0.0025906563)
+mesh = SubResource("PlaneMesh_71lbq")
+
+[node name="msh_screen-arm9" parent="FishCabin5" unique_id=483906839 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.6883722, 0.67374927, -0.26871097, 0, 0.37045306, 0.9288512, 0.72535765, -0.6393953, 0.2550096, 1.0181805, 0.08215761, -0.8404991)
+
+[node name="msh_screen-arm14" parent="FishCabin5" unique_id=2027301155 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.19085796, 0.9117767, -0.36364332, 0, 0.37045306, 0.9288512, 0.9816177, -0.17727862, 0.07070392, 1.5993674, -0.37204325, 0.13630131)
+
+[node name="msh_screen-arm10" parent="FishCabin5" unique_id=972918647 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.9966575, -0.06487472, 0.049648125, 0.07099217, 0.98850924, -0.13345107, -0.04042004, 0.13652965, 0.98981076, 1.3039067, 0.26091966, -1.1136777)
+
+[node name="msh_screen-arm11" parent="FishCabin5" unique_id=1649948769 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.99665743, -0.06487472, 0.049648117, 0.07099217, 0.9885092, -0.13345106, -0.04042004, 0.13652965, 0.98981065, 1.2649819, 0.8540252, -1.03176)
+
+[node name="msh_screen-arm12" parent="FishCabin5" unique_id=814818475 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.248543, 1.0542907, -0.9997653)
+
+[node name="msh_screen-arm13" parent="FishCabin5" unique_id=1330793154 instance=ExtResource("29_01xyg")]
+transform = Transform3D(0.7178622, -0.39534435, 0.5730415, 0.5366622, 0.83857244, -0.09375339, -0.44347206, 0.37483177, 0.8141459, 1.0113364, 1.5574341, -0.7748662)
+
+[node name="msh_pipe-tiny-curve6" parent="FishCabin5" unique_id=2018148307 instance=ExtResource("30_764ux")]
+transform = Transform3D(2.8933446, 0, -2.8933446, 0, 4.0918074, 0, 2.8933446, 0, 2.8933446, 1.1147331, 1.14253, 1.8492246)
+
+[node name="msh_pipe-tiny23" parent="FishCabin5" unique_id=951111440 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -1.1792439, 1.7729107)
+
+[node name="msh_pipe-tiny24" parent="FishCabin5" unique_id=562856051 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1255698, -2.3401308, 1.7836279)
+
+[node name="msh_pipe-tiny2" parent="FishCabin5" unique_id=1400965622 instance=ExtResource("31_wadof")]
+transform = Transform3D(1.5508574, 0, -3.3083458, 0, 3.8696232, 0, 3.5905316, 0, 1.4289732, 1.1503825, -0.01835692, 1.7729107)
+
+[node name="msh_pipe-tiny-curve" parent="FishCabin5" unique_id=968060280 instance=ExtResource("30_764ux")]
+transform = Transform3D(4.0918074, 0, 0, 0, 4.091807, 0, 0, 0, 4.0918074, -1.2204736, 1.3650525, 3.4150949)
+
+[node name="msh_pipe-tiny4" parent="FishCabin5" unique_id=1620539347 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.91278976, -2.1340013, 3.376852)
+
+[node name="msh_pipe-tiny10" parent="FishCabin5" unique_id=198570247 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, -0.97311413, 3.397581)
+
+[node name="msh_pipe-tiny11" parent="FishCabin5" unique_id=226866498 instance=ExtResource("31_wadof")]
+transform = Transform3D(2.9528348e-07, 0, 3.603764, 0, 3.8696232, 0, -3.911148, 0, 2.7207662e-07, -0.9318897, 0.18777275, 3.397581)
+
+[node name="msh_pipe-tiny-curve2" parent="FishCabin5" unique_id=1268945994 instance=ExtResource("30_764ux")]
+transform = Transform3D(-1.7885858e-07, 4.091807, -1.7885858e-07, 0, -1.7885856e-07, -4.0918074, -4.0918074, -1.7885856e-07, 7.8181565e-15, -1.89119, 1.6465346, 0.35348552)
+
+[node name="msh_pipe-tiny-curve3" parent="FishCabin5" unique_id=497453300 instance=ExtResource("30_764ux")]
+transform = Transform3D(-4.0918074, -3.5771708e-07, -1.3669698e-21, 3.5771717e-07, -4.0918064, 3.5771717e-07, -3.1272626e-14, 3.5771708e-07, 4.0918074, -0.15522444, 1.6995823, -1.4456222)
+
+[node name="msh_pipe-tiny-curve5" parent="FishCabin5" unique_id=678722638 instance=ExtResource("30_764ux")]
+transform = Transform3D(3.5771725e-07, -3.0892292e-07, -4.0918083, 4.0918083, -1.788586e-07, 3.5771725e-07, -1.7885866e-07, -4.091808, 3.0892295e-07, -1.6196674, 0.86912286, 0.8061084)
+
+[node name="msh_pipe" parent="FishCabin5" unique_id=1621678194 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419405, -1.66324, 0.1505616)
+
+[node name="msh_pipe2" parent="FishCabin5" unique_id=1382214626 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.277165e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953185e-17, 4.371139e-08, 1, 7.54979e-08, 1.9419407, -1.66324, -1.0494384)
+
+[node name="msh_pipe3" parent="FishCabin5" unique_id=1238215008 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.4910022, 1.5786146, 3.4061234)
+
+[node name="msh_pipe4" parent="FishCabin5" unique_id=1539520823 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6910021, 1.5786146, 3.4061234)
+
+[node name="msh_pipe5" parent="FishCabin5" unique_id=2090076308 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 0.43918067, 1.6801233, -1.1447481)
+
+[node name="msh_pipe7" parent="FishCabin5" unique_id=845466646 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.76081926, 1.6801233, -1.1447482)
+
+[node name="msh_pipe9" parent="FishCabin5" unique_id=927615787 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, -0.6667004, 1.1917025, -1.4422903)
+
+[node name="msh_pipe11" parent="FishCabin5" unique_id=648897983 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(1, 0, 5.1878502e-15, -3.26138e-37, 1, 1.1920929e-07, -5.1878506e-15, -1.1920929e-07, 1, -0.4610001, 1.6995823, -1.446732)
+
+[node name="msh_pipe8" parent="FishCabin5" unique_id=633351585 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, 1, -4.371139e-08, -2.2953197e-17, 4.371139e-08, 1, 7.54979e-08, -1.380824, 1.6523103, -1.3579903)
+
+[node name="msh_pipe10" parent="FishCabin5" unique_id=695652187 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-3.2771652e-15, -7.54979e-08, 1, -8.742278e-08, -1, -7.54979e-08, 1, -8.742278e-08, -3.3230712e-15, -1.3138915, 2.5805988, 0.29822046)
+
+[node name="msh_pipe6" parent="FishCabin5" unique_id=538492164 instance=ExtResource("32_b4jiv")]
+transform = Transform3D(-4.371139e-08, -1, -1.1920929e-07, 1, -4.371139e-08, -2.295326e-17, -5.1878506e-15, -1.1920929e-07, 1, 1.6391807, 1.6801233, -1.1447481)
+
+[node name="msh_button_01" parent="FishCabin5" unique_id=649919827 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.2858068)
+
+[node name="msh_button_05" parent="FishCabin5" unique_id=371026311 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.2858068)
+
+[node name="msh_button_06" parent="FishCabin5" unique_id=675825549 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.2858068)
+
+[node name="msh_button_08" parent="FishCabin5" unique_id=230536110 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.2595855, 0.1157054)
+
+[node name="msh_button_09" parent="FishCabin5" unique_id=307976650 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.4158117, 0.1157054)
+
+[node name="msh_button_10" parent="FishCabin5" unique_id=1824965683 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-1.4026818e-07, 3.208962, 0, -3.208962, -1.4026818e-07, 0, 0, 0, 3.208962, -1.5961072, -1.5759412, 0.1157054)
+
+[node name="msh_button_02" parent="FishCabin5" unique_id=330140195 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, 0.5728015)
+
+[node name="msh_button_03" parent="FishCabin5" unique_id=1620932007 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.1297466, -0.68944633)
+
+[node name="msh_button_04" parent="FishCabin5" unique_id=285269757 instance=ExtResource("33_68b7m")]
+transform = Transform3D(-2.4636748e-07, 5.636231, 0, -5.636231, -2.4636748e-07, 0, 0, 0, 5.636231, -1.590692, -1.3899292, -0.68944633)
+
+[node name="msh_joystick-on6" parent="FishCabin5" unique_id=126411483 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.6065075)
+
+[node name="msh_joystick-on7" parent="FishCabin5" unique_id=2045454715 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.4278618)
+
+[node name="msh_joystick-on8" parent="FishCabin5" unique_id=822667133 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.0232606, 0.24957973)
+
+[node name="msh_joystick-on9" parent="FishCabin5" unique_id=330470828 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-2.9095938e-07, 3.853874, -3.3691637e-07, 3.8538742, 2.909594e-07, 3.5762787e-07, 3.576279e-07, -3.3691634e-07, -3.8538742, -1.5451491, -1.0232606, 0.067726225)
+
+[node name="msh_joystick-on10" parent="FishCabin5" unique_id=1075237872 instance=ExtResource("34_vanrq")]
+transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.2361264, -0.458744)
+
+[node name="RedBeaconLight" type="OmniLight3D" parent="FishCabin5" unique_id=1775698089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26442528, -0.1420002, 0.11663818)
+light_color = Color(1, 0.14, 0.08, 1)
+light_energy = 0.0
+omni_range = 19.95
+omni_attenuation = 0.8
+
+[node name="BeaconPlayer" type="AnimationPlayer" parent="FishCabin5" unique_id=1856744183]
+libraries/ = SubResource("AnimationLibrary_beacon")
+autoplay = &"red_blink"
+
+[node name="Structure" type="Node3D" parent="." unique_id=1840672690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -134.44208)
+
+[node name="RedBeaconLight" type="OmniLight3D" parent="Structure" unique_id=1612842714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.590763, 9.685106, 11.7758255)
+light_color = Color(1, 0.14, 0.08, 1)
+light_energy = 0.0
+omni_range = 19.95
+omni_attenuation = 0.8
+
+[node name="BeaconPlayer" type="AnimationPlayer" parent="Structure" unique_id=913996613]
+libraries/ = SubResource("AnimationLibrary_beacon")
+autoplay = &"red_blink"
+
+[node name="msh_wall4" parent="Structure" unique_id=1991166892 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-4.3274272e-07, 0, -9.9, 0, 9.9, 0, 9.9, 0, -4.3274272e-07, -0.48731446, -1.8612273, 7.7234497)
+
+[node name="msh_wall5" parent="Structure" unique_id=1459343651 instance=ExtResource("25_eku7s")]
+transform = Transform3D(7.000356, 0, -7.000357, 0, 9.9, 0, 7.000357, 0, 7.000356, 11.539932, -1.8612273, -6.656952)
+
+[node name="msh_wall6" parent="Structure" unique_id=2038631634 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-7.000357, 0, -7.000356, 0, 9.899999, 0, 7.000356, 0, -7.000357, -20.460068, -1.8612273, 8.343048)
+
+[node name="msh_metal-beam10" parent="Structure" unique_id=1022262437 instance=ExtResource("27_qw82i")]
+transform = Transform3D(7.3625855, 0, 0, 0, 4.496697, 0, 0, 0, 7.3625855, -0.69155025, -1.855866, 9.195328)
+
+[node name="msh_metal-beam11" parent="Structure" unique_id=659622991 instance=ExtResource("27_qw82i")]
+transform = Transform3D(7.3625855, 0, 0, 0, 4.496697, 0, 0, 0, 7.3625855, -22.118149, -1.855866, 9.195328)
+
+[node name="msh_metal-beam12" parent="Structure" unique_id=616312084 instance=ExtResource("27_qw82i")]
+transform = Transform3D(7.3625855, 0, 0, 0, 4.496697, 0, 0, 0, 7.3625855, -0.69155025, 16.130922, 9.195328)
+
+[node name="msh_metal-beam13" parent="Structure" unique_id=1141609491 instance=ExtResource("27_qw82i")]
+transform = Transform3D(7.3625855, 0, 0, 0, 4.496697, 0, 0, 0, 7.3625855, -22.118149, 16.130922, 9.195328)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Structure" unique_id=563352044]
+transform = Transform3D(12.473997, 0, -21.605598, 0, 24.948002, 0, 21.605598, 0, 12.473997, -35.91286, 0.13877249, -14.1141815)
+mesh = SubResource("SphereMesh_qeq5k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structure" unique_id=1581639588]
+transform = Transform3D(12.473997, 0, -21.605598, 0, 24.948002, 0, 21.605598, 0, 12.473997, 12.087143, -1.8612275, -16.114166)
+mesh = SubResource("SphereMesh_qeq5k")
+
+[node name="msh_wall7" parent="Structure" unique_id=390954260 instance=ExtResource("25_eku7s")]
+transform = Transform3D(4.9499993, 0, -8.573651, 0, 9.9, 0, 8.573651, 0, 4.9499993, -78.91282, -1.8612275, -28.114075)
+
+[node name="msh_wall8" parent="Structure" unique_id=1037057288 instance=ExtResource("25_eku7s")]
+transform = Transform3D(9.562665, 0, -2.562309, 0, 9.899999, 0, 2.562309, 0, 9.562665, -75.68712, -1.8612275, -46.581482)
+
+[node name="msh_wall9" parent="Structure" unique_id=1198939811 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-2.562309, 0, -9.562665, 0, 9.899999, 0, 9.562665, 0, -2.562309, -95.89993, -1.8612275, -17.59111)
+
+[node name="msh_metal-beam14" parent="Structure" unique_id=942749913 instance=ExtResource("27_qw82i")]
+transform = Transform3D(6.376186, 0, 3.6812928, 0, 4.496697, 0, -3.6812928, 0, 6.376186, -78.35375, -1.855866, -26.737274)
+
+[node name="msh_metal-beam15" parent="Structure" unique_id=1455238184 instance=ExtResource("27_qw82i")]
+transform = Transform3D(6.376186, 0, 3.6812928, 0, 4.496697, 0, -3.6812928, 0, 6.376186, -96.90973, -1.855866, -16.023972)
+
+[node name="msh_metal-beam16" parent="Structure" unique_id=763813936 instance=ExtResource("27_qw82i")]
+transform = Transform3D(6.376186, 0, 3.6812928, 0, 4.496697, 0, -3.6812928, 0, 6.376186, -78.35375, 16.130922, -26.737274)
+
+[node name="msh_metal-beam17" parent="Structure" unique_id=673954623 instance=ExtResource("27_qw82i")]
+transform = Transform3D(6.376186, 0, 3.6812928, 0, 4.496697, 0, -3.6812928, 0, 6.376186, -96.90973, 16.130922, -16.023972)
+
+[node name="msh_wall10" parent="Structure" unique_id=1069964417 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-7.000357, 0, -7.0003567, 0, 9.9, 0, 7.0003567, 0, -7.000357, 92.55767, -1.8612275, -72.39201)
+
+[node name="msh_wall11" parent="Structure" unique_id=40124540 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-2.3841858e-07, 0, -9.9, 0, 9.9, 0, 9.9, 0, -2.3841858e-07, 111.23069, -1.8612275, -74.055954)
+
+[node name="msh_wall12" parent="Structure" unique_id=745111177 instance=ExtResource("25_eku7s")]
+transform = Transform3D(-9.9, 0, 2.3841858e-07, 0, 9.9, 0, -2.3841858e-07, 0, -9.9, 77.99668, -1.8612275, -86.07677)
+
+[node name="msh_metal-beam18" parent="Structure" unique_id=1282784208 instance=ExtResource("27_qw82i")]
+transform = Transform3D(5.206135, 0, -5.206134, 0, 4.496697, 0, 5.206134, 0, 5.206135, 91.37248, -1.855866, -71.49565)
+
+[node name="msh_metal-beam19" parent="Structure" unique_id=1574962771 instance=ExtResource("27_qw82i")]
+transform = Transform3D(5.206135, 0, -5.206134, 0, 4.496697, 0, 5.206134, 0, 5.206135, 76.22159, -1.855866, -86.646545)
+
+[node name="msh_metal-beam20" parent="Structure" unique_id=699080318 instance=ExtResource("27_qw82i")]
+transform = Transform3D(5.206135, 0, -5.206134, 0, 4.496697, 0, 5.206134, 0, 5.206135, 91.37248, 16.130922, -71.49565)
+
+[node name="msh_metal-beam21" parent="Structure" unique_id=1637881989 instance=ExtResource("27_qw82i")]
+transform = Transform3D(5.206135, 0, -5.206134, 0, 4.496697, 0, 5.206134, 0, 5.206135, 76.22159, 16.130922, -86.646545)

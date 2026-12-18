@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bki1laid858up"]
 
 [ext_resource type="PackedScene" uid="uid://bwcelfqnkygmg" path="res://_Art/mesh/msh_bucket.fbx" id="1_vtl81"]
+[ext_resource type="Material" uid="uid://d2lsbjgc4wimv" path="res://_Art/texture/props/M_Props.tres" id="2_mgq60"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x15ge"]
 size = Vector3(0.1, 2, 2)
@@ -9,6 +10,9 @@ size = Vector3(0.1, 2, 2)
 size = Vector3(2, 0.1, 2)
 
 [node name="msh_bucket" unique_id=1729920643 instance=ExtResource("1_vtl81")]
+
+[node name="msh_bucket" parent="." index="0" unique_id=854817605]
+material_override = ExtResource("2_mgq60")
 
 [node name="Area3D" type="Area3D" parent="." index="1" unique_id=1407948762]
 
