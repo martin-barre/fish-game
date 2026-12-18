@@ -6,13 +6,15 @@
 [sub_resource type="ViewportTexture" id="ViewportTexture_screen"]
 viewport_path = NodePath("SubViewport")
 
-[node name="MoneyScreen" type="Sprite3D" unique_id=516465641 node_paths=PackedStringArray("Viewport", "MoneyLabel")]
+[node name="MoneyScreen" type="Sprite3D" unique_id=516465641 node_paths=PackedStringArray("MoneyLabel", "MultiplierLabel", "BonusLabel", "Animator")]
 pixel_size = 0.0015
 texture_filter = 1
 texture = SubResource("ViewportTexture_screen")
 script = ExtResource("1_script")
-Viewport = NodePath("SubViewport")
-MoneyLabel = NodePath("SubViewport/MoneyScreenUI/MoneyLabel")
+MoneyLabel = NodePath("SubViewport/MoneyScreenUI/Frame/MoneyLabel")
+MultiplierLabel = NodePath("SubViewport/MoneyScreenUI/Frame/MultiplierLabel")
+BonusLabel = NodePath("SubViewport/MoneyScreenUI/Frame/BonusLabel")
+Animator = NodePath("SubViewport/MoneyScreenUI/Frame/AnimationPlayer")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1938475620]
 disable_3d = true

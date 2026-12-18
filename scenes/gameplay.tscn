@@ -563,10 +563,12 @@ line_spacing = 10.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ControlsMemo/InteractArea" unique_id=37425895]
 shape = SubResource("BoxShape3D_t4x03")
 
-[node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
-transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.9319526, 0.11266755, -0.7040329)
+[node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player", "Controller") instance=ExtResource("9_m6b5a")]
+transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.9319526, 0.034686707, -0.7040329)
+offset = Vector2(0, 60)
 texture = SubResource("ViewportTexture_rqnht")
 Player = NodePath("../CameraSystem")
+Controller = NodePath("../FishingManager/FishingController")
 
 [node name="DebtScreen" parent="." unique_id=1516465642 node_paths=PackedStringArray("Player") instance=ExtResource("9_debt")]
 transform = Transform3D(0.058671694, 0.3976057, -0.9156787, 0.04346045, 0.91537154, 0.40025726, 0.99733084, -0.06327958, 0.03642628, 1.368437, -0.2729097, 0.2411865)
@@ -656,7 +658,7 @@ light_energy = 0.75
 [node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
 light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-light_energy = 2.0738425
+light_energy = 2.25
 omni_attenuation = -0.19
 script = ExtResource("14_25e7j")
 base_energy = 2.25

@@ -40,6 +40,11 @@ public partial class FishingController : Node
 	public event Action<Vector3> FishCaught;
 	public event Action<Vector3> CatchSold;
 
+	[Export] public float ComboWindow { get; set; } = 0.2f;
+	[Export] public float ComboMultiplierStep { get; set; } = 0.1f;
+
+	public SellCombo Combo { get; private set; }
+
 	public FishingState State { get; private set; }
 	public FishingModifiers Modifiers { get; private set; }
 	public bool IsActive => _active;
@@ -63,6 +68,7 @@ public partial class FishingController : Node
 	public override void _EnterTree()
 	{
 		(_input, _player, _focusArea, _dialogue) = (Manager.InputManager, Manager.Player, Manager.FocusArea, Manager.Dialogue);
+		Combo ??= new SellCombo(CreditMoney, ComboWindow, ComboMultiplierStep);
 		if (Manager.WaterSurface != null) Pond.Surface = Manager.WaterSurface;
 
 		Water.AreaEntered += OnWaterAreaEntered;
@@ -80,6 +86,7 @@ public partial class FishingController : Node
 
 	public override void _ExitTree()
 	{
+		Combo.Finish();
 		Water.AreaEntered -= OnWaterAreaEntered;
 		Water.AreaExited -= OnWaterAreaExited;
 		Water.BodyEntered -= OnWaterBodyEntered;
@@ -117,6 +124,7 @@ public partial class FishingController : Node
 		if (_input == null) return;
 
 		float dt = (float)delta;
+		Combo.Tick(dt);
 		bool active = UpdateActive();
 		if (!active) Rig.Drive(Vector2.Zero, 1, dt); // inputs off: the hook still rises by itself
 		else if (!ReleaseCooldown.IsStopped()) Rig.Halt();
@@ -328,16 +336,21 @@ public partial class FishingController : Node
 			fish.SetDeferred(CollisionObject3D.PropertyName.CollisionLayer, 0u);
 			fish.SetDeferred(CollisionObject3D.PropertyName.CollisionMask, 0u);
 			int value = Mathf.FloorToInt(fish.Data.Value * (Stats?.GetSellingMult() ?? 1f));
+			Combo.Add(value);
 			GetTree().CreateTimer(0.4).Timeout += () =>
 			{
 				if (!IsInstanceValid(fish)) return;
-				_player?.Stats.AddMoney(value);
 				CatchSold?.Invoke(fish.GlobalPosition);
 				fish.QueueFree();
 			};
 		}
 		else fish.QueueFree();
 		if (_falling.Count == 0 && State != FishingState.Carrying) Bucket.Disappear();
+	}
+
+	private void CreditMoney(int amount)
+	{
+		if (IsInstanceValid(_player)) _player.Stats.AddMoney(amount);
 	}
 
 	private void SetState(FishingState state)

@@ -2,90 +2,83 @@
 
 namespace FishGame.Fishing;
 
-// Écran d'argent diégétique : compteur façon casino + flash + cumul de gain "+XX €"
 public partial class MoneyScreen : Sprite3D
 {
 	[Export] public Player Player { get; set; }
-	[Export] public SubViewport Viewport { get; set; }
+	[Export] public FishingController Controller { get; set; }
 	[Export] public Label MoneyLabel { get; set; }
+	[Export] public Label MultiplierLabel { get; set; }
+	[Export] public Label BonusLabel { get; set; }
+	[Export] public AnimationPlayer Animator { get; set; }
+	[Export] public float RollDuration { get; set; } = 0.3f;
+	[Export] public float BonusDelay { get; set; } = 0.35f;
 
-	private Label _gainLabel;
-	private float _displayedMoney;
-	private int _targetMoney;
-	private int _recentGain;
-	private float _gainTimer;
-	private Color _baseColor = Colors.White;
+	private int _shown;
+	private bool _inCombo;
+	private Tween _roll;
 
 	public override void _Ready()
 	{
-		Texture = Viewport.GetTexture();
-		_baseColor = MoneyLabel.Modulate;
-		MoneyLabel.PivotOffset = MoneyLabel.Size / 2f;
-
-		// Petit label réutilisé dans l'écran pour afficher le gain en cours (+XX €)
-		_gainLabel = new Label
-		{
-			Position = new Vector2(12, 4),
-			Size = new Vector2(200, 34),
-			Modulate = new Color(1f, 0.85f, 0.2f, 0f)
-		};
-		_gainLabel.AddThemeFontSizeOverride("font_size", 22);
-		MoneyLabel.GetParent().AddChild(_gainLabel);
-
+		_shown = Player.Stats.GetMoney();
+		Display(_shown);
 		Player.Stats.Changed += OnMoneyChanged;
-		_targetMoney = Player.Stats.GetMoney();
-		_displayedMoney = _targetMoney;
-		MoneyLabel.Text = $"{_targetMoney} €";
+		Controller.Combo.Stepped += OnComboStep;
+		Controller.Combo.Ended += OnComboEnded;
 	}
 
-	public override void _ExitTree() => Player.Stats.Changed -= OnMoneyChanged;
-
-	public override void _Process(double delta)
+	public override void _ExitTree()
 	{
-		float dt = (float)delta;
-
-		// Compteur qui roule vite façon casino
-		if (!Mathf.IsEqualApprox(_displayedMoney, _targetMoney))
-		{
-			float speed = Mathf.Max(60f, Mathf.Abs(_targetMoney - _displayedMoney) * 10f);
-			_displayedMoney = Mathf.MoveToward(_displayedMoney, _targetMoney, speed * dt);
-			MoneyLabel.Text = $"{Mathf.RoundToInt(_displayedMoney)} €";
-		}
-
-		// Retour progressif de l'échelle et couleur
-		MoneyLabel.Scale = MoneyLabel.Scale.Lerp(Vector2.One, Mathf.Min(12f * dt, 1f));
-		MoneyLabel.Modulate = MoneyLabel.Modulate.Lerp(_baseColor, Mathf.Min(8f * dt, 1f));
-
-		if (_gainTimer > 0f)
-		{
-			_gainTimer -= dt;
-			if (_gainTimer <= 0f) _recentGain = 0;
-			Color c = _gainLabel.Modulate;
-			c.A = Mathf.Clamp(_gainTimer * 2f, 0f, 1f);
-			_gainLabel.Modulate = c;
-		}
+		Player.Stats.Changed -= OnMoneyChanged;
+		Controller.Combo.Stepped -= OnComboStep;
+		Controller.Combo.Ended -= OnComboEnded;
 	}
 
 	private void OnMoneyChanged()
 	{
-		int next = Player.Stats.GetMoney();
-		int diff = next - _targetMoney;
-		_targetMoney = next;
-
-		if (diff > 0)
-		{
-			_recentGain += diff;
-			_gainTimer = 1.4f;
-			_gainLabel.Text = $"+{_recentGain} €";
-			_gainLabel.Modulate = new Color(1f, 0.88f, 0.22f, 1f);
-
-			MoneyLabel.Scale = Vector2.One * 1.18f;
-			MoneyLabel.Modulate = new Color(1f, 0.92f, 0.35f, 1f);
-		}
-		else if (diff < 0)
-		{
-			MoneyLabel.Scale = Vector2.One * 0.92f;
-			MoneyLabel.Modulate = new Color(1f, 0.35f, 0.3f, 1f);
-		}
+		if (!_inCombo) RollToMoney();
 	}
+
+	private void OnComboStep(int subtotal, float multiplier)
+	{
+		_inCombo = true;
+		_roll?.Kill();
+		Display(subtotal);
+		MultiplierLabel.Text = $"x{multiplier:0.0}";
+		MultiplierLabel.Visible = multiplier > 1f;
+		Animator.Stop();
+		Animator.Play("step");
+	}
+
+	private async void OnComboEnded(int subtotal, int total)
+	{
+		BonusLabel.Text = total > subtotal ? $"+{total - subtotal}" : "";
+		Animator.Play("result");
+		Roll(subtotal, total, BonusDelay);
+
+		Variant[] finished = await ToSignal(Animator, AnimationMixer.SignalName.AnimationFinished);
+		if (finished[0].AsStringName() != "result") return;
+
+		_inCombo = false;
+		MultiplierLabel.Visible = BonusLabel.Visible = false;
+		Display(_shown);
+		RollToMoney();
+	}
+
+	private void RollToMoney()
+	{
+		int money = Player.Stats.GetMoney();
+		if (money == _shown) return;
+		Animator.Play(money > _shown ? "gain" : "loss");
+		Roll(_shown, money, 0f);
+		_shown = money;
+	}
+
+	private void Roll(int from, int to, float delay)
+	{
+		_roll?.Kill();
+		_roll = CreateTween();
+		_roll.TweenMethod(Callable.From<float>(Display), (float)from, (float)to, RollDuration).SetDelay(delay);
+	}
+
+	private void Display(float amount) => MoneyLabel.Text = $"{Mathf.RoundToInt(amount)} €";
 }
