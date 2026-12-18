@@ -11,17 +11,21 @@ public partial class NarrativeManager : Node
 	[Export] public Player Player { get; set; }
 	[Export] public FishingController FishingController { get; set; }
 	[Export] public float ThreeMinuteDelay { get; set; } = 180f;
-	[Export] public int DebtGoal { get; set; } = 50000;
+	[Export] public int MidDebtGoal { get; set; } = 100_000;
+	[Export] public int DebtGoal { get; set; } = 1_000_000_000;
 	[Export] public int EmptyCastsBeforeWarning { get; set; } = 3;
 
 	public bool FirstMissTriggered { get; private set; }
 	public bool FirstHorrorTriggered { get; private set; }
 	public bool ThreeMinutesTriggered { get; private set; }
+	public bool MidDebtTriggered { get; private set; }
 	public bool DebtPaidTriggered { get; private set; }
 
 	private readonly Queue<string> _pending = new();
 	private float _elapsed;
 	private int _emptyCastCount;
+	private int _lastMoney;
+	private int _totalEarned;
 
 	public override void _EnterTree()
 	{
@@ -30,7 +34,11 @@ public partial class NarrativeManager : Node
 			FishingController.DuelEnded += OnDuelEnded;
 			FishingController.CastResolved += OnCastResolved;
 		}
-		if (Player != null) Player.Stats.Changed += OnStatsChanged;
+		if (Player != null)
+		{
+			_lastMoney = Player.Stats.GetMoney();
+			Player.Stats.Changed += OnStatsChanged;
+		}
 	}
 
 	public override void _ExitTree()
@@ -113,11 +121,22 @@ public partial class NarrativeManager : Node
 
 	private void OnStatsChanged()
 	{
-		if (DebtPaidTriggered || Player == null) return;
-		if (Player.Stats.GetMoney() >= DebtGoal)
+		if (Player == null) return;
+		int next = Player.Stats.GetMoney();
+		int diff = next - _lastMoney;
+		_lastMoney = next;
+		if (diff <= 0) return;
+
+		_totalEarned += diff;
+		if (!MidDebtTriggered && _totalEarned >= MidDebtGoal)
+		{
+			MidDebtTriggered = true;
+			Enqueue("debt_paid_ending");
+		}
+		if (!DebtPaidTriggered && _totalEarned >= DebtGoal)
 		{
 			DebtPaidTriggered = true;
-			Enqueue("debt_paid_ending");
+			Enqueue("debt_complete_ending");
 		}
 	}
 
