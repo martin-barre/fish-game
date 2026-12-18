@@ -468,6 +468,7 @@ preload_sample_data = true
 script = ExtResource("5_s5y6v")
 
 [node name="RoomPolished" parent="." unique_id=916301027 instance=ExtResource("99_roompolished")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001026392, -0.0010093898, -0.00022369623)
 
 [node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("m_inputManager", "m_shop", "m_ambianceEmitter") instance=ExtResource("1_ctvyo")]
 m_inputManager = NodePath("../InputManager")
@@ -569,7 +570,7 @@ texture = SubResource("ViewportTexture_rqnht")
 Player = NodePath("../CameraSystem")
 
 [node name="DebtScreen" parent="." unique_id=1516465642 node_paths=PackedStringArray("Player") instance=ExtResource("9_debt")]
-transform = Transform3D(0.058671694, 0.3976057, -0.9156787, 0.04346045, 0.91537154, 0.40025726, 0.99733084, -0.06327958, 0.03642628, 1.368437, -0.2729097, 0.2411865)
+transform = Transform3D(0.058671694, 0.3976057, -0.9156787, 0.04346045, 0.91537154, 0.40025726, 0.99733084, -0.06327958, 0.03642628, 1.3645918, -0.27575803, 0.17582273)
 texture = SubResource("ViewportTexture_srvxn")
 Player = NodePath("../CameraSystem")
 StartingDebt = 1000000000
@@ -651,12 +652,12 @@ layer = 2
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=1245496697]
 transform = Transform3D(0.9759149, 0.2073397, -0.06782609, 0.19602606, -0.6970392, 0.6897175, 0.095728375, -0.68640125, -0.72089493, 3.640458, 0, -18.008297)
 light_color = Color(0.59415144, 0.70900977, 0.9569569, 1)
-light_energy = 0.75
+light_energy = 1.25
 
 [node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
 light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-light_energy = 2.0738425
+light_energy = 2.25
 omni_attenuation = -0.19
 script = ExtResource("14_25e7j")
 base_energy = 2.25

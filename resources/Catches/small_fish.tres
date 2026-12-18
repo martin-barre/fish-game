@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="CatchData" format=3 uid="uid://coyv32mk10k6o"]
 
 [ext_resource type="Script" uid="uid://btjw4jmyq4rgk" path="res://scripts/Fishing/Catches/CatchData.cs" id="1_data"]
-[ext_resource type="PackedScene" uid="uid://cx18tb28vg34o" path="res://resources/Fishing/catch_body.tscn" id="2_body"]
 [ext_resource type="PackedScene" uid="uid://b4sat3a6pls3r" path="res://prefabs/Assets/p_fish_01_common.tscn" id="3_visual"]
 
 [resource]
@@ -10,5 +9,4 @@ Name = "Small fish"
 SpawnWeight = 38.0
 Tension = 2.0
 Value = 20
-Model = ExtResource("2_body")
 Visual = ExtResource("3_visual")
