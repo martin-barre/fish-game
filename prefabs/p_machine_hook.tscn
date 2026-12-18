@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://cwp4wbfr8kww1"]
-
-[ext_resource type="PackedScene" uid="uid://cft3p3vwhhd6y" path="res://_Art/mesh/msh_machine-hook.fbx" id="1_avxcd"]
-[ext_resource type="Material" uid="uid://cif2xe1ge8se2" path="res://_Art/texture/MachineHook/M_MachineHook.tres" id="2_2qu4x"]
-
-[node name="msh_machine-hook" unique_id=1756327514 instance=ExtResource("1_avxcd")]
-
-[node name="msh_machine-hook" parent="." index="0" unique_id=1369261753]
-material_override = ExtResource("2_2qu4x")

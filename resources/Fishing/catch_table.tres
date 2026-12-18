@@ -1,86 +1,18 @@
-[gd_resource type="Resource" format=3 uid="uid://ii5fh2s7d607"]
+[gd_resource type="Resource" script_class="CatchTable" format=3 uid="uid://ii5fh2s7d607"]
 
-[ext_resource type="Script" uid="uid://btjw4jmyq4rgk" path="res://scripts/Fishing/Catches/CatchData.cs" id="1_n5tyw"]
-[ext_resource type="Script" uid="uid://o5wf8pdgdsiq" path="res://scripts/Fishing/Catches/CatchTable.cs" id="2_dwb3s"]
-[ext_resource type="PackedScene" path="res://resources/Fishing/catch_cube.tscn" id="3_cube"]
-
-[sub_resource type="Resource" id="Resource_h324u"]
-script = ExtResource("1_n5tyw")
-Name = "Small fish"
-SpawnWeight = 38.0
-Tension = 2.0
-Value = 20
-Model = ExtResource("3_cube")
-
-[sub_resource type="Resource" id="Resource_fm7wc"]
-script = ExtResource("1_n5tyw")
-Name = "Medium fish"
-SpawnWeight = 22.0
-Tension = 3.0
-Value = 40
-Model = ExtResource("3_cube")
-
-[sub_resource type="Resource" id="Resource_6ct7k"]
-script = ExtResource("1_n5tyw")
-Name = "Large fish"
-SpawnWeight = 4.0
-Tension = 4.0
-Value = 100
-Model = ExtResource("3_cube")
-
-[sub_resource type="Resource" id="Resource_tcovu"]
-script = ExtResource("1_n5tyw")
-Name = "Small object"
-SpawnWeight = 19.0
-Model = ExtResource("3_cube")
-
-[sub_resource type="Resource" id="Resource_pcp0x"]
-script = ExtResource("1_n5tyw")
-Name = "Medium object"
-SpawnWeight = 11.0
-Tension = 1.5
-Value = 30
-Model = ExtResource("3_cube")
-
-[sub_resource type="Resource" id="Resource_6toqo"]
-script = ExtResource("1_n5tyw")
-Name = "Large object"
-SpawnWeight = 4.0
-Tension = 3.0
-Value = 50
-Model = ExtResource("3_cube")
-
-[sub_resource type="Resource" id="Resource_tvf0x"]
-script = ExtResource("1_n5tyw")
-Name = "Small horror fish"
-Tension = 8.0
-Value = 150
-Model = ExtResource("3_cube")
-
-[sub_resource type="Resource" id="Resource_nnjil"]
-script = ExtResource("1_n5tyw")
-Name = "Medium horror fish"
-SpawnWeight = 0.5
-Tension = 9.0
-Value = 300
-Model = ExtResource("3_cube")
-
-[sub_resource type="Resource" id="Resource_xc7eo"]
-script = ExtResource("1_n5tyw")
-Name = "Large horror fish"
-SpawnWeight = 0.3
-Tension = 12.0
-Value = 600
-Model = ExtResource("3_cube")
-
-[sub_resource type="Resource" id="Resource_7lyh0"]
-script = ExtResource("1_n5tyw")
-Name = "Horror object"
-SpawnWeight = 0.2
-Tension = 20.0
-Value = 1000
-Model = ExtResource("3_cube")
+[ext_resource type="Script" uid="uid://btjw4jmyq4rgk" path="res://scripts/Fishing/Catches/CatchData.cs" id="1_data"]
+[ext_resource type="Script" uid="uid://o5wf8pdgdsiq" path="res://scripts/Fishing/Catches/CatchTable.cs" id="2_table"]
+[ext_resource type="Resource" uid="uid://coyv32mk10k6o" path="res://resources/Catches/small_fish.tres" id="c0"]
+[ext_resource type="Resource" uid="uid://de3b3mv325dh" path="res://resources/Catches/medium_fish.tres" id="c1"]
+[ext_resource type="Resource" uid="uid://ddjbhqf5hgvpa" path="res://resources/Catches/large_fish.tres" id="c2"]
+[ext_resource type="Resource" uid="uid://cbihi2u50taqj" path="res://resources/Catches/small_object.tres" id="c3"]
+[ext_resource type="Resource" uid="uid://cnt6tvbjj25dg" path="res://resources/Catches/medium_object.tres" id="c4"]
+[ext_resource type="Resource" uid="uid://dibgvcnjbbvkp" path="res://resources/Catches/large_object.tres" id="c5"]
+[ext_resource type="Resource" uid="uid://djnbp1ktkm3k5" path="res://resources/Catches/small_horror_fish.tres" id="c6"]
+[ext_resource type="Resource" uid="uid://dr3uyuywc4l7a" path="res://resources/Catches/medium_horror_fish.tres" id="c7"]
+[ext_resource type="Resource" uid="uid://dynioahoj3o1w" path="res://resources/Catches/large_horror_fish.tres" id="c8"]
+[ext_resource type="Resource" uid="uid://cvhvbp8q0gd61" path="res://resources/Catches/horror_object.tres" id="c9"]
 
 [resource]
-script = ExtResource("2_dwb3s")
-Entries = [SubResource("Resource_h324u"), SubResource("Resource_fm7wc"), SubResource("Resource_6ct7k"), SubResource("Resource_tcovu"), SubResource("Resource_pcp0x"), SubResource("Resource_6toqo"), SubResource("Resource_tvf0x"), SubResource("Resource_nnjil"), SubResource("Resource_xc7eo"), SubResource("Resource_7lyh0")]
+script = ExtResource("2_table")
+Entries = Array[ExtResource("1_data")]([ExtResource("c0"), ExtResource("c1"), ExtResource("c2"), ExtResource("c3"), ExtResource("c4"), ExtResource("c5"), ExtResource("c6"), ExtResource("c7"), ExtResource("c8"), ExtResource("c9")])

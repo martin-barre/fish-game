@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://r4ofa5u57f10"]
+
+[ext_resource type="PackedScene" path="res://prefabs/Assets/p_fish_01_base.tscn" id="1_base"]
+[ext_resource type="Material" uid="uid://c6fc1p2q00qrj" path="res://_Art/texture/FishTexture/Fish01/Fish01rare/M_Fish01_rare.tres" id="2_mat"]
+
+[node name="Fish01Rare" instance=ExtResource("1_base")]
+
+[node name="msh_fish_01" parent="Model/rig_fish_01/Skeleton3D" index="0"]
+material_override = ExtResource("2_mat")

@@ -146,6 +146,10 @@ void fragment() {
     }
 
     private void UpdateLook() {
+        Color gray = new Color(0.45f, 0.45f, 0.45f);
+        bool unavailable = CurrentState is State.Locked or State.TooExpensive;
+        m_name.AddThemeColorOverride("font_color", unavailable ? gray : Green);
+
         bool colored = CurrentState is State.Buyable or State.Maxed;
         float brightness = CurrentState switch {
             State.Buyable or State.Maxed => 1f,
@@ -158,7 +162,7 @@ void fragment() {
         m_iconMaterial.SetShaderParameter("gray", colored ? 0f : 1f);
         m_iconMaterial.SetShaderParameter("brightness", brightness);
 
-        m_frameStyle.BorderColor = m_hovered ? Colors.White : Green;
+        m_frameStyle.BorderColor = m_hovered ? Colors.White : (unavailable ? RED : Green);
         m_frameStyle.SetBorderWidthAll(m_hovered ? 5 : 3);
         m_needs.Visible = m_hovered && CurrentState == State.Locked && m_needsLabel.Text != "";
         m_pips.QueueRedraw();
@@ -172,10 +176,11 @@ void fragment() {
         const float height = 14f;
         float width = Mathf.Min(40f, (Size.X * 0.7f - gap * (m_total - 1)) / m_total);
         float x = (Size.X - (width * m_total + gap * (m_total - 1))) / 2f;
+        Color pipColor = CurrentState is State.Locked or State.TooExpensive ? new Color(0.45f, 0.45f, 0.45f) : Green;
         for (int i = 0; i < m_total; i++) {
             Rect2 pip = new Rect2(x, 0, width, height);
-            DrawPill(pip, Green);
-            DrawPill(pip.Grow(-2.5f), i < m_owned ? Green : Colors.Black);
+            DrawPill(pip, pipColor);
+            DrawPill(pip.Grow(-2.5f), i < m_owned ? pipColor : Colors.Black);
             x += width + gap;
         }
     }

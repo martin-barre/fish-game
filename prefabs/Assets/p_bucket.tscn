@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bki1laid858up"]
+
+[ext_resource type="PackedScene" uid="uid://bwcelfqnkygmg" path="res://_Art/mesh/msh_bucket.fbx" id="1_vtl81"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x15ge"]
+size = Vector3(0.1, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k0akp"]
+size = Vector3(2, 0.1, 2)
+
+[node name="msh_bucket" unique_id=1729920643 instance=ExtResource("1_vtl81")]
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=1407948762]
+
+[node name="CollisionShape3D1" type="CollisionShape3D" parent="Area3D" index="0" unique_id=79439722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0, 0)
+shape = SubResource("BoxShape3D_x15ge")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" index="1" unique_id=247413715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 0)
+shape = SubResource("BoxShape3D_x15ge")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Area3D" index="2" unique_id=591675868]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0.95)
+shape = SubResource("BoxShape3D_x15ge")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Area3D" index="3" unique_id=1622930612]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, -0.95)
+shape = SubResource("BoxShape3D_x15ge")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Area3D" index="4" unique_id=1550134174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9500001, 0)
+shape = SubResource("BoxShape3D_k0akp")

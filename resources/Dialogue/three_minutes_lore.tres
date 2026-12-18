@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3 uid="uid://cndr60jvjsk6c"]
+
+[ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="1_dline"]
+[ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="2_dseq"]
+
+[sub_resource type="Resource" id="Resource_3m0"]
+script = ExtResource("1_dline")
+Text = "still here, fresh meat? sector four’s crane went quiet an hour ago… another debtor who stopped pulling."
+CharactersPerSecond = 23.0
+
+[sub_resource type="Resource" id="Resource_3m1"]
+script = ExtResource("1_dline")
+Text = "[shake rate=20 level=8][color=#c23326]*chuckles*[/color][/shake] i took a liking to you, fresh meat… so let me give you a little tour of where you actually are."
+CharactersPerSecond = 23.0
+CameraShake = 0.02
+TriggerKnock = true
+
+[sub_resource type="Resource" id="Resource_3m3"]
+script = ExtResource("1_dline")
+Text = "even if you somehow crawled out of this pit, everywhere is the exact same. [shake rate=24 level=12][color=#c23326]*laugh*[/color][/shake] "
+CharactersPerSecond = 21.0
+CameraShake = 0.03
+
+[sub_resource type="Resource" id="Resource_3m2"]
+script = ExtResource("1_dline")
+Text = "this lake is just the inside of a [color=#c23326]bukvrak’s[/color] jaw. and guess what? "
+CharactersPerSecond = 22.0
+CameraShake = 0.035
+TriggerKnock = true
+
+[sub_resource type="Resource" id="Resource_dwp7m"]
+script = ExtResource("1_dline")
+Text = "there isn’t just one… this whole sea is full of them."
+TriggerKnock = true
+metadata/_custom_type_script = "uid://bc3006fgv1oin"
+
+[sub_resource type="Resource" id="Resource_cuhkl"]
+script = ExtResource("1_dline")
+Text = "did i break your little hope, my sweet fresh meat? [shake rate=24 level=12][color=#c23326]*laugh*[/color][/shake]\""
+TriggerKnock = true
+metadata/_custom_type_script = "uid://bc3006fgv1oin"
+
+[resource]
+script = ExtResource("2_dseq")
+Id = "three_minutes_lore"
+Lines = Array[ExtResource("1_dline")]([SubResource("Resource_3m0"), SubResource("Resource_3m1"), SubResource("Resource_3m3"), SubResource("Resource_3m2"), SubResource("Resource_dwp7m"), SubResource("Resource_cuhkl")])

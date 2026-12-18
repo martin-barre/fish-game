@@ -17,13 +17,23 @@ public partial class Pond : Node3D
 	public int Capacity { get; set; } = 8;
 	public float RespawnDelay { get; set; } = 4f;     // s between a fish leaving and its replacement
 	public float SpawnRateScaling { get; set; }       // > 0 favours valuable fish (see CatchTable.Pick)
+	public float MagnetRadius { get; set; }           // m: fish within it swim towards MagnetPoint (0 = off)
+	public Vector3 MagnetPoint { get; set; }          // global point the magnet pulls towards (projected on the pond plane)
 	public Node3D Surface { get; set; } // optional visible water: its height wins over the Pond node height
 	public float SurfaceY => IsInstanceValid(Surface) ? Surface.GlobalPosition.Y : GlobalPosition.Y;
+
+	// Plane points where the bucket can rise: fish never spawn or swim within Settings.BucketClearance of them
+	private readonly List<Vector2> _keepOut = [];
+
+	public void AddKeepOut(Vector3 globalPoint)
+	{
+		_keepOut.Add(ToPlane(globalPoint));
+		foreach (PondFish fish in _fishes) fish.PlanePosition = PushOutOfKeepOut(fish.PlanePosition); // fish already spawned there
+	}
 
 	private readonly RandomNumberGenerator _rng = new();
 	private readonly List<PondFish> _fishes = [];
 	private readonly List<double> _respawnAt = []; // pond time of each pending spawn, oldest first
-	private StandardMaterial3D _shadowMaterial;
 	private double _time;
 	private bool _filled;
 
@@ -31,7 +41,6 @@ public partial class Pond : Node3D
 	{
 		Settings ??= new PondSettings();
 		_rng.Randomize();
-		_shadowMaterial = MakeShadowMaterial(Settings.ShadowColor);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -43,15 +52,14 @@ public partial class Pond : Node3D
 		Steer((float)delta);
 	}
 
-	// Fish whose shadow centre is within radius of the point, on the horizontal plane,
-	// at most maxCount of them: the closest ones win, the rest stay in the pond
+	// Fish whose Trigger sphere touches the circle of radius around the point, on the horizontal plane
+	// (the pool of the hook light), at most maxCount of them: the closest ones win, the rest stay in the pond
 	public List<PondFish> FindInRadius(Vector3 globalPoint, float radius, int maxCount = int.MaxValue)
 	{
 		Vector2 center = ToPlane(globalPoint);
-		float radiusSquared = radius * radius;
 		List<PondFish> found = [];
 		foreach (PondFish fish in _fishes)
-			if (fish.PlanePosition.DistanceSquaredTo(center) <= radiusSquared) found.Add(fish);
+			if (fish.PlanePosition.DistanceTo(center) - fish.Radius <= radius) found.Add(fish);
 		if (found.Count <= maxCount) return found;
 		found.Sort((a, b) => a.PlanePosition.DistanceSquaredTo(center).CompareTo(b.PlanePosition.DistanceSquaredTo(center)));
 		return found.GetRange(0, Mathf.Max(maxCount, 0));
@@ -109,8 +117,9 @@ public partial class Pond : Node3D
 
 	private void Spawn()
 	{
-		PondFish fish = PondFish.Create(CatchTable.Pick(SpawnRateScaling), Settings, _shadowMaterial);
+		PondFish fish = PondFish.Create(CatchTable.Pick(SpawnRateScaling), Settings);
 		fish.PlanePosition = Area.RandomPoint(_rng);
+		for (int tries = 0; tries < 20 && InKeepOut(fish.PlanePosition, 0f); tries++) fish.PlanePosition = Area.RandomPoint(_rng);
 		fish.WanderAngle = _rng.Randf() * Mathf.Tau;
 		fish.Velocity = Vector2.FromAngle(fish.WanderAngle) * Settings.SwimSpeed;
 		AddChild(fish);
@@ -124,6 +133,7 @@ public partial class Pond : Node3D
 	private void Steer(float delta)
 	{
 		PondSettings s = Settings;
+		Vector2 magnet = ToPlane(MagnetPoint);
 		float separationSquared = s.SeparationRadius * s.SeparationRadius;
 
 		foreach (PondFish fish in _fishes)
@@ -157,22 +167,57 @@ public partial class Pond : Node3D
 					steer += inward * s.BoundaryWeight;
 					fish.WanderAngle = Mathf.LerpAngle(fish.WanderAngle, inward.Angle(), Mathf.Min(delta * 2f, 1f)); // stop wandering into the wall
 				}
-				desired = steer.LengthSquared() > 0.0001f ? steer.Normalized() : Vector2.Zero;
+				foreach (Vector2 spot in _keepOut)
+				{
+					Vector2 away = fish.PlanePosition - spot;
+					float reach = s.BucketClearance + s.BoundaryMargin;
+					if (away.LengthSquared() < reach * reach && away.LengthSquared() > 0.0001f) steer += away.Normalized() * s.BucketAvoidWeight;
+				}
 				speed = s.SwimSpeed;
+				Vector2 toMagnet = magnet - fish.PlanePosition;
+				float magnetDistance = toMagnet.Length();
+				if (MagnetRadius > 0f && magnetDistance < MagnetRadius && magnetDistance > s.MagnetHoldRadius)
+				{
+					// Stronger near the point, fading out at the edge; pulled fish swim faster
+					float pull = 1f - magnetDistance / MagnetRadius;
+					steer += toMagnet / magnetDistance * s.MagnetWeight * (0.4f + 0.6f * pull);
+					speed *= Mathf.Lerp(1f, s.MagnetSpeedBoost, pull);
+				}
+				desired = steer.LengthSquared() > 0.0001f ? steer.Normalized() : Vector2.Zero;
 			}
 
 			fish.Velocity = fish.Velocity.MoveToward(desired * speed, s.Acceleration * (fish.FleeTimeLeft > 0f ? 4f : 1f) * delta);
-			fish.PlanePosition = Area.Clamp(fish.PlanePosition + fish.Velocity * delta);
+			fish.PlanePosition = PushOutOfKeepOut(Area.Clamp(fish.PlanePosition + fish.Velocity * delta));
 			Place(fish, delta, snapRotation: false);
-			fish.Animate(delta, fish.Velocity.Length() / Mathf.Max(s.FleeSpeed, 0.01f));
 		}
+	}
+
+	private bool InKeepOut(Vector2 point, float margin)
+	{
+		float radius = Settings.BucketClearance + margin;
+		foreach (Vector2 spot in _keepOut)
+			if (point.DistanceSquaredTo(spot) < radius * radius) return true;
+		return false;
+	}
+
+	// Hard limit, even while fleeing: a fish inside a keep-out circle is moved back to its edge
+	private Vector2 PushOutOfKeepOut(Vector2 point)
+	{
+		foreach (Vector2 spot in _keepOut)
+		{
+			Vector2 away = point - spot;
+			if (away.LengthSquared() >= Settings.BucketClearance * Settings.BucketClearance) continue;
+			Vector2 direction = away.LengthSquared() > 0.0001f ? away.Normalized() : Vector2.Down;
+			point = spot + direction * Settings.BucketClearance;
+		}
+		return point;
 	}
 
 	private void Place(PondFish fish, float delta, bool snapRotation)
 	{
 		// Height in world space: the sea is flat even when the fishing prefab is slightly tilted
 		fish.Position = new Vector3(fish.PlanePosition.X, 0f, fish.PlanePosition.Y);
-		fish.GlobalPosition = fish.GlobalPosition with { Y = SurfaceY - Settings.ShadowDepth };
+		fish.GlobalPosition = fish.GlobalPosition with { Y = SurfaceY - Settings.SwimDepth };
 		if (fish.Velocity.LengthSquared() < 0.0001f) return;
 
 		// Forward is -Z: face the velocity
@@ -180,13 +225,4 @@ public partial class Pond : Node3D
 		float weight = snapRotation ? 1f : Mathf.Min(Settings.TurnSpeed * delta, 1f);
 		fish.Rotation = new Vector3(0f, Mathf.LerpAngle(fish.Rotation.Y, yaw, weight), 0f);
 	}
-
-	private static StandardMaterial3D MakeShadowMaterial(Color color) => new()
-	{
-		AlbedoColor = color,
-		ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-		Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-		DisableFog = true, // the fog of the pit would wash them out
-		RenderPriority = 1, // drawn after the water surface
-	};
 }

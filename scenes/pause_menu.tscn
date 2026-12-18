@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://druji4ajm8vik" path="res://scripts/Menu/PauseMenu.cs" id="1_pause_script"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="2_shake_shader"]
 [ext_resource type="AudioStream" uid="uid://boe1yqmhe6hc0" path="res://banks/Desktop/Lever_Bottomv2.wav" id="3_test_sound"]
+[ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="4_fmod_ui"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_title_shake"]
 shader = ExtResource("2_shake_shader")
@@ -57,9 +58,10 @@ content_margin_top = 18.0
 content_margin_bottom = 18.0
 bg_color = Color(0.92, 0.28, 0.22, 1)
 
-[node name="PauseMenu" type="CanvasLayer" unique_id=1531042402 node_paths=PackedStringArray("Panel", "ContinueButton", "QuitButton", "VolumeSlider", "VolumeLabel")]
+[node name="PauseMenu" type="CanvasLayer" unique_id=1531042402 node_paths=PackedStringArray("m_uiClick", "Panel", "ContinueButton", "QuitButton", "VolumeSlider", "VolumeLabel")]
 process_mode = 3
 script = ExtResource("1_pause_script")
+m_uiClick = NodePath("UiClick")
 TestSound = ExtResource("3_test_sound")
 Panel = NodePath("Overlay")
 ContinueButton = NodePath("Overlay/MenuColumn/ContinueButton")
@@ -160,3 +162,8 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_plain")
 text = "Quit"
 flat = true
 alignment = 0
+
+[node name="UiClick" type="FmodEventEmitter3D" parent="." unique_id=1584066381]
+event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
+script = ExtResource("4_fmod_ui")
+AutoPlay = false

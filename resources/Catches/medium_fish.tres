@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CatchData" format=3 uid="uid://de3b3mv325dh"]
+
+[ext_resource type="Script" uid="uid://btjw4jmyq4rgk" path="res://scripts/Fishing/Catches/CatchData.cs" id="1_data"]
+[ext_resource type="PackedScene" uid="uid://cx18tb28vg34o" path="res://resources/Fishing/catch_body.tscn" id="2_body"]
+[ext_resource type="PackedScene" uid="uid://buy8b52lxthhf" path="res://prefabs/Assets/p_fish_02_common.tscn" id="3_visual"]
+
+[resource]
+script = ExtResource("1_data")
+Name = "Medium fish"
+SpawnWeight = 22.0
+Tension = 3.0
+Value = 40
+Model = ExtResource("2_body")
+Visual = ExtResource("3_visual")

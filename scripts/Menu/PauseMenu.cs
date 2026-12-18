@@ -1,3 +1,4 @@
+using FmodGodot;
 using Godot;
 
 namespace FishGame.Menu;
@@ -5,7 +6,8 @@ namespace FishGame.Menu;
 // Menu pause avec Échap : Continuer, Volume et Quitter vers le menu principal
 public partial class PauseMenu : CanvasLayer
 {
-	[Export] public PackedScene MainMenuScene { get; set; }
+	[Export] private FmodEventEmitter3D m_uiClick;
+	[Export(PropertyHint.File, "*.tscn")] public string MainMenuScenePath { get; set; } = "res://scenes/main_menu.tscn";
 	[Export] public AudioStream TestSound { get; set; }
 	[Export] public Control Panel { get; set; }
 	[Export] public Button ContinueButton { get; set; }
@@ -19,7 +21,11 @@ public partial class PauseMenu : CanvasLayer
 	{
 		GameAudio.Configured = true;
 		Panel.Visible = false;
-		ContinueButton.Pressed += () => SetPaused(false);
+		ContinueButton.Pressed += () =>
+		{
+			PlayClick();
+			SetPaused(false);
+		};
 		QuitButton.Pressed += OnQuitPressed;
 
 		if (VolumeSlider != null)
@@ -65,9 +71,15 @@ public partial class PauseMenu : CanvasLayer
 
 	private void OnQuitPressed()
 	{
+		PlayClick();
 		GameAudio.StopTestSound();
 		GetTree().Paused = false;
-		if (MainMenuScene != null) GetTree().ChangeSceneToPacked(MainMenuScene);
+		if (!string.IsNullOrEmpty(MainMenuScenePath)) GetTree().ChangeSceneToFile(MainMenuScenePath);
 		else GetTree().Quit();
+	}
+
+	private void PlayClick()
+	{
+		if (IsInstanceValid(m_uiClick)) m_uiClick.Start();
 	}
 }

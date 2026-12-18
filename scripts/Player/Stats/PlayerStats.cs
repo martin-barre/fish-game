@@ -8,7 +8,7 @@ public class PlayerStats {
     private float m_numberOfFishPerThrow = 1;
     private float m_sellingMult = 1f;
     private float m_fishingSpeedMult = 1f;
-    private float m_bonusAutoClicksPerSecond = 0f;
+    private float m_magnetRadius = 0f;        // m around the aimed point where fish are attracted
     private float m_horrorScaling = 0.02f;
     private float m_net = 0f;                // catch radius (m) around the hook
     private float m_pondCapacity = 0f;       // fish in the pond at once
@@ -58,7 +58,7 @@ public class PlayerStats {
             BaseStat.NumberOfFishPerThrow => m_numberOfFishPerThrow,
             BaseStat.SellingMult => m_sellingMult,
             BaseStat.FishSpeedMult => m_fishingSpeedMult,
-            BaseStat.BonusAutoClick => m_bonusAutoClicksPerSecond,
+            BaseStat.Magnet => m_magnetRadius,
             BaseStat.FishSpawnRate => m_horrorScaling,
             BaseStat.Net => m_net,
             BaseStat.PondCapacity => m_pondCapacity,
@@ -126,7 +126,7 @@ public class PlayerStats {
             case BaseStat.NumberOfFishPerThrow: SetFishPerThrow((int)upgrade.Value); break;
             case BaseStat.SellingMult: SetSellingMult(upgrade.Value); break;
             case BaseStat.FishSpeedMult: SetFishingSpeedMult(upgrade.Value); break;
-            case BaseStat.BonusAutoClick: SetBonusAutoClicksPerSecond(upgrade.Value); break;
+            case BaseStat.Magnet: SetMagnetRadius(upgrade.Value); break;
             case BaseStat.FishSpawnRate: SetFishSpawnScaling(upgrade.Value); break;
             case BaseStat.Net: SetNet(upgrade.Value); break;
             case BaseStat.PondCapacity: SetPondCapacity(upgrade.Value); break;
@@ -164,8 +164,8 @@ public class PlayerStats {
         return m_fishingSpeedMult;
     }
 
-    public float GetBonusAutoClicksPerSecond() {
-        return m_bonusAutoClicksPerSecond;
+    public float GetMagnetRadius() {
+        return m_magnetRadius;
     }
 
     public float GetFishSpawnScaling() {
@@ -196,8 +196,8 @@ public class PlayerStats {
         m_fishingSpeedMult = newFishingSpeedMult;
     }
 
-    public void SetBonusAutoClicksPerSecond(float newAutoClickPerSecond) {
-        m_bonusAutoClicksPerSecond = newAutoClickPerSecond;
+    public void SetMagnetRadius(float newMagnetRadius) {
+        m_magnetRadius = newMagnetRadius;
     }
 
     public void SetFishSpawnScaling(float newHorrorScaling) {

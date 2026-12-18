@@ -12,7 +12,8 @@ public readonly record struct FishingModifiers(
 	float ReelSpeed,        // hook descent and rise speed multiplier
 	int PondCapacity,       // fish in the pond at once
 	float RespawnDelay,     // s before a taken fish is replaced
-	float SpawnRateScaling) // > 0 favours valuable fish
+	float SpawnRateScaling, // > 0 favours valuable fish
+	float MagnetRadius)     // m around the aimed point where fish swim towards it (0 = no magnet)
 {
 	public static FishingModifiers From(PlayerStats stats, FishingBalance balance)
 	{
@@ -21,8 +22,8 @@ public readonly record struct FishingModifiers(
 		// Absolute stats (net, pond): the upgrade value replaces the base when it is higher
 		float catchRadius = Mathf.Max(balance.BaseCatchRadius, stats?.GetNet() ?? 0f);
 		int pondCapacity = Mathf.Max(balance.BasePondCapacity, Mathf.RoundToInt(stats?.GetPondCapacity() ?? 0f));
-		// Reel speed: the stat is a time multiplier (lower = faster cast)
-		float reelSpeed = 1f / Mathf.Max(stats?.GetFishingSpeedMult() ?? 1f, 0.05f);
+		// Reel speed: the stat is a speed multiplier (higher = faster descent and rise)
+		float reelSpeed = Mathf.Max(stats?.GetFishingSpeedMult() ?? 1f, 0.05f);
 		float respawnDelay = Mathf.Max(balance.BaseRespawnDelay * (stats?.GetRespawnRateMult() ?? 1f), balance.MinRespawnDelay);
 		// Hooks per cast: starts at 1, the hooks upgrade raises it
 		int maxCatch = Mathf.Max(balance.BaseCatchPerCast, Mathf.RoundToInt(stats?.GetFishPerThrow() ?? 0f));
@@ -35,6 +36,7 @@ public readonly record struct FishingModifiers(
 			ReelSpeed: reelSpeed,
 			PondCapacity: pondCapacity,
 			RespawnDelay: respawnDelay,
-			SpawnRateScaling: stats?.GetFishSpawnScaling() ?? 0f);
+			SpawnRateScaling: stats?.GetFishSpawnScaling() ?? 0f,
+			MagnetRadius: stats?.GetMagnetRadius() ?? 0f);
 	}
 }

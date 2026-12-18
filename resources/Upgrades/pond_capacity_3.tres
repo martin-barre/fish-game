@@ -1,9 +1,8 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://b0i81uxh4k4mq"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://ck1wh6eotvm44"]
 
+[ext_resource type="Texture2D" uid="uid://dvprvjtb1y5wk" path="res://_Art/ui/icon_pond_capacity.png" id="1_mbiot"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
-[ext_resource type="Texture2D" uid="uid://dvprvjtb1y5wk" path="res://_Art/ui/icone ugrade spawnrate.png" id="3_icon"]
-[ext_resource type="Resource" uid="uid://4ehmuh5e712t" path="res://resources/Upgrades/net_3.tres" id="4_req"]
 
 [sub_resource type="Resource" id="Resource_stat"]
 script = ExtResource("2_stat")
@@ -12,9 +11,9 @@ Tier = 2
 
 [resource]
 script = ExtResource("1_upgrade")
-Name = "Pond 3"
-Cost = 12000
-RequiredUpgrades = Array[ExtResource("1_upgrade")]([ExtResource("4_req")])
+Name = "Pond Capacity 3"
+Description = "Increases max fish in the pit."
+Cost = 24000
 Stat = SubResource("Resource_stat")
 Value = 24.0
-LogoImage = ExtResource("3_icon")
+LogoImage = ExtResource("1_mbiot")

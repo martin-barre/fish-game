@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://dcfpo2n0yptpj"]
+
+[ext_resource type="Texture2D" uid="uid://ck4lltfyw7va" path="res://_Art/ui/icon_grab_size.png" id="1_ac8kc"]
+[ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="2_wwlle"]
+[ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="3_t7rwi"]
+
+[sub_resource type="Resource" id="Resource_stat"]
+script = ExtResource("3_t7rwi")
+BaseStat = 7
+Tier = 1
+
+[resource]
+script = ExtResource("2_wwlle")
+Name = "Grab Size 2"
+Description = "Increases hook catch radius."
+Cost = 1100
+Stat = SubResource("Resource_stat")
+Value = 1.8
+LogoImage = ExtResource("1_ac8kc")

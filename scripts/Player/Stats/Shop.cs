@@ -38,8 +38,8 @@ public partial class Shop : Node3D {
 	private static readonly Color MONEY_ORANGE = new Color("ff7a00");
 
 	private const float MARGIN = 22f;
-	private const float HEADER_HEIGHT = 90f;
-	private const float FOOTER_HEIGHT = 120f;
+	private const float HEADER_HEIGHT = 100f;
+	private const float FOOTER_HEIGHT = 86f;
 
 	private PlayerStats m_playerStats;
 
@@ -49,8 +49,7 @@ public partial class Shop : Node3D {
 
 	private Control m_buttonLayer;
 	private Label m_moneyLabel;
-	private Label m_footerName;
-	private Label m_footerPrice;
+	private Label m_headerDescription;
 	private Label m_footerDescription;
 	private ColorRect m_cursor;
 
@@ -182,21 +181,16 @@ public partial class Shop : Node3D {
 	}
 
 	private void UpdateFooter() {
-		if (m_hovered == null || m_playerStats == null) {
-			m_footerName.Text = "» Upgrade : -";
-			m_footerPrice.Text = "» Price : -";
-			m_footerDescription.Text = "";
-			return;
-		}
+		string desc = (m_hovered != null && m_playerStats != null) ? m_hovered.Button.Current.Description : "";
+		m_headerDescription.Text = desc;
+		m_footerDescription.Text = desc;
 
-		Upgrade up = m_hovered.Button.Current;
-		m_footerName.Text = $"» Upgrade : {up.Name}";
-		m_footerDescription.Text = up.Description;
-		m_footerPrice.Text = m_hovered.Button.CurrentState switch {
-			ShopButton.State.Maxed => "» Price : Maxed",
-			ShopButton.State.Locked => $"» Needs : {string.Join(", ", m_playerStats.GetMissingRequirements(up).ConvertAll(u => u.Name))}",
-			_ => $"» Price : {up.Cost}€",
-		};
+		if (m_hovered != null) {
+			float cardCenterX = m_buttonLayer.Position.X + (m_hovered.Button.Position.X + m_hovered.Button.Size.X / 2f) * m_buttonLayer.Scale.X;
+			float boxX = Mathf.Clamp(cardCenterX - 240f, MARGIN + 14f, m_resolution.X - 494f);
+			m_headerDescription.Position = new Vector2(boxX, 46f);
+			m_footerDescription.Position = new Vector2(boxX, m_resolution.Y - FOOTER_HEIGHT + 10f);
+		}
 	}
 
 	private static bool IsMultiplier(BaseStat stat) {
@@ -336,11 +330,17 @@ public partial class Shop : Node3D {
 			});
 		}
 
-		m_moneyLabel = MakeLabel("", 34, new Vector2(m_resolution.X / 2f, MARGIN + 6), new Vector2(m_resolution.X / 2f - MARGIN - 14, 50), MONEY_YELLOW);
+		m_moneyLabel = MakeLabel("", 32, new Vector2(m_resolution.X - 380f - MARGIN - 36f, 18f), new Vector2(380f, 40f), MONEY_YELLOW);
 		m_moneyLabel.HorizontalAlignment = HorizontalAlignment.Right;
 		m_moneyLabel.AddThemeColorOverride("font_outline_color", MONEY_ORANGE);
 		m_moneyLabel.AddThemeConstantOverride("outline_size", 6);
 		root.AddChild(m_moneyLabel);
+
+		m_headerDescription = MakeLabel("", 28, new Vector2(MARGIN + 14f, 46f), new Vector2(480f, 48f), GREEN);
+		m_headerDescription.HorizontalAlignment = HorizontalAlignment.Center;
+		m_headerDescription.VerticalAlignment = VerticalAlignment.Center;
+		m_headerDescription.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+		root.AddChild(m_headerDescription);
 
 		float footerTop = m_resolution.Y - FOOTER_HEIGHT;
 		ShopLines separators = new ShopLines { Size = m_resolution, MouseFilter = Control.MouseFilterEnum.Ignore, Width = 3f, Dash = 10f, Gap = 7f };
@@ -351,14 +351,10 @@ public partial class Shop : Node3D {
 		m_buttonLayer = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
 		root.AddChild(m_buttonLayer);
 
-		m_footerName = MakeLabel("", 26, new Vector2(MARGIN + 14, footerTop + 18), new Vector2(460, 36), GREEN);
-		m_footerPrice = MakeLabel("", 26, new Vector2(MARGIN + 14, footerTop + 58), new Vector2(460, 36), GREEN);
-		m_footerDescription = MakeLabel("", 24, new Vector2(500, footerTop + 14), new Vector2(m_resolution.X - 500 - MARGIN - 14, FOOTER_HEIGHT - 36), GREEN);
+		m_footerDescription = MakeLabel("", 28, new Vector2(MARGIN + 14f, footerTop + 10f), new Vector2(480f, FOOTER_HEIGHT - 20f), GREEN);
 		m_footerDescription.HorizontalAlignment = HorizontalAlignment.Center;
 		m_footerDescription.VerticalAlignment = VerticalAlignment.Center;
 		m_footerDescription.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-		root.AddChild(m_footerName);
-		root.AddChild(m_footerPrice);
 		root.AddChild(m_footerDescription);
 
 		m_cursor = new ColorRect { Color = Colors.White, Size = new Vector2(10, 10), Visible = false };

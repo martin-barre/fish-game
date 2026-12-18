@@ -21,14 +21,26 @@ public partial class DialogueDoor : Node3D
 	[Export] public FmodEventEmitter3D KnockFmodEmitter { get; set; }
 	[Export] public FmodEventEmitter3D AlarmFmodEmitter { get; set; }
 	[Export] public FmodEventEmitter3D HatchFmodEmitter { get; set; }
+	[Export] public float AlarmDialogueVolume { get; set; } = 0.2f;
 
 	private bool _isOpen;
+	private bool _alarmActive;
+	private float _alarmNormalVolume = 1f;
 
 	public override void _Ready()
 	{
 		if (AlarmLight != null) AlarmLight.LightEnergy = 0f;
 		if (Eyes != null) Eyes.Visible = false;
+		if (IsInstanceValid(AlarmFmodEmitter)) _alarmNormalVolume = AlarmFmodEmitter.Volume;
 		SetInteractable(true);
+	}
+
+	public override void _Process(double delta)
+	{
+		if (_alarmActive && IsInstanceValid(AlarmFmodEmitter) && !AlarmFmodEmitter.IsPlaying())
+		{
+			AlarmFmodEmitter.Start();
+		}
 	}
 
 	// Appelé quand un événement démarre : on rend la porte cliquable + coups/alarme (la trappe s'ouvre au clic)
@@ -45,6 +57,7 @@ public partial class DialogueDoor : Node3D
 	{
 		SetInteractable(false);
 		SetOpen(true);
+		if (IsInstanceValid(AlarmFmodEmitter)) AlarmFmodEmitter.Volume = AlarmDialogueVolume;
 	}
 
 	// Appelé quand le dialogue s'arrête : on ferme la trappe et on coupe l'alarme
@@ -52,11 +65,14 @@ public partial class DialogueDoor : Node3D
 	{
 		SetOpen(keepCalling);
 		SetInteractable(true);
+		if (IsInstanceValid(AlarmFmodEmitter)) AlarmFmodEmitter.Volume = _alarmNormalVolume;
 
 		if (!keepCalling)
 		{
+			_alarmActive = false;
 			if (AlarmPlayer != null) AlarmPlayer.Stop();
 			if (AlarmLight != null) AlarmLight.LightEnergy = 0f;
+			if (IsInstanceValid(AlarmFmodEmitter)) AlarmFmodEmitter.Stop();
 		}
 	}
 
@@ -70,8 +86,13 @@ public partial class DialogueDoor : Node3D
 	// Lance l'animation d'alarme
 	public void PlayAlarm()
 	{
+		_alarmActive = true;
 		if (AlarmPlayer != null) AlarmPlayer.Play("alarm_blink");
-		if (IsInstanceValid(AlarmFmodEmitter)) AlarmFmodEmitter.Start();
+		if (IsInstanceValid(AlarmFmodEmitter))
+		{
+			AlarmFmodEmitter.Volume = _isOpen ? AlarmDialogueVolume : _alarmNormalVolume;
+			AlarmFmodEmitter.Start();
+		}
 	}
 
 	public bool OwnsCollider(GodotObject collider)
@@ -106,12 +127,12 @@ public partial class DialogueDoor : Node3D
 
 		if (open) {
 			HatchPlayer.Play("hatch_open");
-			m_open.Start();
+			if (IsInstanceValid(m_open)) m_open.Start();
 		}
 
 		else {
 			HatchPlayer.PlayBackwards("hatch_open");
-			m_close.Start();
+			if (IsInstanceValid(m_close)) m_close.Start();
 		}
 	}
 }

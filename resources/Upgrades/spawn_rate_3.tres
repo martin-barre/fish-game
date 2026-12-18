@@ -1,20 +1,19 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://dafehq18ym2fb"]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://jwbfnqwasnv"]
 
+[ext_resource type="Texture2D" uid="uid://dv6ppf55ok843" path="res://_Art/ui/icon_spawn_rate.png" id="1_cocv6"]
 [ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="1_upgrade"]
 [ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="2_stat"]
-[ext_resource type="Resource" uid="uid://4ehmuh5e712t" path="res://resources/Upgrades/net_3.tres" id="3_cog2d"]
-[ext_resource type="Texture2D" uid="uid://dvprvjtb1y5wk" path="res://_Art/ui/icone ugrade spawnrate.png" id="3_icon"]
 
 [sub_resource type="Resource" id="Resource_stat"]
 script = ExtResource("2_stat")
-BaseStat = 6
+BaseStat = 10
 Tier = 2
 
 [resource]
 script = ExtResource("1_upgrade")
-Name = "Spawn Rate 3"
-Cost = 400000
-RequiredUpgrades = Array[ExtResource("1_upgrade")]([ExtResource("3_cog2d")])
+Name = "Spawn rate 3"
+Description = "Reduces fish respawn delay"
+Cost = 8900
 Stat = SubResource("Resource_stat")
-Value = 0.8
-LogoImage = ExtResource("3_icon")
+Value = 0.12
+LogoImage = ExtResource("1_cocv6")

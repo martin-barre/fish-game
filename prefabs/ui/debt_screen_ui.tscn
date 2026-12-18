@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[sub_resource type="SystemFont" id="SystemFont_terminal"]
+font_names = PackedStringArray("Consolas", "Courier New", "monospace")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.761, 0.2, 0.149, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[node name="DebtScreenUI" type="Control" unique_id=1892837465]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 400.0
+offset_bottom = 110.0
+
+[node name="Frame" type="Panel" parent="." unique_id=1874839201]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="DebtLabel" type="Label" parent="." unique_id=1846201937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.25, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.45, 0.05, 0.04, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_terminal")
+theme_override_font_sizes/font_size = 42
+text = "1 000 000 €"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -253,7 +253,7 @@ center_offset = Vector3(640, 360, 0)
 
 [node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("m_uiClick", "SoundScreen", "MainScreen", "CreditsScreen", "ConfirmSoundButton", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "VolumeSlider", "VolumeLabel", "TransitionPlayer")]
 script = ExtResource("1_menu_script")
-m_uiClick = NodePath("FmodEventEmitter3D")
+m_uiClick = NodePath("ButtonSound")
 GameScene = ExtResource("2_7b55j")
 TestSound = ExtResource("15_test_sound")
 SoundScreen = NodePath("MenuUI/SoundScreen")
@@ -1855,5 +1855,12 @@ layer = 2
 material = SubResource("ShaderMaterial_pixel")
 mesh = SubResource("QuadMesh_pixel")
 
-[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=1584066380]
+[node name="AmbianceSound" type="FmodEventEmitter3D" parent="." unique_id=1584066380]
+event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
+parameters/Ambient = 0.0
+script = ExtResource("17_j7ex8")
+
+[node name="ButtonSound" type="FmodEventEmitter3D" parent="." unique_id=1792909684]
+event = Vector4i(1914278192, 1240615323, 1417191839, -1626712698)
+volume = 0.43
 script = ExtResource("17_j7ex8")
