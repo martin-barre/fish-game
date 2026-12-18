@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bxnrdbkevtu06"]
+
+[ext_resource type="FmodBank" uid="uid://dn4jpp67fs3et" path="res://banks/Desktop/Master.bank" id="1_adkyo"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fk7b6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fk7b6"]
+
+[node name="JolanTest" type="Node3D" unique_id=881696224]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1378694101]
+transform = Transform3D(0.9403676, 0.07174466, -0.33250806, 0.34016013, -0.19833702, 0.91921353, 0, -0.97750455, -0.21091436, -0.4314468, 7.421373, -1.3347907)
+light_energy = 1.341
+
+[node name="plane" type="MeshInstance3D" parent="." unique_id=1773239621]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+mesh = SubResource("PlaneMesh_fk7b6")
+
+[node name="cube" type="MeshInstance3D" parent="." unique_id=417840150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6064445, 0)
+mesh = SubResource("BoxMesh_fk7b6")
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="cube" unique_id=1874773123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6064445, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=758968841]
+transform = Transform3D(1, 0, 0, 0, 0.8648057, 0.50210667, 0, -0.50210667, 0.8648057, 0, 1.695017, 2.048987)
+
+[node name="AudioListener3D" type="AudioListener3D" parent="Camera3D" unique_id=668451192]
+transform = Transform3D(1, 0, 0, 0, 0.8648057, -0.50210667, 0, 0.50210667, 0.8648057, 0, -0.43705034, -2.623055)
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=1544199186]
+banks = Array[FmodBank]([ExtResource("1_adkyo")])
+preload_sample_data = true
