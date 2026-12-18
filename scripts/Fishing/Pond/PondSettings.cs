@@ -19,18 +19,23 @@ public partial class PondSettings : Resource
 	[Export] public float SeparationWeight { get; set; } = 2.2f;
 	[Export] public float BoundaryWeight { get; set; } = 2.5f;
 	[Export] public float BoundaryMargin { get; set; } = 0.4f;
+	[Export] public float BucketClearance { get; set; } = 1.3f; // m around each spot where the bucket can rise: no fish there
+	[Export] public float BucketAvoidWeight { get; set; } = 3f;
 
 	[ExportGroup("Flee")] // fish near a splash dart away for a moment
 	[Export] public float FleeSpeed { get; set; } = 3f;
 	[Export] public float FleeDuration { get; set; } = 0.7f;
+
+	[ExportGroup("Magnet")] // magnet upgrade: fish around the aimed point swim towards it (radius set by the upgrade)
+	[Export] public float MagnetWeight { get; set; } = 3f;
+	[Export] public float MagnetSpeedBoost { get; set; } = 1.8f; // swim speed multiplier right next to the point
+	[Export] public float MagnetHoldRadius { get; set; } = 0.3f; // m: closer than this, the fish just mill around the point
 
 	[ExportGroup("Spawn")]
 	[Export] public float AppearTime { get; set; } = 0.6f;
 	[Export] public float VanishTime { get; set; } = 0.15f;
 
 	[ExportGroup("Look")]
-	// The sea is opaque and dark: the fish are pale silhouettes drawn just above it, not dark shadows under it
-	[Export] public float ShadowDepth { get; set; } = -0.03f; // under the pond surface (negative = above it)
-	[Export] public Vector3 ShadowSize { get; set; } = new(0.45f, 0.04f, 1f); // scaled by CatchData.ShadowScale
-	[Export] public Color ShadowColor { get; set; } = new(0.45f, 0.8f, 0.9f, 0.8f);
+	// The sea is see-through near its surface (seaeffect.gdshader): the fish swim just under it and fade with depth
+	[Export] public float SwimDepth { get; set; } = 0f; // under the pond surface (negative = above it)
 }

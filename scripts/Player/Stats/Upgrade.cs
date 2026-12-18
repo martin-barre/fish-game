@@ -35,8 +35,8 @@ public enum BaseStat {
 	RigSpeedMult,
 	NumberOfFishPerThrow,
 	SellingMult,
-	FishSpeedMult, // reel speed: multiplies the cast time (lower = faster)
-	BonusAutoClick,
+	FishSpeedMult, // reel speed: multiplies the hook descent/rise speed (higher = faster)
+	Magnet,        // radius (m) around the aimed point where fish are attracted
 	FishSpawnRate,
 	Net,           // catch radius around the hook
 	NONE,

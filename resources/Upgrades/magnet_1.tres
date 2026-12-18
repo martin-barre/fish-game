@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://clhg6num5adcr"]
+
+[ext_resource type="Texture2D" uid="uid://bl41rltgf82sb" path="res://_Art/ui/icon_magnet.png" id="1_1rcds"]
+[ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="2_pc0qu"]
+[ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="3_veqyj"]
+
+[sub_resource type="Resource" id="Resource_stat"]
+script = ExtResource("3_veqyj")
+BaseStat = 5
+Tier = 0
+
+[resource]
+script = ExtResource("2_pc0qu")
+Name = "Magnet 1"
+Description = "Attracts fish toward where you aim."
+Cost = 150000
+Stat = SubResource("Resource_stat")
+Value = 8.0
+LogoImage = ExtResource("1_1rcds")

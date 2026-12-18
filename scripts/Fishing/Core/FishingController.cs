@@ -53,7 +53,7 @@ public partial class FishingController : Node
 
 	private readonly HashSet<Catch> _falling = [];
 	private CatchData _fish; // the toughest catch sets the duel tension
-	private float _gauge, _timeLeft, _autoClickTimer;
+	private float _gauge, _timeLeft;
 	private bool _active = true, _inDialogue, _needsRefocus, _impactPending;
 	private Vector2 _move;
 
@@ -99,7 +99,17 @@ public partial class FishingController : Node
 		}
 	}
 
-	public override void _Ready() => RefreshModifiers();
+	public override void _Ready()
+	{
+		RefreshModifiers();
+		CallDeferred(MethodName.KeepFishAwayFromBucket); // the rig is ready after this node: its rest spots aren't known yet
+	}
+
+	// The bucket rises under the rig's rest position, left, middle or right (see EndDuel): no fish there
+	private void KeepFishAwayFromBucket()
+	{
+		for (int side = -1; side <= 1; side++) Pond.AddKeepOut(Rig.RestSpot(side));
+	}
 
 	// Physics tick: the rig moves the hook area and the hooked catches (kinematic bodies)
 	public override void _PhysicsProcess(double delta)
@@ -112,6 +122,7 @@ public partial class FishingController : Node
 		else if (!ReleaseCooldown.IsStopped()) Rig.Halt();
 		else Rig.Drive(AimInput(), ReelInput(), dt);
 
+		Pond.MagnetPoint = Rig.HookPosition; // the magnet pulls the fish under where the player aims
 		UpdateCastCycle();
 		if (active && State == FishingState.Duel) UpdateDuel(dt);
 	}
@@ -163,6 +174,7 @@ public partial class FishingController : Node
 		Pond.Capacity = Modifiers.PondCapacity;
 		Pond.RespawnDelay = Modifiers.RespawnDelay;
 		Pond.SpawnRateScaling = Modifiers.SpawnRateScaling;
+		Pond.MagnetRadius = Modifiers.MagnetRadius;
 	}
 
 	// Looking away or a dialogue freezes the rig, cancels the cast and loses the fish being fought.
@@ -238,7 +250,6 @@ public partial class FishingController : Node
 		_fish = catches.MaxBy(fish => fish.Data.Tension).Data;
 		_gauge = 0f;
 		_timeLeft = DuelDuration;
-		_autoClickTimer = 0f;
 		Rig.Hook(catches);
 		SetState(FishingState.Duel);
 		DuelStarted?.Invoke();
@@ -248,7 +259,6 @@ public partial class FishingController : Node
 	{
 		_gauge = Mathf.Max(_gauge - PullPower * _fish.Tension * dt, 0f);
 		_timeLeft -= dt;
-		UpdateAutoClick(dt);
 		DuelUpdated?.Invoke();
 		if (_gauge >= GaugeLimit) EndDuel(true);
 		else if (_timeLeft <= 0f) EndDuel(false);
@@ -260,14 +270,6 @@ public partial class FishingController : Node
 		DuelPulled?.Invoke();
 	}
 
-	private void UpdateAutoClick(float dt)
-	{
-		float clicksPerSecond = Stats?.GetBonusAutoClicksPerSecond() ?? 0f;
-		if (clicksPerSecond <= 0f) return;
-
-		float interval = 1f / clicksPerSecond;
-		for (_autoClickTimer += dt; _autoClickTimer >= interval; _autoClickTimer -= interval) Pull();
-	}
 
 	private void EndDuel(bool won)
 	{
@@ -322,10 +324,19 @@ public partial class FishingController : Node
 		if (!_falling.Remove(fish)) return;
 		if (sold)
 		{
-			_player?.Stats.AddMoney(Mathf.FloorToInt(fish.Data.Value * (Stats?.GetSellingMult() ?? 1f)));
-			CatchSold?.Invoke(fish.GlobalPosition);
+			// No more collisions (so the water can't catch it too), keep it falling into the bucket for a moment, then sell it
+			fish.SetDeferred(CollisionObject3D.PropertyName.CollisionLayer, 0u);
+			fish.SetDeferred(CollisionObject3D.PropertyName.CollisionMask, 0u);
+			int value = Mathf.FloorToInt(fish.Data.Value * (Stats?.GetSellingMult() ?? 1f));
+			GetTree().CreateTimer(0.4).Timeout += () =>
+			{
+				if (!IsInstanceValid(fish)) return;
+				_player?.Stats.AddMoney(value);
+				CatchSold?.Invoke(fish.GlobalPosition);
+				fish.QueueFree();
+			};
 		}
-		fish.QueueFree();
+		else fish.QueueFree();
 		if (_falling.Count == 0 && State != FishingState.Carrying) Bucket.Disappear();
 	}
 

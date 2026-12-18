@@ -38,6 +38,7 @@ public partial class MainMenu : Node
 		{
 			ConfirmSoundButton.Pressed += () =>
 			{
+				PlayClick();
 				GameAudio.Configured = true;
 				GameAudio.StopTestSound();
 				ConfirmSoundButton.Disabled = true;
@@ -51,7 +52,11 @@ public partial class MainMenu : Node
 		StartButton.Pressed += OnStartPressed;
 		CreditsButton.Pressed += () => ShowCredits(true);
 		BackCreditsButton.Pressed += () => ShowCredits(false);
-		QuitButton.Pressed += () => GetTree().Quit();
+		QuitButton.Pressed += () =>
+		{
+			PlayClick();
+			GetTree().Quit();
+		};
 
 		if (VolumeSlider != null)
 		{
@@ -71,7 +76,7 @@ public partial class MainMenu : Node
 		if (_isStarting) return;
 		_isStarting = true;
 		TransitionPlayer.Play("fade_to_game");
-		m_uiClick.Start();
+		PlayClick();
 	}
 
 	private void UpdateVolume(double value, bool playTest)
@@ -83,8 +88,13 @@ public partial class MainMenu : Node
 
 	private void ShowCredits(bool show)
 	{
-		m_uiClick.Start();
+		PlayClick();
 		MainScreen.Visible = !show;
 		CreditsScreen.Visible = show;
+	}
+
+	private void PlayClick()
+	{
+		if (IsInstanceValid(m_uiClick)) m_uiClick.Start();
 	}
 }

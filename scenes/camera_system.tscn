@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ba2xm2dbnq5gb"]
+
+[ext_resource type="Script" uid="uid://tkirqt8sl477" path="res://scripts/Player/Player.cs" id="1_6hmdl"]
+[ext_resource type="Script" uid="uid://bqdvot3pef46d" path="res://scripts/Player/camera/CameraHolder.cs" id="1_eych3"]
+[ext_resource type="Script" uid="uid://c3y3nw3n6bcwt" path="res://scripts/Common/CameraShake.cs" id="4_shake"]
+
+[node name="CameraSystem" type="Node3D" unique_id=692509052 node_paths=PackedStringArray("m_cameraHolder")]
+script = ExtResource("1_6hmdl")
+m_cameraHolder = NodePath("CameraHolder")
+m_roomFOV = 60.0
+m_cockpitFOV = 80.0
+
+[node name="Origin" type="Node3D" parent="." unique_id=149095974]
+
+[node name="CameraHolder" type="Node3D" parent="." unique_id=1369929120 node_paths=PackedStringArray("m_cameraNode", "m_interactionRay", "m_originalPosition")]
+script = ExtResource("1_eych3")
+m_cameraNode = NodePath("Camera3D")
+m_cameraSensitivity = 0.2
+m_interactionRay = NodePath("Camera3D/RayCast3D")
+m_originalPosition = NodePath("../Origin")
+m_roomDistance = 0.4
+m_roomLookAngle = 40.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1018311519]
+transform = Transform3D(1, 0, 0, 0, 0.9998, -0.019998666, 0, 0.019998666, 0.9998, 0, 0, 0)
+near = 0.001
+
+[node name="FmodListener3D" type="FmodListener3D" parent="CameraHolder/Camera3D" unique_id=2098205928]
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraHolder/Camera3D" unique_id=1944928239]
+transform = Transform3D(1, 0, 0, 0, -6.216133e-08, -1, 0, 1.4220856, -4.371139e-08, 0, 0, 0)
+hit_back_faces = false
+collide_with_areas = true
+collide_with_bodies = false
+debug_shape_custom_color = Color(1, 0, 0, 0.32941177)
+
+[node name="CameraShake" type="Node" parent="CameraHolder/Camera3D" unique_id=557538304]
+script = ExtResource("4_shake")
+MaxOffset = 0.01

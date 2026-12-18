@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://ci5u7nvwi6ea2"]
+
+[ext_resource type="Texture2D" uid="uid://dj2oxw0dnii6b" path="res://_Art/ui/icon_reel_speed.png" id="1_6741k"]
+[ext_resource type="Script" uid="uid://c81ig3t44kr5e" path="res://scripts/Player/Stats/Upgrade.cs" id="2_qmx8q"]
+[ext_resource type="Script" uid="uid://bpisf1sse5mqh" path="res://scripts/Player/Stats/Stat.cs" id="3_jcsbx"]
+
+[sub_resource type="Resource" id="Resource_stat"]
+script = ExtResource("3_jcsbx")
+BaseStat = 4
+Tier = 1
+
+[resource]
+script = ExtResource("2_qmx8q")
+Name = "Reel Speed 2"
+Description = "Increases line raise/drop speed."
+Cost = 350
+Stat = SubResource("Resource_stat")
+Value = 2.5
+LogoImage = ExtResource("1_6741k")

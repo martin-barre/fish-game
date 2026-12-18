@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3 uid="uid://crcvay2nxmjp6"]
+
+[ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="1_dline"]
+[ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="2_dseq"]
+
+[sub_resource type="Resource" id="Resource_end0"]
+script = ExtResource("1_dline")
+Text = " you are actually working hard to clear your debt."
+CharactersPerSecond = 20.0
+
+[sub_resource type="Resource" id="Resource_end1"]
+script = ExtResource("1_dline")
+Text = "you think you’re going home soon? [color=#c23326]You want to go home ?...[/color]"
+CharactersPerSecond = 23.0
+CameraShake = 0.03
+TriggerKnock = true
+
+[sub_resource type="Resource" id="Resource_end2"]
+script = ExtResource("1_dline")
+Text = "there is no home. no land. only sea [shake rate=24 level=12][color=#c23326]nobody ever leaves the maw.[/color][/shake]"
+CharactersPerSecond = 22.0
+CameraShake = 0.045
+TriggerKnock = true
+
+[resource]
+script = ExtResource("2_dseq")
+Id = "debt_paid_ending"
+Lines = Array[ExtResource("1_dline")]([SubResource("Resource_end0"), SubResource("Resource_end1"), SubResource("Resource_end2")])
