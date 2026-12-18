@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://1aoa4a20dfm4"]
 
+[ext_resource type="PackedScene" uid="uid://dib3rls6ni58o" path="res://prefabs/Assets/p_wire_02.tscn" id="7_pql6r"]
 [ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="8_28f34"]
 [ext_resource type="PackedScene" uid="uid://dlemuusgy345h" path="res://_Art/mesh/msh_machine-arm.fbx" id="12_qixtg"]
 [ext_resource type="PackedScene" uid="uid://coyv2m3n4gf23" path="res://prefabs/Assets/p_screen_01.tscn" id="15_4agw8"]
@@ -7,14 +8,27 @@
 [ext_resource type="PackedScene" uid="uid://dwlawggikbxrn" path="res://prefabs/Assets/p_joystick_on.tscn" id="20_kinu2"]
 [ext_resource type="Material" uid="uid://3krcfdoom7ny" path="res://_Art/texture/Eyes/M_Eyes.tres" id="20_rqnht"]
 [ext_resource type="PackedScene" uid="uid://c8fygqov4ip1y" path="res://prefabs/Assets/p_pipe.tscn" id="22_13j8p"]
-[ext_resource type="Material" uid="uid://dq0xsxl8ge5y3" path="res://_Art/materials/M_Light.tres" id="22_25e7j"]
-[ext_resource type="PackedScene" uid="uid://bki1laid858up" path="res://prefabs/Assets/p_bucket.tscn" id="23_4agw8"]
+[ext_resource type="PackedScene" uid="uid://bta08mhp75w4f" path="res://prefabs/Assets/p_coral_03.tscn" id="23_13j8p"]
 [ext_resource type="PackedScene" uid="uid://cq4v38f6ka4tj" path="res://prefabs/Assets/p_button_01.tscn" id="23_b5sh3"]
+[ext_resource type="PackedScene" uid="uid://dgwdv05gvdc5y" path="res://prefabs/Assets/p_coral_05.tscn" id="23_sd2tt"]
+[ext_resource type="PackedScene" uid="uid://cqvtlcqr0nxa5" path="res://prefabs/Assets/p_coral_01.tscn" id="24_kinu2"]
+[ext_resource type="PackedScene" uid="uid://cje583j73r4pm" path="res://prefabs/Assets/p_coral_02.tscn" id="25_13j8p"]
+[ext_resource type="PackedScene" uid="uid://ulae7sab2pfj" path="res://_Art/vfx/vfx_ashes.tscn" id="27_51sa6"]
+[ext_resource type="PackedScene" uid="uid://by2mjtbgh26id" path="res://prefabs/Assets/p_coral_04.tscn" id="27_b5sh3"]
+[ext_resource type="PackedScene" uid="uid://c5jei5vgvauyi" path="res://prefabs/Assets/p_coral_06.tscn" id="29_8frtx"]
+[ext_resource type="PackedScene" uid="uid://bm75q6xu56g1r" path="res://prefabs/Assets/p_coral_07.tscn" id="30_51sa6"]
 [ext_resource type="PackedScene" uid="uid://cft3p3vwhhd6y" path="res://_Art/mesh/msh_machine-hook.fbx" id="31_rynmh"]
+[ext_resource type="PackedScene" uid="uid://b867o4nhnudej" path="res://prefabs/Assets/p_coral_08.tscn" id="31_x36jx"]
 [ext_resource type="PackedScene" uid="uid://bg0ed4bo11781" path="res://_Art/mesh/msh_machine-rotor.fbx" id="32_fykia"]
+[ext_resource type="PackedScene" uid="uid://bresngfiddkhu" path="res://prefabs/Assets/p_coral_09.tscn" id="32_ndsvt"]
+[ext_resource type="PackedScene" uid="uid://lldej8divp0h" path="res://prefabs/Assets/p_coral_10.tscn" id="33_u6h4u"]
 [ext_resource type="PackedScene" uid="uid://bntdymxwvuakj" path="res://prefabs/Assets/p_door.tscn" id="34_h2nsf"]
+[ext_resource type="PackedScene" uid="uid://cuepsw5bxrumo" path="res://prefabs/Assets/p_wire_01.tscn" id="34_s7rp5"]
+[ext_resource type="PackedScene" uid="uid://ba4b0loxyaoly" path="res://prefabs/Assets/p_light_frame.tscn" id="34_x37ry"]
 [ext_resource type="PackedScene" uid="uid://bg0jhmw5quwju" path="res://prefabs/Assets/p_floor.tscn" id="35_urfw8"]
+[ext_resource type="PackedScene" uid="uid://bxcsnlr6y56yb" path="res://prefabs/Assets/p_wire_04.tscn" id="35_x37ry"]
 [ext_resource type="PackedScene" uid="uid://cl65px6ouutf5" path="res://prefabs/Assets/p_roof.tscn" id="36_mgl3x"]
+[ext_resource type="PackedScene" uid="uid://brbdtvjsn6yqe" path="res://prefabs/Assets/p_wire_03.tscn" id="37_dtns5"]
 [ext_resource type="PackedScene" uid="uid://cahs6fdu7wfeo" path="res://prefabs/Assets/p_wall_thin.tscn" id="37_npgxv"]
 [ext_resource type="PackedScene" uid="uid://csx28uuxgwmn1" path="res://prefabs/Assets/p_wall_up.tscn" id="38_w6xft"]
 [ext_resource type="PackedScene" uid="uid://bhl06hjyal13m" path="res://prefabs/Assets/p_wall_down.tscn" id="39_lx1vx"]
@@ -29,8 +43,6 @@
 [sub_resource type="BoxMesh" id="BoxMesh_ucu43"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_gm2mb"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_t4x03"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4agw8"]
 albedo_color = Color(0, 0, 0, 1)
@@ -94,16 +106,7 @@ transform = Transform3D(-0.13999997, 0, 0, 0, 0.59733236, 0, 5.2154063e-09, 0, -
 mesh = SubResource("BoxMesh_25e7j")
 material = ExtResource("8_28f34")
 
-[node name="Center2" type="CSGMesh3D" parent="." unique_id=1588023681]
-transform = Transform3D(-1.0766757e-07, 0, -0.5354177, 0, 0.083136655, 0, 0.6608586, 0, -8.7230674e-08, -0.022242576, 1.9394, 0.011551619)
-material_override = ExtResource("22_25e7j")
-mesh = SubResource("BoxMesh_t4x03")
-material = ExtResource("22_25e7j")
-
 [node name="Level" type="Node" parent="." unique_id=1896096531]
-
-[node name="msh_bucket" parent="Level" unique_id=1729920643 instance=ExtResource("23_4agw8")]
-transform = Transform3D(0.103370756, 0.18431248, 0.10127663, 4.656613e-10, 0.11284964, -0.20537412, -0.21030463, 0.09059487, 0.04978037, -0.92963225, -1.5403287, -1.170857)
 
 [node name="Grue" type="Node" parent="Level" unique_id=1220794265]
 
@@ -137,6 +140,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5208048, 1.9656901, 2.57468
 
 [node name="msh_roof3" parent="Level/Roof" unique_id=1742868046 instance=ExtResource("36_mgl3x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4791952, 1.9656901, 2.5746887)
+
+[node name="msh_wire_02" parent="Level/Roof" unique_id=581158445 instance=ExtResource("7_pql6r")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.6580434, 2.0341685, -1.5911783)
 
 [node name="Floor" type="Node" parent="Level" unique_id=1630226641]
 
@@ -392,7 +398,104 @@ transform = Transform3D(-2.9095938e-07, 3.853874, -3.3691637e-07, 3.8538742, 2.9
 [node name="msh_joystick-on10" parent="Level/Buttons" unique_id=897776602 instance=ExtResource("20_kinu2")]
 transform = Transform3D(-1.6845819e-07, 3.853874, 0, -3.853874, -1.6845819e-07, 0, 0, 0, 3.853874, -1.5451491, -1.2361264, -0.458744)
 
+[node name="Corals" type="Node" parent="Level" unique_id=2010412583]
+
+[node name="msh_coral_08" parent="Level/Corals" unique_id=1947527421 instance=ExtResource("23_sd2tt")]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 1.3431543, -1.8807402, -1.7641757)
+
+[node name="msh_coral_09" parent="Level/Corals" unique_id=521287069 instance=ExtResource("23_sd2tt")]
+transform = Transform3D(0.9659258, 0, -0.25881913, 0, 1, 0, 0.25881913, 0, 0.9659258, -1.7345006, -0.93174994, -0.79698354)
+
+[node name="msh_coral_06" parent="Level/Corals" unique_id=1799293713 instance=ExtResource("23_13j8p")]
+transform = Transform3D(0.21219003, 0, -0.9772284, -0.09042074, 0.99571013, -0.019633465, 0.9730362, 0.09252774, 0.21127976, 1.4395156, 0.719049, -1.6876801)
+
+[node name="msh_coral_07" parent="Level/Corals" unique_id=1963642437 instance=ExtResource("23_13j8p")]
+transform = Transform3D(-0.4047607, 0, -0.91442275, 0.27733654, 0.95289785, -0.12276042, 0.8713515, -0.30329144, -0.38569558, 1.4623599, 0.49024218, -1.8211389)
+
+[node name="msh_coral_02" parent="Level/Corals" unique_id=1138659342 instance=ExtResource("25_13j8p")]
+transform = Transform3D(-0.5077563, 0, -0.86150074, 0, 1, 0, 0.86150074, 0, -0.5077563, 1.4719186, 0.5760908, 0.8497788)
+
+[node name="msh_coral_03" parent="Level/Corals" unique_id=1099645560 instance=ExtResource("25_13j8p")]
+transform = Transform3D(0.40369302, 0, -0.91489446, 0, 1, 0, 0.91489446, 0, 0.40369302, 1.4366874, 0.3919193, 1.0424395)
+
+[node name="msh_coral_04" parent="Level/Corals" unique_id=1930398209 instance=ExtResource("25_13j8p")]
+transform = Transform3D(-0.9952037, 0, -0.09782463, 0, 1, 0, 0.09782463, 0, -0.9952037, 1.6196854, 0.7118075, 0.8409457)
+
+[node name="msh_coral_01" parent="Level/Corals" unique_id=78172211 instance=ExtResource("24_kinu2")]
+transform = Transform3D(0.258819, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.258819, -1.4556457, -0.75221527, -1.8877232)
+
+[node name="msh_coral_05" parent="Level/Corals" unique_id=865654763 instance=ExtResource("24_kinu2")]
+transform = Transform3D(-0.3748222, 0, 0.92709684, 0, 1, 0, -0.92709684, 0, -0.3748222, -1.4455458, -0.61615217, -2.1153789)
+
+[node name="VFX" type="Node" parent="Level" unique_id=406600776]
+
+[node name="vfx_ashes" parent="Level/VFX" unique_id=1184930998 instance=ExtResource("27_51sa6")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -1.0734265, 0.38973403, -0.43289623)
+
 [node name="Eyes_Plane" type="MeshInstance3D" parent="Level" unique_id=853951232]
 transform = Transform3D(-0.5103641, 4.4617448e-08, 0, 0, 0, -0.5103642, -4.4617448e-08, -0.5103642, 0, 0.034302443, 0.1363821, 3.6311421)
 material_override = ExtResource("20_rqnht")
 mesh = SubResource("PlaneMesh_rynmh")
+
+[node name="msh_coral_04" parent="." unique_id=893576293 instance=ExtResource("27_b5sh3")]
+transform = Transform3D(-0.5712135, 0, 0.8208017, 0, 1, 0, -0.8208017, 0, -0.5712135, -1.4405975, -1.2881205, -2.1554408)
+
+[node name="msh_coral_06" parent="." unique_id=1884504622 instance=ExtResource("29_8frtx")]
+transform = Transform3D(0.4949747, 0, 0.49497476, 0, 0.7, 0, -0.49497476, 0, 0.4949747, -1.1544974, -1.8537657, -1.7448642)
+
+[node name="msh_coral_07" parent="." unique_id=836847959 instance=ExtResource("30_51sa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3177387, -1.8302864, -1.342602)
+
+[node name="msh_coral_08" parent="." unique_id=1113442083 instance=ExtResource("30_51sa6")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -1.1802957, -1.8405106, -1.4052261)
+
+[node name="msh_coral_09" parent="." unique_id=397036733 instance=ExtResource("30_51sa6")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -1.3038583, -1.8405106, -1.4636961)
+
+[node name="msh_coral_10" parent="." unique_id=947636600 instance=ExtResource("30_51sa6")]
+transform = Transform3D(0.69118696, 0.08797212, 0.06724183, -0.08569795, 0.6941972, -0.02731472, -0.07011718, 0.0187387, 0.6962273, -1.2570491, -1.8405106, -1.1911812)
+
+[node name="msh_coral_11" parent="." unique_id=26250945 instance=ExtResource("30_51sa6")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -1.2072468, -1.8578314, -1.5226125)
+
+[node name="msh_coral_12" parent="." unique_id=1405226716 instance=ExtResource("31_x36jx")]
+transform = Transform3D(-6.556708e-08, -1.5, 0, 1.5, -6.556708e-08, 0, 0, 0, 1.5, 1.8954825, 1.238683, -0.5489452)
+
+[node name="msh_coral_13" parent="." unique_id=815520277 instance=ExtResource("31_x36jx")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.8954825, 1.3813739, -0.43499556)
+
+[node name="msh_coral_14" parent="." unique_id=1972063021 instance=ExtResource("31_x36jx")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.8954825, 1.4736714, -0.69093287)
+
+[node name="msh_coral_15" parent="." unique_id=32563345 instance=ExtResource("31_x36jx")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.8954825, 1.306911, -0.72632587)
+
+[node name="msh_coral_16" parent="." unique_id=1925236733 instance=ExtResource("31_x36jx")]
+transform = Transform3D(-3.4969112e-08, -0.8, 0, 0.8, -3.4969112e-08, 0, 0, 0, 0.8, 1.8954825, 1.0533403, -0.66953284)
+
+[node name="msh_coral_17" parent="." unique_id=2062712692 instance=ExtResource("31_x36jx")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.8954825, 1.0672014, -0.50321835)
+
+[node name="msh_coral_18" parent="." unique_id=2118736838 instance=ExtResource("32_ndsvt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9120649, -1.834171, 3.1650662)
+
+[node name="msh_coral_19" parent="." unique_id=1426465944 instance=ExtResource("33_u6h4u")]
+transform = Transform3D(0, 1.0000001, 0, -1.0000001, 0, 0, 0, 0, 1, -1.3897489, 1.5611168, 1.801827)
+
+[node name="msh_coral_03" parent="." unique_id=1507562442 instance=ExtResource("23_13j8p")]
+transform = Transform3D(-0.6301874, 0, 0.77644306, 0, 1, 0, -0.77644306, 0, -0.6301874, -1.0928304, 0.33933842, 1.9742544)
+
+[node name="msh_light-frame2" parent="." unique_id=131563692 instance=ExtResource("34_x37ry")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.098658144, 1.9683967, -0.07308829)
+
+[node name="msh_wire_01" parent="." unique_id=68579084 instance=ExtResource("34_s7rp5")]
+transform = Transform3D(0.4829629, 0, 0.12940954, 0, 0.5, 0, -0.12940954, 0, 0.4829629, 0.83901083, 2.0272188, 2.9122503)
+
+[node name="msh_wire_02" parent="." unique_id=342033038 instance=ExtResource("34_s7rp5")]
+transform = Transform3D(-0.037562158, 0, 0.4985871, 0, 0.5, 0, -0.4985871, 0, -0.037562158, 1.3118463, -0.5956085, 0.05940649)
+
+[node name="msh_wire_04" parent="." unique_id=481463186 instance=ExtResource("35_x37ry")]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0.31381863, -1.8314928, 2.9714782)
+
+[node name="msh_wire_03" parent="." unique_id=2023397642 instance=ExtResource("37_dtns5")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.3571612, -0.5205693, 0.6081482)

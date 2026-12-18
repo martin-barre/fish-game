@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ulae7sab2pfj"]
 
-[ext_resource type="Texture2D" uid="uid://d3a37fmh0beqv" path="res://Assets/_Graph/VFXs/T_pixel_splash2.png" id="1_oh47w"]
+[ext_resource type="Texture2D" uid="uid://dc84npwrdt5fq" path="res://_Art/texture/tex_pixel_splash_tiny.png" id="1_ght0y"]
+[ext_resource type="Texture2D" uid="uid://oh5b3fef0cbc" path="res://_Art/texture/tex_pixel_splash_medium.png" id="1_nx78i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wngxg"]
 render_priority = 1
@@ -8,7 +9,7 @@ transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
-albedo_texture = ExtResource("1_oh47w")
+albedo_texture = ExtResource("1_ght0y")
 texture_filter = 0
 billboard_mode = 3
 billboard_keep_scale = true
@@ -54,7 +55,14 @@ scale_curve = SubResource("CurveTexture_5l5s3")
 color_ramp = SubResource("GradientTexture1D_al7qv")
 alpha_curve = SubResource("CurveTexture_fm6cl")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jf7qh"]
+transparency = 1
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_nx78i")
+
 [sub_resource type="QuadMesh" id="QuadMesh_64yuw"]
+material = SubResource("StandardMaterial3D_jf7qh")
+size = Vector2(2, 2)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3brue"]
 emission_shape_scale = Vector3(0.03, 0.03, 0.03)
@@ -82,7 +90,7 @@ draw_pass_1 = SubResource("QuadMesh_64yuw")
 
 [node name="ashes" type="GPUParticles3D" parent="." unique_id=1770374477]
 material_override = SubResource("StandardMaterial3D_wngxg")
-amount = 20
+amount = 30
 lifetime = 3.0
 speed_scale = 2.0
 explosiveness = 0.4

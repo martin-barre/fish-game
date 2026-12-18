@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ba4b0loxyaoly"]
+
+[ext_resource type="PackedScene" uid="uid://cc7rx3y6337g0" path="res://_Art/mesh/msh_light-frame.fbx" id="1_hbs53"]
+[ext_resource type="Material" uid="uid://b4iice3tm25g4" path="res://_Art/texture/Walls/M_Walls.tres" id="2_lesmm"]
+[ext_resource type="PackedScene" uid="uid://cwadtkblf2it1" path="res://prefabs/Assets/p_light_glass.tscn" id="3_lesmm"]
+
+[node name="msh_light-frame" unique_id=1659917533 instance=ExtResource("1_hbs53")]
+
+[node name="msh_light-frame" parent="." index="0" unique_id=169280282]
+material_override = ExtResource("2_lesmm")
+
+[node name="msh_light-glass" parent="." index="1" unique_id=1649027622 instance=ExtResource("3_lesmm")]

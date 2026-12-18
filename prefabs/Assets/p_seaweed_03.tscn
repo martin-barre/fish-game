@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://6bvugx75q340"]
+
+[ext_resource type="PackedScene" uid="uid://ck24viuy0tp1x" path="res://_Art/mesh/msh_seaweed_03.fbx" id="1_bys74"]
+[ext_resource type="Material" uid="uid://ib4r8i6iw82r" path="res://_Art/texture/Bucket/m_bucket.tres" id="2_spoq7"]
+
+[node name="msh_seaweed_03" unique_id=1996643569 instance=ExtResource("1_bys74")]
+
+[node name="msh_seaweed_03" parent="." index="0" unique_id=1361851272]
+material_override = ExtResource("2_spoq7")

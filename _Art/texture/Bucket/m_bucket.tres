@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ib4r8i6iw82r"]
+
+[ext_resource type="Texture2D" uid="uid://kqmhwoett43y" path="res://_Art/texture/Bucket/T_Buckets_BC.png" id="1_76vdo"]
+[ext_resource type="Texture2D" uid="uid://c4anuh6xk6l3k" path="res://_Art/texture/Bucket/T_Buckets_Normal.png" id="2_wmnau"]
+
+[resource]
+albedo_texture = ExtResource("1_76vdo")
+normal_enabled = true
+normal_texture = ExtResource("2_wmnau")

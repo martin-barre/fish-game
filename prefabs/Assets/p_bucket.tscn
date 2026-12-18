@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://bki1laid858up"]
 
 [ext_resource type="PackedScene" uid="uid://bwcelfqnkygmg" path="res://_Art/mesh/msh_bucket.fbx" id="1_vtl81"]
-[ext_resource type="Material" uid="uid://d2lsbjgc4wimv" path="res://_Art/texture/props/M_Props.tres" id="2_mgq60"]
+[ext_resource type="Material" uid="uid://ib4r8i6iw82r" path="res://_Art/texture/Bucket/m_bucket.tres" id="2_bfbyd"]
+[ext_resource type="PackedScene" uid="uid://dt3euaw6pj2ug" path="res://prefabs/Assets/p_seaweed_01.tscn" id="3_bfbyd"]
+[ext_resource type="PackedScene" uid="uid://2mpsueqh25cy" path="res://prefabs/Assets/p_seaweed_02.tscn" id="4_q55c6"]
+[ext_resource type="PackedScene" uid="uid://6bvugx75q340" path="res://prefabs/Assets/p_seaweed_03.tscn" id="5_qb3q7"]
+[ext_resource type="PackedScene" uid="uid://joebbmt2bgt1" path="res://prefabs/Assets/p_seaweed_04.tscn" id="6_pcpre"]
+[ext_resource type="PackedScene" uid="uid://sq5qki6akndg" path="res://_Art/vfx/vfx_garlicsteam.tscn" id="7_qb3q7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x15ge"]
 size = Vector3(0.1, 2, 2)
@@ -11,8 +16,8 @@ size = Vector3(2, 0.1, 2)
 
 [node name="msh_bucket" unique_id=1729920643 instance=ExtResource("1_vtl81")]
 
-[node name="msh_bucket" parent="." index="0" unique_id=854817605]
-material_override = ExtResource("2_mgq60")
+[node name="msh_bucket" parent="." index="0" unique_id=1579996621]
+material_override = ExtResource("2_bfbyd")
 
 [node name="Area3D" type="Area3D" parent="." index="1" unique_id=1407948762]
 
@@ -35,3 +40,36 @@ shape = SubResource("BoxShape3D_x15ge")
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="Area3D" index="4" unique_id=1550134174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9500001, 0)
 shape = SubResource("BoxShape3D_k0akp")
+
+[node name="msh_seaweed_01" parent="." index="2" unique_id=98363950 instance=ExtResource("3_bfbyd")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.54181015, 0.7755965, 0.9478896)
+
+[node name="msh_seaweed_02" parent="." index="3" unique_id=88415075 instance=ExtResource("4_q55c6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.94894266, 0.9601636, 0.046693802)
+
+[node name="msh_seaweed_05" parent="." index="4" unique_id=1351888845 instance=ExtResource("4_q55c6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.29636806, 0.9601636, 0.9453045)
+
+[node name="msh_seaweed_07" parent="." index="5" unique_id=1137100237 instance=ExtResource("4_q55c6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.018647999, 0.9601636, -0.9449067)
+
+[node name="msh_seaweed_06" parent="." index="6" unique_id=281108669 instance=ExtResource("3_bfbyd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49650612, 0.858119, -0.9423216)
+
+[node name="msh_seaweed_08" parent="." index="7" unique_id=1782521721 instance=ExtResource("3_bfbyd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.9611349, 0.858119, -0.5559843)
+
+[node name="msh_seaweed_03" parent="." index="8" unique_id=1996643569 instance=ExtResource("5_qb3q7")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8812005, 0.62990665, 0.32023203)
+
+[node name="msh_seaweed_10" parent="." index="9" unique_id=1076680001 instance=ExtResource("6_pcpre")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.79200494, 0.57572246, -1.0166063)
+
+[node name="msh_seaweed_09" parent="." index="10" unique_id=586823443 instance=ExtResource("5_qb3q7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.6848582, 0.62990665, -1.0277321)
+
+[node name="msh_seaweed_04" parent="." index="11" unique_id=1781585955 instance=ExtResource("6_pcpre")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8785851, 0.75533676, -0.3720131)
+
+[node name="vfx_garlicsteam" parent="." index="12" unique_id=90233721 instance=ExtResource("7_qb3q7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2629143, 0)
