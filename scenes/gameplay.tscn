@@ -480,7 +480,7 @@ metadata/_custom_type_script = "uid://cwxv24e7mtw3x"
 event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
 one_shot = false
 preload_sample_data = true
-parameters/Ambiant = 0.0
+parameters/Ambient = 0.0
 script = ExtResource("20_7yuvj")
 metadata/_custom_type_script = "uid://cgfwudovb3u70"
 
@@ -763,6 +763,7 @@ autostart = true
 
 [node name="Sfx_NpcSpeak" type="FmodEventEmitter3D" parent="DialogueUI" unique_id=2121084242]
 event = Vector4i(1726132755, 1294184991, 959871130, -699968726)
+allow_fadeout = false
 script = ExtResource("20_7yuvj")
 AutoPlay = false
 
