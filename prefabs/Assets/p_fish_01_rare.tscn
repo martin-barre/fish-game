@@ -1,9 +1,31 @@
 [gd_scene format=3 uid="uid://r4ofa5u57f10"]
 
-[ext_resource type="PackedScene" path="res://prefabs/Assets/p_fish_01_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://dvktl0wt4eays" path="res://_Art/mesh/msh_fish_01.glb" id="1_glb"]
+[ext_resource type="Script" uid="uid://cercnwcdroks5" path="res://scripts/Fishing/Catches/FishVisual.cs" id="1_vis"]
 [ext_resource type="Material" uid="uid://c6fc1p2q00qrj" path="res://_Art/texture/FishTexture/Fish01/Fish01rare/M_Fish01_rare.tres" id="2_mat"]
 
-[node name="Fish01Rare" instance=ExtResource("1_base")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_trigger"]
+radius = 0.36
 
-[node name="msh_fish_01" parent="Model/rig_fish_01/Skeleton3D" index="0"]
+[node name="Fish01Rare" type="Node3D" unique_id=1723531817]
+script = ExtResource("1_vis")
+SwimAnimation = "anim_fish_01_idle"
+HookedAnimation = "anim_fish_01_drop"
+
+[node name="Model" parent="." unique_id=1867601294 instance=ExtResource("1_glb")]
+transform = Transform3D(-2.5, 0, 0, 0, 2.5, 0, 0, 0, -2.5, 0, 0, 0)
+
+[node name="msh_fish_01" parent="Model/rig_fish_01/Skeleton3D" parent_id_path=PackedInt32Array(1867601294, 431843962) index="0" unique_id=1460512379]
 material_override = ExtResource("2_mat")
+
+[node name="Trigger" type="Area3D" parent="." unique_id=567038102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029, -0.172, 0.004)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Trigger" unique_id=795444985]
+shape = SubResource("SphereShape3D_trigger")
+
+[editable path="Model"]

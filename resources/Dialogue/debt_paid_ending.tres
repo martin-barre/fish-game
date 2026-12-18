@@ -21,7 +21,6 @@ Text = "there is no home. no land. only sea [shake rate=24 level=12][color=#c233
 CharactersPerSecond = 22.0
 CameraShake = 0.045
 TriggerKnock = true
-TriggerEndGame = true
 
 [resource]
 script = ExtResource("2_dseq")

@@ -1,3 +1,4 @@
+using FmodGodot;
 using Godot;
 
 namespace FishGame.Dialogue;
@@ -7,6 +8,7 @@ public partial class DialogueBox : CanvasLayer
 {
 	[Export] public RichTextLabel Label { get; set; }
 	[Export] public AnimationPlayer TypewriterPlayer { get; set; }
+	[Export] public FmodEventEmitter3D NpcSpeakEmitter { get; set; }
 
 	public override void _Ready()
 	{
@@ -21,6 +23,8 @@ public partial class DialogueBox : CanvasLayer
 		Label.Text = text ?? "";
 		Label.VisibleRatio = 0f;
 		Label.Visible = true;
+
+		if (IsInstanceValid(NpcSpeakEmitter)) NpcSpeakEmitter.Start();
 
 		if (TypewriterPlayer != null)
 		{

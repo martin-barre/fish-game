@@ -514,12 +514,10 @@ m_buyfail = NodePath("Sfx_UpgradeFail")
 [node name="Sfx_UpgradeSuccess" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1982110663]
 event = Vector4i(638537952, 1327535987, 2012594355, 838367595)
 script = ExtResource("20_7yuvj")
-AutoPlay = false
 
 [node name="Sfx_UpgradeFail" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1862049642]
 event = Vector4i(-396849471, 1317391273, -545736013, -2012481159)
 script = ExtResource("20_7yuvj")
-AutoPlay = false
 
 [node name="MemoArea" type="Area3D" parent="." unique_id=1327149186]
 transform = Transform3D(0.0044518486, 0.00011232286, -0.99999017, -0.024997402, 0.9996876, 6.301798e-11, 0.9996778, 0.024997242, 0.004453227, 1.909338, 0.6684185, 0.30108994)
@@ -556,6 +554,7 @@ WaterSurface = NodePath("../PostProcessLayer/Ambiance_Process/Sea")
 
 [node name="ControlsMemo" type="Node3D" parent="." unique_id=970269757]
 transform = Transform3D(0.0044518486, 0.00011232286, -0.99999017, -0.024997402, 0.9996876, 6.301798e-11, 0.9996778, 0.024997242, 0.004453227, 1.909338, 0.6684185, 0.30108994)
+visible = false
 
 [node name="BackingMesh" type="MeshInstance3D" parent="ControlsMemo" unique_id=285379795]
 mesh = SubResource("BoxMesh_mesn4")
@@ -592,7 +591,7 @@ Player = NodePath("../CameraSystem")
 transform = Transform3D(0.058671694, 0.3976057, -0.9156787, 0.04346045, 0.91537154, 0.40025726, 0.99733084, -0.06327958, 0.03642628, 1.3645918, -0.27575803, 0.17582273)
 texture = SubResource("ViewportTexture_sqtar")
 Player = NodePath("../CameraSystem")
-StartingDebt = 1000000000
+StartingDebt = 500000
 
 [node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer", "OpenEmitter", "CloseEmitter", "KnockEmitter", "AlarmEmitter")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
@@ -644,26 +643,22 @@ libraries/ = SubResource("AnimationLibrary_s1tv7")
 event = Vector4i(-1193204436, 1134677978, -206077017, 991049467)
 preload_sample_data = true
 script = ExtResource("20_7yuvj")
-AutoPlay = false
 
 [node name="Sfx_DoorClose" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=193546234]
 event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
 preload_sample_data = true
 script = ExtResource("20_7yuvj")
-AutoPlay = false
 
 [node name="Sfx_Knock" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1264736464]
 event = Vector4i(-759328885, 1208378965, 828783793, 1564768593)
 preload_sample_data = true
 script = ExtResource("20_7yuvj")
-AutoPlay = false
 
 [node name="Sfx_Alarm" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=333638501]
 event = Vector4i(251611083, 1240942013, 1415911321, -409749460)
 one_shot = false
 preload_sample_data = true
 script = ExtResource("20_7yuvj")
-AutoPlay = false
 
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
 layer = 2
@@ -703,10 +698,11 @@ environment = SubResource("Environment_rqnht")
 material = SubResource("ShaderMaterial_p5dy6")
 mesh = SubResource("QuadMesh_o7tkd")
 
-[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1439629301 node_paths=PackedStringArray("Label", "TypewriterPlayer")]
+[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1439629301 node_paths=PackedStringArray("Label", "TypewriterPlayer", "NpcSpeakEmitter")]
 script = ExtResource("14_525vb")
 Label = NodePath("DialogueLabel")
 TypewriterPlayer = NodePath("TypewriterPlayer")
+NpcSpeakEmitter = NodePath("Sfx_NpcSpeak")
 
 [node name="DialogueController" type="Node" parent="DialogueUI" unique_id=1777541025 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueBox", "CameraShakePlayer", "ClickTimer", "CooldownTimer", "ExitTimer")]
 script = ExtResource("15_25e7j")
@@ -740,7 +736,7 @@ one_shot = true
 script = ExtResource("35_narrative")
 Player = NodePath("../../CameraSystem")
 FishingController = NodePath("../../FishingManager/FishingController")
-DebtGoal = 300000
+DebtGoal = 500000
 
 [node name="OnboardingController" type="Node" parent="DialogueUI" unique_id=1746542155 node_paths=PackedStringArray("DialogueController", "CameraHolder", "InteractionRay", "InputManager", "CameraAnimPlayer", "PrepareTimer", "ZoomTimer")]
 script = ExtResource("19_vrqbj")
@@ -764,6 +760,11 @@ autostart = true
 wait_time = 0.14
 one_shot = true
 autostart = true
+
+[node name="Sfx_NpcSpeak" type="FmodEventEmitter3D" parent="DialogueUI" unique_id=2121084242]
+event = Vector4i(1726132755, 1294184991, 959871130, -699968726)
+script = ExtResource("20_7yuvj")
+AutoPlay = false
 
 [node name="DialogueLabel" type="RichTextLabel" parent="DialogueUI" unique_id=1063963873]
 visible = false
