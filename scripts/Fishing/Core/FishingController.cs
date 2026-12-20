@@ -123,6 +123,7 @@ public partial class FishingController : Node
 		else Rig.Drive(AimInput(), ReelInput(), dt);
 
 		Pond.MagnetPoint = Rig.HookPosition; // the magnet pulls the fish under where the player aims
+		Pond.IsHookHovering = State == FishingState.Idle && !Rig.HookInWater;
 		UpdateCastCycle();
 		if (active && State == FishingState.Duel) UpdateDuel(dt);
 	}

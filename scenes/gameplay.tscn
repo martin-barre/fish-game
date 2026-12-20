@@ -510,6 +510,7 @@ transform = Transform3D(-0.60289925, 0, -4.4760128e-07, 0, 0.67499626, 0, 1.0541
 m_interactionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
 m_buysuccess = NodePath("Sfx_UpgradeSuccess")
 m_buyfail = NodePath("Sfx_UpgradeFail")
+m_debugStartMoney = 100000000
 
 [node name="Sfx_UpgradeSuccess" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1982110663]
 event = Vector4i(638537952, 1327535987, 2012594355, 838367595)
@@ -765,7 +766,6 @@ autostart = true
 event = Vector4i(1726132755, 1294184991, 959871130, -699968726)
 allow_fadeout = false
 script = ExtResource("20_7yuvj")
-AutoPlay = false
 
 [node name="DialogueLabel" type="RichTextLabel" parent="DialogueUI" unique_id=1063963873]
 visible = false

@@ -4,3 +4,5 @@
 
 [resource]
 script = ExtResource("1_settings")
+MagnetJumpHeight = 1.1
+MagnetJumpPitchDegrees = 90.0

@@ -31,6 +31,17 @@ public partial class PondSettings : Resource
 	[Export] public float MagnetSpeedBoost { get; set; } = 1.8f; // swim speed multiplier right next to the point
 	[Export] public float MagnetHoldRadius { get; set; } = 0.3f; // m: closer than this, the fish just mill around the point
 
+	[ExportGroup("Magnet Jump")] // magnet upgrade + hook hovering above the water: fish near the point leap at the hook (never reaching it)
+	[Export] public float MagnetJumpRadius { get; set; } = 1.2f;
+	[Export] public float MagnetJumpChance { get; set; } = 0.6f;
+	[Export] public float MagnetJumpHeight { get; set; } = 0.6f;          
+	[Export] public float MagnetJumpHookClearance { get; set; } = 0.35f;
+	[Export] public float MagnetJumpMinimumHeight { get; set; } = 0.1f;
+	[Export] public float MagnetJumpDuration { get; set; } = 0.55f;       
+	[Export] public float MagnetJumpCooldown { get; set; } = 2.5f;        
+	[Export] public float MagnetJumpMaximumLungeSpeed { get; set; } = 3f; 
+	[Export] public float MagnetJumpPitchDegrees { get; set; } = 40f;     
+
 	[ExportGroup("Spawn")]
 	[Export] public float AppearTime { get; set; } = 0.6f;
 	[Export] public float VanishTime { get; set; } = 0.15f;

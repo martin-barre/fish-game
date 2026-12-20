@@ -19,6 +19,7 @@ public partial class Pond : Node3D
 	public float SpawnRateScaling { get; set; }       // > 0 favours valuable fish (see CatchTable.Pick)
 	public float MagnetRadius { get; set; }           // m: fish within it swim towards MagnetPoint (0 = off)
 	public Vector3 MagnetPoint { get; set; }          // global point the magnet pulls towards (projected on the pond plane)
+	public bool IsHookHovering { get; set; }	
 	public Node3D Surface { get; set; } // optional visible water: its height wins over the Pond node height
 	public float SurfaceY => IsInstanceValid(Surface) ? Surface.GlobalPosition.Y : GlobalPosition.Y;
 
@@ -139,10 +140,17 @@ public partial class Pond : Node3D
 		foreach (PondFish fish in _fishes)
 		{
 			fish.TickFlee(delta);
+			fish.TickJump(delta);
+			if (CanJumpAtHook(fish, magnet, delta)) JumpAtHook(fish, magnet);
 			Vector2 desired;
 			float speed;
 
-			if (fish.FleeTimeLeft > 0f)
+			if (fish.IsJumping())
+			{
+				desired = fish.Velocity.Normalized();
+				speed = fish.Velocity.Length();
+			}
+			else if (fish.FleeTimeLeft > 0f)
 			{
 				desired = fish.FleeDirection;
 				speed = s.FleeSpeed;
@@ -192,6 +200,33 @@ public partial class Pond : Node3D
 		}
 	}
 
+	private bool CanJumpAtHook(PondFish fish, Vector2 magnetPlanePoint, float delta) {
+		if (!IsHookHovering || MagnetRadius <= 0f || !fish.CanJump()) {
+			return false;
+		}
+		float jumpRadius = Mathf.Min(Settings.MagnetJumpRadius, MagnetRadius);
+		if (fish.PlanePosition.DistanceSquaredTo(magnetPlanePoint) > jumpRadius * jumpRadius) {
+			return false;
+		}
+		return _rng.Randf() < Settings.MagnetJumpChance * delta;
+	}
+
+	private void JumpAtHook(PondFish fish, Vector2 magnetPlanePoint) {
+		float hookHeightAboveSurface = MagnetPoint.Y - SurfaceY;
+		float jumpHeight = Mathf.Min(Settings.MagnetJumpHeight, hookHeightAboveSurface - Settings.MagnetJumpHookClearance);
+		if (jumpHeight < Settings.MagnetJumpMinimumHeight) {
+			return;
+		}
+
+		Vector2 toMagnet = magnetPlanePoint - fish.PlanePosition;
+		float magnetDistance = toMagnet.Length();
+		if (magnetDistance > 0.0001f) {
+			float lungeSpeed = Mathf.Min(magnetDistance / (Settings.MagnetJumpDuration * 0.5f), Settings.MagnetJumpMaximumLungeSpeed);
+			fish.Velocity = toMagnet / magnetDistance * lungeSpeed;
+		}
+		fish.Jump(jumpHeight, Settings.MagnetJumpDuration, Settings.MagnetJumpCooldown);
+	}
+
 	private bool InKeepOut(Vector2 point, float margin)
 	{
 		float radius = Settings.BucketClearance + margin;
@@ -217,12 +252,13 @@ public partial class Pond : Node3D
 	{
 		// Height in world space: the sea is flat even when the fishing prefab is slightly tilted
 		fish.Position = new Vector3(fish.PlanePosition.X, 0f, fish.PlanePosition.Y);
-		fish.GlobalPosition = fish.GlobalPosition with { Y = SurfaceY - Settings.SwimDepth };
+		fish.GlobalPosition = fish.GlobalPosition with { Y = SurfaceY - Settings.SwimDepth + fish.GetJumpOffset() };
 		if (fish.Velocity.LengthSquared() < 0.0001f) return;
 
-		// Forward is -Z: face the velocity
+		// Forward is -Z: face the velocity. Mid jump, a positive pitch lifts the nose
 		float yaw = Mathf.Atan2(-fish.Velocity.X, -fish.Velocity.Y);
 		float weight = snapRotation ? 1f : Mathf.Min(Settings.TurnSpeed * delta, 1f);
-		fish.Rotation = new Vector3(0f, Mathf.LerpAngle(fish.Rotation.Y, yaw, weight), 0f);
+		float jumpPitch = fish.IsJumping() ? Mathf.DegToRad(Mathf.Lerp(Settings.MagnetJumpPitchDegrees, -Settings.MagnetJumpPitchDegrees, fish.GetJumpProgress())) : 0f;
+		fish.Rotation = new Vector3(jumpPitch, Mathf.LerpAngle(fish.Rotation.Y, yaw, weight), 0f);
 	}
 }
