@@ -468,11 +468,10 @@ preload_sample_data = true
 [node name="InputManager" type="Node" parent="." unique_id=1231753534]
 script = ExtResource("5_s5y6v")
 
-[node name="FocusAmbiance" type="Node" parent="." unique_id=1456406910 node_paths=PackedStringArray("_cameraHolder", "_emitter", "_zones")]
+[node name="FocusAmbiance" type="Node" parent="." unique_id=1456406910 node_paths=PackedStringArray("_cameraHolder", "_emitter")]
 script = ExtResource("100_focusamb")
 _cameraHolder = NodePath("../CameraSystem/CameraHolder")
 _emitter = NodePath("../Sfx_Ambiance")
-_zones = [NodePath("../FishZone"), NodePath("../ShopZone"), NodePath("../MemoArea"), NodePath("../DoorZone")]
 _values = PackedFloat32Array(1, 2, 2, 3)
 metadata/_custom_type_script = "uid://cwxv24e7mtw3x"
 
@@ -480,6 +479,7 @@ metadata/_custom_type_script = "uid://cwxv24e7mtw3x"
 event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
 one_shot = false
 preload_sample_data = true
+paused = false
 parameters/Ambient = 0.0
 script = ExtResource("20_7yuvj")
 metadata/_custom_type_script = "uid://cgfwudovb3u70"
@@ -514,10 +514,12 @@ m_debugStartMoney = 100000000
 
 [node name="Sfx_UpgradeSuccess" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1982110663]
 event = Vector4i(638537952, 1327535987, 2012594355, 838367595)
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_UpgradeFail" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1862049642]
 event = Vector4i(-396849471, 1317391273, -545736013, -2012481159)
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="MemoArea" type="Area3D" parent="." unique_id=1327149186]
@@ -643,22 +645,26 @@ libraries/ = SubResource("AnimationLibrary_s1tv7")
 [node name="Sfx_DoorOpen" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1960185192]
 event = Vector4i(-1193204436, 1134677978, -206077017, 991049467)
 preload_sample_data = true
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_DoorClose" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=193546234]
 event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
 preload_sample_data = true
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_Knock" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1264736464]
 event = Vector4i(-759328885, 1208378965, 828783793, 1564768593)
 preload_sample_data = true
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_Alarm" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=333638501]
 event = Vector4i(251611083, 1240942013, 1415911321, -409749460)
 one_shot = false
 preload_sample_data = true
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
@@ -685,7 +691,9 @@ bulb_flicker_chance = 0.175
 
 [node name="PixelArt_Effect" type="MeshInstance2D" parent="PostProcessLayer/Ambiance_Process" unique_id=401398532]
 texture_filter = 1
+texture_repeat = 2
 material = SubResource("ShaderMaterial_vrqbj")
+scale = Vector2(1.8458334, 1.8458333)
 mesh = SubResource("QuadMesh_gm2mb")
 
 [node name="Sea" type="MeshInstance3D" parent="PostProcessLayer/Ambiance_Process" unique_id=261308619]
@@ -699,11 +707,10 @@ environment = SubResource("Environment_rqnht")
 material = SubResource("ShaderMaterial_p5dy6")
 mesh = SubResource("QuadMesh_o7tkd")
 
-[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1439629301 node_paths=PackedStringArray("Label", "TypewriterPlayer", "NpcSpeakEmitter")]
+[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1439629301 node_paths=PackedStringArray("Label", "TypewriterPlayer")]
 script = ExtResource("14_525vb")
 Label = NodePath("DialogueLabel")
 TypewriterPlayer = NodePath("TypewriterPlayer")
-NpcSpeakEmitter = NodePath("Sfx_NpcSpeak")
 
 [node name="DialogueController" type="Node" parent="DialogueUI" unique_id=1777541025 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueBox", "CameraShakePlayer", "ClickTimer", "CooldownTimer", "ExitTimer")]
 script = ExtResource("15_25e7j")
@@ -716,7 +723,6 @@ CameraShakePlayer = NodePath("CameraShakePlayer")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")
 ExitTimer = NodePath("ExitTimer")
-EndGameScenePath = "uid://dh51eo56yivuf"
 
 [node name="CameraShakePlayer" type="AnimationPlayer" parent="DialogueUI/DialogueController" unique_id=737391950]
 libraries/ = SubResource("AnimationLibrary_81iov")
@@ -765,6 +771,7 @@ autostart = true
 [node name="Sfx_NpcSpeak" type="FmodEventEmitter3D" parent="DialogueUI" unique_id=2121084242]
 event = Vector4i(1726132755, 1294184991, 959871130, -699968726)
 allow_fadeout = false
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="DialogueLabel" type="RichTextLabel" parent="DialogueUI" unique_id=1063963873]
