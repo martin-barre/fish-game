@@ -40,8 +40,7 @@ public partial class HookSpotlight : SpotLight3D
 
 	public override void _Process(double delta)
 	{
-		bool aiming = Controller.IsActive && Controller.State is FishingState.Idle or FishingState.Casting or FishingState.Rising;
-		Visible = aiming || _reaction?.IsRunning() == true;
+		Visible = Controller.IsActive || _reaction?.IsRunning() == true;
 		if (!Visible) return;
 
 		Vector3 hook = Rig.HookPosition;

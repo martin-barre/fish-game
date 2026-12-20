@@ -9,6 +9,11 @@ public partial class DuelGaugeScreen : Sprite3D
 	[Export] public SubViewport Viewport { get; set; }
 	[Export] public ProgressBar Gauge { get; set; }
 	[Export] public ProgressBar TimerBar { get; set; }
+	[Export] private Vector2 m_screenMargin = new Vector2(220f, 120f);
+	[Export] private float m_followSpeed = 8f;
+	[Export] private float m_minDepth = 0.5f;
+
+	private Vector3 m_restPosition;
 
 	private static readonly Gradient Colors = new()
 	{
@@ -33,7 +38,56 @@ public partial class DuelGaugeScreen : Sprite3D
 	public override void _Ready()
 	{
 		Texture = Viewport.GetTexture();
+		m_restPosition = Position;
 		SetShown(false);
+	}
+
+	public override void _Process(double delta) {
+		if (!Visible) {
+			return;
+		}
+
+		float weight = 1f - Mathf.Exp(-m_followSpeed * (float)delta);
+		GlobalPosition = GlobalPosition.Lerp(GetTargetPosition(), weight);
+
+		Quaternion rotation = GlobalBasis.GetRotationQuaternion().Slerp(GetTargetRotation(), weight);
+		SetGlobalRotation(rotation);
+	}
+
+	private Quaternion GetTargetRotation() {
+		Camera3D camera = GetViewport().GetCamera3D();
+		if (camera == null) {
+			return GlobalBasis.GetRotationQuaternion();
+		}
+
+		Vector3 toCamera = camera.GlobalPosition - GlobalPosition;
+		if (toCamera.IsZeroApprox()) {
+			return GlobalBasis.GetRotationQuaternion();
+		}
+
+		return Basis.LookingAt(toCamera, camera.GlobalBasis.Y, true).GetRotationQuaternion();
+	}
+
+	private void SetGlobalRotation(Quaternion rotation) {
+		GlobalBasis = new Basis(rotation).Scaled(GlobalBasis.Scale);
+	}
+
+	private Vector3 GetTargetPosition() {
+		Vector3 anchor = GetParentNode3D().GlobalTransform * m_restPosition;
+		Camera3D camera = GetViewport().GetCamera3D();
+		if (camera == null) {
+			return anchor;
+		}
+
+		Vector3 local = camera.GlobalTransform.AffineInverse() * anchor;
+		float depth = Mathf.Max(-local.Z, m_minDepth);
+		local.Z = -depth;
+
+		Vector2 screen = camera.UnprojectPosition(camera.GlobalTransform * local);
+		Vector2 size = GetViewport().GetVisibleRect().Size;
+		Vector2 clamped = screen.Clamp(m_screenMargin, size - m_screenMargin);
+
+		return camera.ProjectPosition(clamped, depth);
 	}
 
 	private void OnDuelEnded(bool won) => SetShown(false);
@@ -53,6 +107,10 @@ public partial class DuelGaugeScreen : Sprite3D
 
 	private void SetShown(bool shown)
 	{
+		if (shown && !Visible) {
+			GlobalPosition = GetTargetPosition();
+			SetGlobalRotation(GetTargetRotation());
+		}
 		Visible = shown;
 		Viewport.RenderTargetUpdateMode = shown ? SubViewport.UpdateMode.Always : SubViewport.UpdateMode.Disabled;
 	}
