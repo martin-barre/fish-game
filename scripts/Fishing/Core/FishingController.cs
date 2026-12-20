@@ -26,6 +26,7 @@ public partial class FishingController : Node
 	[Export] public FishingBalance Balance { get; set; }
 	[Export] public Timer ReleaseCooldown { get; set; } // rig locked right after a release
 	[Export] public float DuelDuration { get; set; } = 5f;
+	[Export(PropertyHint.Range, "0,1,0.05")] private float m_releaseMomentum = 0.35f;
 	[Export] public float GaugeLimit { get; set; } = 1f;
 	[Export] public float PullPower { get; set; } = 0.1f; // gauge added per click, without a player (else the click power stat)
 
@@ -292,7 +293,7 @@ public partial class FishingController : Node
 
 	private void Release()
 	{
-		Vector3 velocity = Rig.HookVelocity; // the catches keep the swing of the hook
+		Vector3 velocity = Rig.HookVelocity * m_releaseMomentum;
 		List<Catch> released = Rig.Unhook();
 		Aabb bucket = Bucket.GlobalTransform * Bucket.GetAabb();
 		Vector3 bucketCenter = bucket.GetCenter();
