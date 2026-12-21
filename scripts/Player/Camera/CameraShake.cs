@@ -1,11 +1,9 @@
 ﻿using Godot;
 
-namespace FishGame.Common;
-
 public partial class CameraShake : Node
 {
-    [Export] public float MaxOffset { get; set; } = 0.02f;
-    [Export] public float Decay { get; set; } = 1.5f;
+    [Export] private float _maxOffset = 0.02f;
+    [Export] private float _decay = 1.5f;
 
     private Camera3D _camera;
     private float _trauma;
@@ -18,9 +16,9 @@ public partial class CameraShake : Node
     {
         if (_trauma <= 0f) return;
 
-        _trauma = Mathf.MoveToward(_trauma, 0f, Decay * (float)delta);
+        _trauma = Mathf.MoveToward(_trauma, 0f, _decay * (float)delta);
 
-        float offset = _trauma * _trauma * MaxOffset;
+        float offset = _trauma * _trauma * _maxOffset;
         _camera.HOffset = (float)GD.RandRange(-offset, offset);
         _camera.VOffset = (float)GD.RandRange(-offset, offset);
     }

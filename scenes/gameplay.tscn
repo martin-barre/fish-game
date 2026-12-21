@@ -27,20 +27,24 @@
 [ext_resource type="Resource" uid="uid://cndr60jvjsk6c" path="res://resources/Dialogue/three_minutes_lore.tres" id="37_3m_seq"]
 [ext_resource type="Resource" uid="uid://d3btcomp1et3d" path="res://resources/Dialogue/debt_complete_ending.tres" id="38_comp_seq"]
 [ext_resource type="Resource" uid="uid://crcvay2nxmjp6" path="res://resources/Dialogue/debt_paid_ending.tres" id="38_end_seq"]
-[ext_resource type="Script" uid="uid://c5qpgjw3ks71j" path="res://scripts/Player/camera/ChairFollow.cs" id="40_chair"]
+[ext_resource type="Script" uid="uid://c5qpgjw3ks71j" path="res://scripts/Player/Camera/ChairFollow.cs" id="40_chair"]
 [ext_resource type="PackedScene" uid="uid://ceybyt0kex1ct" path="res://scenes/pause_menu.tscn" id="48_pause_menu"]
 [ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="59_dwp7m"]
 [ext_resource type="PackedScene" uid="uid://1aoa4a20dfm4" path="res://scenes/room_polished.tscn" id="99_roompolished"]
 [ext_resource type="Script" uid="uid://cwxv24e7mtw3x" path="res://scripts/Player/FocusAmbiance.cs" id="100_focusamb"]
+[ext_resource type="Script" uid="uid://cqmj5x0cvkrvc" path="res://scripts/Player/Camera/FocusableArea3D.cs" id="101_focusable"]
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6hmdl"]
-data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_e6ckv"]
+size = Vector3(2.8, 3.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4n12h"]
+size = Vector3(1.2, 0.8, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
-size = Vector3(0.95, 1.15, 0.12)
+size = Vector3(2, 2, 0.12)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_37dvx"]
-size = Vector3(1.6, 2.2, 0.1)
+size = Vector3(1.7, 2.7, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_memo_board"]
 albedo_color = Color(0.11, 0.1, 0.09, 1)
@@ -63,10 +67,10 @@ font_names = PackedStringArray("Courier New")
 font_weight = 950
 subpixel_positioning = 0
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_srvxn"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_sqtar"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_sqtar"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_67d6o"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4bo10"]
@@ -233,183 +237,6 @@ script = ExtResource("25_rqnht")
 Id = "first_miss_fish"
 Lines = Array[ExtResource("59_dwp7m")]([SubResource("Resource_miss0"), SubResource("Resource_miss1"), SubResource("Resource_miss2"), SubResource("Resource_miss3")])
 
-[sub_resource type="Animation" id="Animation_camera_shake"]
-resource_name = "camera_shake"
-length = 0.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:h_offset")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.04, -0.035, 0.025, -0.015, 0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:v_offset")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, -0.035, 0.03, -0.02, 0.015, 0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_81iov"]
-_data = {
-&"camera_shake": SubResource("Animation_camera_shake")
-}
-
-[sub_resource type="Animation" id="Animation_look_door"]
-resource_name = "look_door"
-length = 0.95
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CameraSystem/CameraHolder:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.5)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../../CameraSystem/CameraHolder:rotation:y")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [1.5707964, 3.1415927]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:rotation:x")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [-0.04, 0.0]
-}
-
-[sub_resource type="Animation" id="Animation_look_grue"]
-resource_name = "look_grue"
-length = 0.95
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CameraSystem/CameraHolder:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0.5), Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../../CameraSystem/CameraHolder:rotation:y")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [3.1415927, 0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:rotation:x")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 0.02]
-}
-
-[sub_resource type="Animation" id="Animation_look_screens"]
-resource_name = "look_screens"
-length = 0.95
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CameraSystem/CameraHolder:rotation:y")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, -1.28]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:rotation:x")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.02, -0.07]
-}
-
-[sub_resource type="Animation" id="Animation_look_shop"]
-resource_name = "look_shop"
-length = 0.95
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../CameraSystem/CameraHolder:rotation:y")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [-0.93, 1.5707964]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../../CameraSystem/CameraHolder/Camera3D:rotation:x")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.95),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [-0.07, -0.04]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_slt2r"]
-_data = {
-&"look_door": SubResource("Animation_look_door"),
-&"look_grue": SubResource("Animation_look_grue"),
-&"look_screens": SubResource("Animation_look_screens"),
-&"look_shop": SubResource("Animation_look_shop")
-}
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yjd84"]
 shader = ExtResource("20_gm2mb")
 shader_parameter/float_speed = 1.6
@@ -472,67 +299,97 @@ script = ExtResource("5_s5y6v")
 script = ExtResource("100_focusamb")
 _cameraHolder = NodePath("../CameraSystem/CameraHolder")
 _emitter = NodePath("../Sfx_Ambiance")
-_values = PackedFloat32Array(1, 2, 2, 3)
 metadata/_custom_type_script = "uid://cwxv24e7mtw3x"
 
 [node name="Sfx_Ambiance" type="FmodEventEmitter3D" parent="." unique_id=1456406909]
 event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
 one_shot = false
 preload_sample_data = true
-paused = false
 parameters/Ambient = 0.0
 script = ExtResource("20_7yuvj")
 metadata/_custom_type_script = "uid://cgfwudovb3u70"
 
 [node name="RoomPolished" parent="." unique_id=916301027 instance=ExtResource("99_roompolished")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0001026392, -0.0010093898, -0.00022369623)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7266483e-05, -0.0010094494, 0.0017942786)
 
-[node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("m_inputManager", "m_shop") instance=ExtResource("1_ctvyo")]
-m_inputManager = NodePath("../InputManager")
-m_shop = NodePath("../ShopZone/Shop")
+[node name="CameraSystem" parent="." unique_id=692509052 node_paths=PackedStringArray("_inputManager", "_shop") instance=ExtResource("1_ctvyo")]
+_inputManager = NodePath("../InputManager")
+_shop = NodePath("../ShopZone/Shop")
 
-[node name="FishZone" type="Area3D" parent="." unique_id=22244694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15846351)
+[node name="FishZone" type="Area3D" parent="." unique_id=22244694 node_paths=PackedStringArray("Left", "Right")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.4969112e-08, -0.2, -1.9000001)
+script = ExtResource("101_focusable")
+Left = NodePath("../ShopZone")
+Right = NodePath("../MemoArea")
+AmbianceValue = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FishZone" unique_id=511821696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9115548e-08, 0, -0.88958156)
-shape = SubResource("ConcavePolygonShape3D_6hmdl")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.050000176, 0)
+shape = SubResource("BoxShape3D_e6ckv")
 
-[node name="ShopZone" type="Area3D" parent="." unique_id=1657605486]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.16052333, 0, 0.023343503)
+[node name="ShopZone" type="Area3D" parent="." unique_id=1657605486 node_paths=PackedStringArray("Left", "Right")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.988, 0, 0.02)
+script = ExtResource("101_focusable")
+Left = NodePath("../DoorZone")
+Right = NodePath("../FishZone")
+AmbianceValue = 2.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ShopZone" unique_id=118590072]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.656613e-08, 0, 1.0554652)
-shape = SubResource("ConcavePolygonShape3D_6hmdl")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1175871e-08, 0, 0.05000007)
+shape = SubResource("BoxShape3D_4n12h")
 
-[node name="Shop" parent="ShopZone" unique_id=42448130 node_paths=PackedStringArray("m_interactionRay", "m_buysuccess", "m_buyfail") instance=ExtResource("3_br5go")]
-transform = Transform3D(-0.60289925, 0, -4.4760128e-07, 0, 0.67499626, 0, 1.0541425e-07, 0, -2.559981, -0.011367917, -0.020587713, 1.1455307)
+[node name="Shop" parent="ShopZone" unique_id=42448130 node_paths=PackedStringArray("m_interactionRay", "m_cameraHolder", "m_zone", "m_buysuccess", "m_buyfail") instance=ExtResource("3_br5go")]
+transform = Transform3D(-0.60289925, 0, -3.865464e-07, 0, 0.67499626, 0, 9.1035254e-08, 0, -2.559981, 0, 0, 0)
 m_interactionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
+m_cameraHolder = NodePath("../../CameraSystem/CameraHolder")
+m_zone = NodePath("..")
 m_buysuccess = NodePath("Sfx_UpgradeSuccess")
 m_buyfail = NodePath("Sfx_UpgradeFail")
 m_debugStartMoney = 100000000
 
 [node name="Sfx_UpgradeSuccess" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1982110663]
 event = Vector4i(638537952, 1327535987, 2012594355, 838367595)
-paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_UpgradeFail" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1862049642]
 event = Vector4i(-396849471, 1317391273, -545736013, -2012481159)
-paused = false
 script = ExtResource("20_7yuvj")
 
-[node name="MemoArea" type="Area3D" parent="." unique_id=1327149186]
-transform = Transform3D(0.0044518486, 0.00011232286, -0.99999017, -0.024997402, 0.9996876, 6.301798e-11, 0.9996778, 0.024997242, 0.004453227, 1.909338, 0.6684185, 0.30108994)
+[node name="MemoArea" type="Area3D" parent="." unique_id=1327149186 node_paths=PackedStringArray("Left", "Right")]
+transform = Transform3D(-4.3711392e-08, 0, 1, 0, 1.0000001, 0, -1.0000001, 0, -4.371139e-08, 1.9, 0, 0)
+script = ExtResource("101_focusable")
+Left = NodePath("../FishZone")
+Right = NodePath("../DoorZone")
+AmbianceValue = 2.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MemoArea" unique_id=37425895]
+transform = Transform3D(1, -1.7825514e-06, -4.4563785e-07, 0, 1, -8.651114e-09, -4.4563785e-07, -9.604264e-10, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_t4x03")
 
-[node name="DoorZone" type="Area3D" parent="." unique_id=667166965]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.021159992, -0.19044, 3.52)
+[node name="DoorZone" type="Area3D" parent="." unique_id=667166965 node_paths=PackedStringArray("Left", "Right")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3.5)
+script = ExtResource("101_focusable")
+Left = NodePath("../MemoArea")
+Right = NodePath("../ShopZone")
+AmbianceValue = 3.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorZone" unique_id=1364257753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.050000012, -0.35000017, 0)
 shape = SubResource("BoxShape3D_37dvx")
+
+[node name="OnboardingViews" type="Node3D" parent="." unique_id=1022363641]
+
+[node name="Grue" type="Marker3D" parent="OnboardingViews" unique_id=1105110684]
+transform = Transform3D(1, 0, 0, 0, 0.9998, -0.019998666, 0, 0.019998666, 0.9998, 0, 0, 0)
+
+[node name="Screens" type="Marker3D" parent="OnboardingViews" unique_id=679461039]
+transform = Transform3D(0.28671524, 0.06700636, -0.9556697, 0, 0.997551, 0.06994285, 0.95801586, -0.020053681, 0.28601307, 0, 0, 0)
+
+[node name="Shop" type="Marker3D" parent="OnboardingViews" unique_id=1727716498]
+transform = Transform3D(-4.371139e-08, -0.039989334, 0.9992001, 0, 0.9992001, 0.039989334, -1, 1.7479893e-09, -4.3676422e-08, 0, 0, 0)
+
+[node name="Door" type="Marker3D" parent="OnboardingViews" unique_id=1966511642]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0.5)
 
 [node name="ChairPivot" type="Node3D" parent="." unique_id=1733910421 node_paths=PackedStringArray("Head")]
 script = ExtResource("40_chair")
@@ -547,11 +404,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334369, -0.7611687, -0.328
 [node name="msh_left-handle2" parent="ChairPivot" unique_id=698973067 instance=ExtResource("14_srvxn")]
 transform = Transform3D(1.2621783, 0, 0, 0, 1.2621783, 0, 0, 0, 1.2621783, -0.5610708, -0.7467265, -0.40952826)
 
-[node name="FishingManager" parent="." unique_id=1205583912 node_paths=PackedStringArray("InputManager", "Player", "FocusArea", "Dialogue", "CameraShake", "WaterSurface") instance=ExtResource("8_manager")]
+[node name="FishingManager" parent="." unique_id=1205583912 node_paths=PackedStringArray("InputManager", "Player", "Camera", "FishZone", "CameraShake", "WaterSurface") instance=ExtResource("8_manager")]
 InputManager = NodePath("../InputManager")
 Player = NodePath("../CameraSystem")
-FocusArea = NodePath("../FishZone")
-Dialogue = NodePath("../DialogueUI/DialogueController")
+Camera = NodePath("../CameraSystem/CameraHolder")
+FishZone = NodePath("../FishZone")
 CameraShake = NodePath("../CameraSystem/CameraHolder/Camera3D/CameraShake")
 WaterSurface = NodePath("../PostProcessLayer/Ambiance_Process/Sea")
 
@@ -587,12 +444,12 @@ line_spacing = 10.0
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
 transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.9319526, 0.11266755, -0.7040329)
-texture = SubResource("ViewportTexture_srvxn")
+texture = SubResource("ViewportTexture_sqtar")
 Player = NodePath("../CameraSystem")
 
 [node name="DebtScreen" parent="." unique_id=1516465642 node_paths=PackedStringArray("Player") instance=ExtResource("9_debt")]
 transform = Transform3D(0.058671694, 0.3976057, -0.9156787, 0.04346045, 0.91537154, 0.40025726, 0.99733084, -0.06327958, 0.03642628, 1.3645918, -0.27575803, 0.17582273)
-texture = SubResource("ViewportTexture_sqtar")
+texture = SubResource("ViewportTexture_67d6o")
 Player = NodePath("../CameraSystem")
 StartingDebt = 500000
 
@@ -645,26 +502,22 @@ libraries/ = SubResource("AnimationLibrary_s1tv7")
 [node name="Sfx_DoorOpen" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1960185192]
 event = Vector4i(-1193204436, 1134677978, -206077017, 991049467)
 preload_sample_data = true
-paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_DoorClose" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=193546234]
 event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
 preload_sample_data = true
-paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_Knock" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1264736464]
 event = Vector4i(-759328885, 1208378965, 828783793, 1564768593)
 preload_sample_data = true
-paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_Alarm" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=333638501]
 event = Vector4i(251611083, 1240942013, 1415911321, -409749460)
 one_shot = false
 preload_sample_data = true
-paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
@@ -682,7 +535,7 @@ light_energy = 1.25
 [node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
 light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-light_energy = 2.25
+light_energy = 2.1692002
 omni_attenuation = -0.19
 script = ExtResource("14_25e7j")
 base_energy = 2.25
@@ -712,20 +565,17 @@ script = ExtResource("14_525vb")
 Label = NodePath("DialogueLabel")
 TypewriterPlayer = NodePath("TypewriterPlayer")
 
-[node name="DialogueController" type="Node" parent="DialogueUI" unique_id=1777541025 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueBox", "CameraShakePlayer", "ClickTimer", "CooldownTimer", "ExitTimer")]
+[node name="DialogueController" type="Node" parent="DialogueUI" unique_id=1777541025 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueBox", "Camera", "CameraShake", "ClickTimer", "CooldownTimer")]
 script = ExtResource("15_25e7j")
 InteractionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
 InputManager = NodePath("../../InputManager")
 Door = NodePath("../../DoorDialogueRig")
 DialogueBox = NodePath("..")
 Sequences = Array[ExtResource("25_rqnht")]([ExtResource("17_ucu43"), ExtResource("18_cuhxg"), SubResource("Resource_0ai3t"), ExtResource("37_3m_seq"), ExtResource("38_end_seq"), ExtResource("38_comp_seq")])
-CameraShakePlayer = NodePath("CameraShakePlayer")
+Camera = NodePath("../../CameraSystem/CameraHolder")
+CameraShake = NodePath("../../CameraSystem/CameraHolder/Camera3D/CameraShake")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")
-ExitTimer = NodePath("ExitTimer")
-
-[node name="CameraShakePlayer" type="AnimationPlayer" parent="DialogueUI/DialogueController" unique_id=737391950]
-libraries/ = SubResource("AnimationLibrary_81iov")
 
 [node name="ClickTimer" type="Timer" parent="DialogueUI/DialogueController" unique_id=1654998699]
 wait_time = 0.22
@@ -735,28 +585,22 @@ one_shot = true
 wait_time = 1.05
 one_shot = true
 
-[node name="ExitTimer" type="Timer" parent="DialogueUI/DialogueController" unique_id=72404326]
-wait_time = 0.55
-one_shot = true
-
-[node name="NarrativeManager" type="Node" parent="DialogueUI" unique_id=1746542199 node_paths=PackedStringArray("Player", "FishingController")]
+[node name="NarrativeManager" type="Node" parent="DialogueUI" unique_id=1746542199 node_paths=PackedStringArray("Player", "FishingController", "Dialogue")]
 script = ExtResource("35_narrative")
 Player = NodePath("../../CameraSystem")
 FishingController = NodePath("../../FishingManager/FishingController")
+Dialogue = NodePath("../DialogueController")
 DebtGoal = 500000
 
-[node name="OnboardingController" type="Node" parent="DialogueUI" unique_id=1746542155 node_paths=PackedStringArray("DialogueController", "CameraHolder", "InteractionRay", "InputManager", "CameraAnimPlayer", "PrepareTimer", "ZoomTimer")]
+[node name="OnboardingController" type="Node" parent="DialogueUI" unique_id=1746542155 node_paths=PackedStringArray("DialogueController", "CameraHolder", "DoorZone", "Views", "InputManager", "PrepareTimer", "ZoomTimer")]
 script = ExtResource("19_vrqbj")
 DialogueController = NodePath("../DialogueController")
 CameraHolder = NodePath("../../CameraSystem/CameraHolder")
-InteractionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
+DoorZone = NodePath("../../DoorZone")
+Views = NodePath("../../OnboardingViews")
 InputManager = NodePath("../../InputManager")
-CameraAnimPlayer = NodePath("CameraAnimPlayer")
 PrepareTimer = NodePath("PrepareTimer")
 ZoomTimer = NodePath("ZoomTimer")
-
-[node name="CameraAnimPlayer" type="AnimationPlayer" parent="DialogueUI/OnboardingController" unique_id=190846717]
-libraries/ = SubResource("AnimationLibrary_slt2r")
 
 [node name="PrepareTimer" type="Timer" parent="DialogueUI/OnboardingController" unique_id=628290094]
 wait_time = 0.02
@@ -771,7 +615,6 @@ autostart = true
 [node name="Sfx_NpcSpeak" type="FmodEventEmitter3D" parent="DialogueUI" unique_id=2121084242]
 event = Vector4i(1726132755, 1294184991, 959871130, -699968726)
 allow_fadeout = false
-paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="DialogueLabel" type="RichTextLabel" parent="DialogueUI" unique_id=1063963873]
