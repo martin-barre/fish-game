@@ -7,12 +7,14 @@ using FmodGodot;
 // one button per BaseStat, buying it moves the button to the next tier
 [Tool]
 public partial class Shop : Node3D {
-	[Export] private Godot.Collections.Array<Upgrade> m_upgradeList = new();
+	[Export] private Godot.Collections.Array<Upgrade> m_upgradeList = [];
 	[Export] private RayCast3D m_interactionRay;
+	[Export] private CameraHolder m_cameraHolder;
+	[Export] private FocusableArea3D m_zone;
 
 	[ExportGroup("Screen")]
-	[Export] private Vector2 m_screenSize = new Vector2(1.6f, 1.0f);
-	[Export] private Vector2I m_resolution = new Vector2I(1280, 800);
+	[Export] private Vector2 m_screenSize = new(1.6f, 1.0f);
+	[Export] private Vector2I m_resolution = new(1280, 800);
 	[Export] private Font m_font;
 	[Export] private Texture2D m_escIcon;
 
@@ -21,15 +23,15 @@ public partial class Shop : Node3D {
 
 	[ExportGroup("Layout")]
 	[Export] private int m_columns = 4;
-	[Export] private Vector2 m_buttonSize = new Vector2(250, 300);
+	[Export] private Vector2 m_buttonSize = new(250, 300);
 	[Export] private float m_buttonGap = 30f;
 
 	[ExportGroup("Debug")]
-	[Export] private int m_debugStartMoney = 0;
+	[Export] private int m_debugStartMoney;
 
 	private class StatGroup {
 		public BaseStat Stat;
-		public List<Upgrade> Tiers = new();
+		public List<Upgrade> Tiers = [];
 		public ShopButton Button;
 	}
 
@@ -45,7 +47,6 @@ public partial class Shop : Node3D {
 
 	private SubViewport m_viewport;
 	private MeshInstance3D m_screen;
-	private Area3D m_body;
 
 	private Control m_buttonLayer;
 	private Label m_moneyLabel;
@@ -203,11 +204,18 @@ public partial class Shop : Node3D {
 
 	// ray hit -> pixel on the viewport
 	private Vector2? GetPointedPixel() {
-		if (m_interactionRay == null || !m_interactionRay.IsColliding() || m_interactionRay.GetCollider() != m_body) {
+		if (m_zone == null || m_cameraHolder?.FocusedZone != m_zone) {
 			return null;
 		}
 
-		Vector3 local = m_screen.ToLocal(m_interactionRay.GetCollisionPoint());
+		Vector3 from = m_interactionRay.GlobalPosition;
+		Vector3 dir = m_interactionRay.GlobalBasis * m_interactionRay.TargetPosition;
+		Plane screen = new Plane(m_screen.GlobalBasis.Z.Normalized(), m_screen.GlobalPosition);
+		if (screen.IntersectsRay(from, dir) is not Vector3 hit) {
+			return null;
+		}
+
+		Vector3 local = m_screen.ToLocal(hit);
 		float u = local.X / m_screenSize.X + 0.5f;
 		float v = 0.5f - local.Y / m_screenSize.Y;
 		if (u < 0f || u > 1f || v < 0f || v > 1f) {
@@ -276,23 +284,17 @@ public partial class Shop : Node3D {
 			GuiDisableInput = true,
 		};
 		AddChild(m_viewport);
-
-		StandardMaterial3D material = new StandardMaterial3D {
-			ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-			AlbedoTexture = m_viewport.GetTexture(),
-			TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmaps,
-		};
+		
 		m_screen = new MeshInstance3D {
 			Mesh = new QuadMesh { Size = m_screenSize },
-			MaterialOverride = material,
+			MaterialOverride = new StandardMaterial3D {
+				ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+				AlbedoTexture = m_viewport.GetTexture(),
+				TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmaps,
+			}
 		};
+		
 		AddChild(m_screen);
-
-		m_body = new Area3D(); // area bc the interaction ray only hits areas
-		m_body.AddChild(new CollisionShape3D {
-			Shape = new BoxShape3D { Size = new Vector3(m_screenSize.X, m_screenSize.Y, 0.02f) },
-		});
-		AddChild(m_body);
 	}
 
 	private void BuildUI() {

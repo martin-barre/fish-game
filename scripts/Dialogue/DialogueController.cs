@@ -4,96 +4,79 @@ using Godot.Collections;
 
 namespace FishGame.Dialogue;
 
-// Gère le dialogue avec la porte
+// Dialogue with the door
 public partial class DialogueController : Node
 {
-	public static DialogueController Instance { get; private set; }
-	public event Action<int> LineChanged;
 	public event Action DialogueFinished;
-	public bool IsBusy => _active != null || _queued != null || (CooldownTimer != null && !CooldownTimer.IsStopped());
+	public event Action<int> LineChanged;
+	
+	public bool IsBusy => _active != null || _queued != null || !CooldownTimer.IsStopped();
 
 	[Export] public RayCast3D InteractionRay { get; set; }
 	[Export] public InputManager InputManager { get; set; }
 	[Export] public DialogueDoor Door { get; set; }
 	[Export] public DialogueBox DialogueBox { get; set; }
 	[Export] public Array<DialogueSequence> Sequences { get; set; } = [];
-	[Export] public AnimationPlayer CameraShakePlayer { get; set; }
+	[Export] public CameraHolder Camera { get; set; } // held in its zone while the door talks
+	[Export] public CameraShake CameraShake { get; set; }
+	[Export] public float ShakeAmount { get; set; } = 0.8f;
 	[Export] public Timer ClickTimer { get; set; }
 	[Export] public Timer CooldownTimer { get; set; }
-	[Export] public Timer ExitTimer { get; set; }
 	[Export(PropertyHint.File, "*.tscn")] public string EndGameScenePath { get; set; }
+
+	private const float RemindDelay = 5.5f;
 
 	private DialogueSequence _queued;
 	private DialogueSequence _active;
 	private int _lineIndex;
 	private bool _endGamePending;
 	private float _remindTimer;
-	private Array<InputEvent> _savedRightClick;
 
 	public override void _Ready()
 	{
-		Instance = this;
-		if (InteractionRay != null)
-		{
-			InteractionRay.Transform = Transform3D.Identity;
-			InteractionRay.TargetPosition = new Vector3(0f, 0f, -6f);
-		}
-		InputManager.BindMouseButtonPressedAction(OnClick);
-		ExitTimer.Timeout += SendRightClick;
+		InputManager.MouseButtonPressed += OnClick;
 	}
 
 	public override void _ExitTree()
 	{
-		if (Instance == this) Instance = null;
-		RestoreRightClick();
-		if (IsInstanceValid(InputManager)) InputManager.UnbindMouseButtonPressedAction(OnClick);
+		if (IsInstanceValid(InputManager)) InputManager.MouseButtonPressed -= OnClick;
 	}
 
-	public override void _UnhandledInput(InputEvent @event)
-	{
-		if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.R })
-			PlayDialogue("first_horror_fish");
-	}
-
+	// Until the player opens the door, knock again
 	public override void _Process(double delta)
 	{
-		// Tant que le joueur n'a pas ouvert la porte, on refrappe régulièrement pour attirer son attention
 		if (_queued == null || _active != null) return;
 		_remindTimer -= (float)delta;
 		if (_remindTimer > 0f) return;
 
-		_remindTimer = 5.5f;
-		if (_queued.KnockOnTrigger)
-		{
-			Door.PlayKnock();
-			CameraShakePlayer.Play("camera_shake");
-		}
+		_remindTimer = RemindDelay;
+		if (_queued.KnockOnTrigger) Knock();
 	}
 
-	// Lance un dialogue par son Id
-	public static void PlayDialogue(string id)
+	// Queues a dialogue by its Id
+	public void Play(string id)
 	{
-		if (Instance == null || Instance._active != null || !Instance.CooldownTimer.IsStopped()) return;
+		if (_active != null || !CooldownTimer.IsStopped()) return;
 
-		foreach (DialogueSequence seq in Instance.Sequences)
+		foreach (DialogueSequence seq in Sequences)
 		{
 			if (seq.Id != id) continue;
-			Instance._queued = seq;
-			Instance._remindTimer = 5.5f;
-			Instance.Door.StartCalling(seq.KnockOnTrigger, seq.AlarmOnTrigger);
-			if (seq.KnockOnTrigger) Instance.CameraShakePlayer.Play("camera_shake");
+			_queued = seq;
+			_remindTimer = RemindDelay;
+			Door.StartCalling(seq.KnockOnTrigger, seq.AlarmOnTrigger);
+			if (seq.KnockOnTrigger) CameraShake?.Shake(ShakeAmount);
 			return;
 		}
 	}
 
-	// Ouvre la trappe et affiche la première phrase
+	// Opens the hatch and shows the first line
 	public void OpenDoorDialogue()
 	{
 		if (_active != null || _queued == null) return;
 		_active = _queued;
 		Door.SetInteractable(false);
-		LockRightClick();
 		Door.EnterDialogue();
+		Camera.FocusLocked = true;
 		ShowLine(0);
 	}
 
@@ -127,10 +110,16 @@ public partial class DialogueController : Node
 		DialogueBox.ShowText(line.Text, line.CharactersPerSecond);
 
 		if (line.TriggerKnock) Door.PlayKnock();
-		if (line.TriggerKnock || line.CameraShake > 0f) CameraShakePlayer.Play("camera_shake");
+		if (line.TriggerKnock || line.CameraShake > 0f) CameraShake?.Shake(ShakeAmount);
 		if (line.TriggerAlarm) Door.PlayAlarm();
 		if (line.TriggerEndGame) _endGamePending = true;
 		LineChanged?.Invoke(index);
+	}
+
+	private void Knock()
+	{
+		Door.PlayKnock();
+		CameraShake?.Shake(ShakeAmount);
 	}
 
 	private void FinishDialogue()
@@ -139,37 +128,13 @@ public partial class DialogueController : Node
 		_queued = null;
 		DialogueBox.HideText();
 		Door.ExitDialogue(false);
-		RestoreRightClick();
+		Camera.FocusLocked = false;
 		CooldownTimer.Start();
-		ExitTimer.Start();
 		DialogueFinished?.Invoke();
 
-		if (_endGamePending)
-		{
-			_endGamePending = false;
-			ExitTimer.Stop();
-			if (!string.IsNullOrEmpty(EndGameScenePath))
-				GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, EndGameScenePath);
-		}
-	}
-
-	public void LockRightClick()
-	{
-		if (_savedRightClick != null) return;
-		_savedRightClick = InputMap.ActionGetEvents("RightClick");
-		InputMap.ActionEraseEvents("RightClick");
-	}
-
-	private void RestoreRightClick()
-	{
-		if (_savedRightClick == null) return;
-		foreach (InputEvent ev in _savedRightClick) InputMap.ActionAddEvent("RightClick", ev);
-		_savedRightClick = null;
-	}
-
-	private void SendRightClick()
-	{
-		Input.ActionPress("RightClick");
-		Input.ActionRelease("RightClick");
+		if (!_endGamePending) return;
+		_endGamePending = false;
+		if (!string.IsNullOrEmpty(EndGameScenePath))
+			GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, EndGameScenePath);
 	}
 }
