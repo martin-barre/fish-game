@@ -1,15 +1,16 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using FishGame.Fishing;
 using Godot;
 
 namespace FishGame.Dialogue;
 
-// Gère et suit les événements narratifs du jeu dans l'ordre du lore
 public partial class NarrativeManager : Node
 {
 	[Export] public Player Player { get; set; }
 	[Export] public FishingController FishingController { get; set; }
+	[Export] public DialogueController Dialogue { get; set; }
 	[Export] public float ThreeMinuteDelay { get; set; } = 180f;
 	[Export] public int MidDebtGoal { get; set; } = 100_000;
 	[Export] public int DebtGoal { get; set; } = 1_000_000_000;
@@ -32,6 +33,7 @@ public partial class NarrativeManager : Node
 		if (FishingController != null)
 		{
 			FishingController.DuelEnded += OnDuelEnded;
+			FishingController.DuelWon += OnDuelWon;
 			FishingController.CastResolved += OnCastResolved;
 		}
 		if (Player != null)
@@ -46,6 +48,7 @@ public partial class NarrativeManager : Node
 		if (IsInstanceValid(FishingController))
 		{
 			FishingController.DuelEnded -= OnDuelEnded;
+			FishingController.DuelWon -= OnDuelWon;
 			FishingController.CastResolved -= OnCastResolved;
 		}
 		if (IsInstanceValid(Player)) Player.Stats.Changed -= OnStatsChanged;
@@ -62,42 +65,22 @@ public partial class NarrativeManager : Node
 		}
 
 		// Lance le prochain événement en file dès que la porte est libre
-		if (_pending.Count > 0 && DialogueController.Instance != null && !DialogueController.Instance.IsBusy)
-		{
-			DialogueController.PlayDialogue(_pending.Dequeue());
-		}
+		if (_pending.Count > 0 && !Dialogue.IsBusy) Dialogue.Play(_pending.Dequeue());
 	}
 
 	private void OnDuelEnded(bool won)
 	{
-		if (!won)
-		{
-			TriggerFirstMiss();
-			return;
-		}
-
-		if (!FirstHorrorTriggered && HasHookedHorrorCatch())
-		{
-			FirstHorrorTriggered = true;
-			Enqueue("first_horror_fish");
-		}
+		if (!won) TriggerFirstMiss();
 	}
 
-	private bool HasHookedHorrorCatch()
+	private void OnDuelWon(IReadOnlyList<CatchData> catches)
 	{
-		Node parent = FishingController?.Rig?.GetParent();
-		if (parent == null) return false;
-
-		foreach (Node child in parent.GetChildren())
-		{
-			if (child is Catch { Released: false, Data.Name: string name } &&
-				name.Contains("horror", StringComparison.OrdinalIgnoreCase))
-			{
-				return true;
-			}
-		}
-		return false;
+		if (FirstHorrorTriggered || !catches.Any(IsHorror)) return;
+		FirstHorrorTriggered = true;
+		Enqueue("first_horror_fish");
 	}
+
+	private static bool IsHorror(CatchData fish) => fish.Name?.Contains("horror", StringComparison.OrdinalIgnoreCase) == true;
 
 	private void OnCastResolved(CastResult result)
 	{

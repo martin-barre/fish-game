@@ -1,11 +1,10 @@
-using FishGame.Common;
 using Godot;
 
 namespace FishGame.Fishing;
 
 public partial class FishingShake : Node
 {
-	[Export] public FishingManager Manager { get; set; } // gives the camera shake (optional)
+	[Export] public FishingManager Manager { get; set; }
 	[Export] public FishingController Controller { get; set; }
 	[Export] public FishingRig Rig { get; set; }
 	[Export] public float BiteShake { get; set; } = 1f;

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using FishGame.Dialogue;
 using Godot;
 
 namespace FishGame.Fishing;
@@ -34,8 +33,9 @@ public partial class FishingController : Node
 	public event Action<CastResult> CastResolved;
 	public event Action DuelStarted;
 	public event Action DuelUpdated;
-	public event Action DuelPulled; // one click (or auto click) during a duel
+	public event Action DuelPulled;
 	public event Action<bool> DuelEnded;
+	public event Action<IReadOnlyList<CatchData>> DuelWon;
 	public event Action<Vector3> HookEnteredWater;
 	public event Action<Vector3> HookExitedWater;
 	public event Action<Vector3> FishCaught;
@@ -49,21 +49,20 @@ public partial class FishingController : Node
 
 	private InputManager _input;
 	private Player _player;
-	private Node3D _focusArea;
-	private DialogueController _dialogue;
+	private CameraHolder _camera;
+	private bool _atFishZone; // the camera's zoom on the fish zone is over (a dialogue holds it at the door)
 
 	private readonly HashSet<Catch> _falling = [];
+	private List<Catch> _hooked = []; // the catches of the current duel
 	private CatchData _fish; // the toughest catch sets the duel tension
 	private float _gauge, _timeLeft;
-	private bool _active = true, _inDialogue, _needsRefocus, _impactPending;
+	private bool _active = true, _impactPending;
 	private Vector2 _move;
-
-	private PlayerStats Stats => _player?.GetPlayerStats();
 
 	// Events: subscribed in _EnterTree, unsubscribed in _ExitTree, named methods only (never lambdas)
 	public override void _EnterTree()
 	{
-		(_input, _player, _focusArea, _dialogue) = (Manager.InputManager, Manager.Player, Manager.FocusArea, Manager.Dialogue);
+		(_input, _player, _camera) = (Manager.InputManager, Manager.Player, Manager.Camera);
 		if (Manager.WaterSurface != null) Pond.Surface = Manager.WaterSurface;
 
 		Water.AreaEntered += OnWaterAreaEntered;
@@ -71,12 +70,11 @@ public partial class FishingController : Node
 		Water.BodyEntered += OnWaterBodyEntered;
 		Bucket.CatchLanded += OnCatchLanded;
 
-		_input.BindWASDAction(OnMove);
-		_input.BindMouseButtonPressedAction(OnMousePressed);
+		_input.WASD += OnMove;
+		_input.MouseButtonPressed += OnMousePressed;
+		_camera.FocusChanged += OnFocusChanged;
+		_camera.FocusReached += OnFocusReached;
 		if (_player != null) _player.Stats.Changed += RefreshModifiers;
-		if (_dialogue == null) return;
-		_dialogue.LineChanged += OnDialogueLine;
-		_dialogue.DialogueFinished += OnDialogueFinished;
 	}
 
 	public override void _ExitTree()
@@ -89,15 +87,15 @@ public partial class FishingController : Node
 		// Outside the prefab: may already be freed when the whole level is unloaded
 		if (IsInstanceValid(_input))
 		{
-			_input.UnbindWASDAction(OnMove);
-			_input.UnbindMouseButtonPressedAction(OnMousePressed);
+			_input.WASD -= OnMove;
+			_input.MouseButtonPressed -= OnMousePressed;
+		}
+		if (IsInstanceValid(_camera))
+		{
+			_camera.FocusChanged -= OnFocusChanged;
+			_camera.FocusReached -= OnFocusReached;
 		}
 		if (IsInstanceValid(_player)) _player.Stats.Changed -= RefreshModifiers;
-		if (IsInstanceValid(_dialogue))
-		{
-			_dialogue.LineChanged -= OnDialogueLine;
-			_dialogue.DialogueFinished -= OnDialogueFinished;
-		}
 	}
 
 	public override void _Ready()
@@ -163,13 +161,14 @@ public partial class FishingController : Node
 	private void OnWaterBodyEntered(Node3D body) { if (body is Catch fish) Land(fish, sold: false); }
 	private void OnCatchLanded(Catch fish) => Land(fish, sold: true);
 
-	private void OnDialogueLine(int index) => _inDialogue = _needsRefocus = true;
-	private void OnDialogueFinished() => _inDialogue = false;
+	// Fishing starts once the zoom on the fish zone is over, and stops as soon as the camera moves away
+	private void OnFocusChanged(FocusableArea3D zone) => _atFishZone = false;
+	private void OnFocusReached(FocusableArea3D zone) => _atFishZone = zone == Manager.FishZone;
 
 	// Upgrades -> numbers -> the systems that use them
 	private void RefreshModifiers()
 	{
-		Modifiers = FishingModifiers.From(Stats, Balance);
+		Modifiers = FishingModifiers.From(_player?.Stats, Balance);
 		Rig.SpeedMultiplier = Modifiers.RigSpeed;
 		Rig.ReelSpeedMultiplier = Modifiers.ReelSpeed;
 		Rig.SetExtraHooks(Modifiers.MaxCatchPerCast - 1); // one visible bonus hook per extra fish
@@ -179,23 +178,18 @@ public partial class FishingController : Node
 		Pond.MagnetRadius = Modifiers.MagnetRadius;
 	}
 
-	// Looking away or a dialogue freezes the rig, cancels the cast and loses the fish being fought.
-	// After a dialogue, the player must look away and back before fishing again.
+	// Applies the camera's focus on the physics tick: leaving the fish zone cancels the cast and loses the fish being fought
 	private bool UpdateActive()
 	{
-		bool focused = _focusArea == null || (_player?.IsFocusedOn(_focusArea) ?? false);
-		if (!_inDialogue && (!focused || _focusArea == null)) _needsRefocus = false;
+		if (_atFishZone == _active) return _active;
 
-		bool active = focused && !_inDialogue && !_needsRefocus;
-		if (active == _active) return active;
-
-		_active = active;
-		if (!active)
+		_active = _atFishZone;
+		if (!_active)
 		{
 			if (State == FishingState.Casting) SetState(FishingState.Rising);
 			else if (State == FishingState.Duel) EndDuel(false);
 		}
-		return active;
+		return _active;
 	}
 
 	// ---- Cast cycle: click -> descent -> one resolution at the water -> rise ----
@@ -252,6 +246,7 @@ public partial class FishingController : Node
 		_fish = catches.MaxBy(fish => fish.Data.Tension).Data;
 		_gauge = 0f;
 		_timeLeft = DuelDuration;
+		_hooked = catches;
 		Rig.Hook(catches);
 		SetState(FishingState.Duel);
 		DuelStarted?.Invoke();
@@ -268,7 +263,7 @@ public partial class FishingController : Node
 
 	private void Pull()
 	{
-		_gauge += Stats?.GetClickPower() ?? PullPower;
+		_gauge += _player?.Stats?.GetClickPower() ?? PullPower;
 		DuelPulled?.Invoke();
 	}
 
@@ -286,7 +281,9 @@ public partial class FishingController : Node
 			SetState(FishingState.Rising);
 		}
 		DuelEnded?.Invoke(won);
-		if (won) FishCaught?.Invoke(Rig.HookPosition);
+		if (!won) return;
+		FishCaught?.Invoke(Rig.HookPosition);
+		DuelWon?.Invoke(_hooked.Select(fish => fish.Data).ToList());
 	}
 
 	// ---- Release over the bucket ----
@@ -329,7 +326,7 @@ public partial class FishingController : Node
 			// No more collisions (so the water can't catch it too), keep it falling into the bucket for a moment, then sell it
 			fish.SetDeferred(CollisionObject3D.PropertyName.CollisionLayer, 0u);
 			fish.SetDeferred(CollisionObject3D.PropertyName.CollisionMask, 0u);
-			int value = Mathf.FloorToInt(fish.Data.Value * (Stats?.GetSellingMult() ?? 1f));
+			int value = Mathf.FloorToInt(fish.Data.Value * (_player?.Stats?.GetSellingMult() ?? 1f));
 			GetTree().CreateTimer(0.4).Timeout += () =>
 			{
 				if (!IsInstanceValid(fish)) return;
