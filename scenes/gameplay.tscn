@@ -338,9 +338,11 @@ AmbianceValue = 2.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1175871e-08, 0, 0.05000007)
 shape = SubResource("BoxShape3D_4n12h")
 
-[node name="Shop" parent="ShopZone" unique_id=42448130 node_paths=PackedStringArray("m_interactionRay", "m_buysuccess", "m_buyfail") instance=ExtResource("3_br5go")]
+[node name="Shop" parent="ShopZone" unique_id=42448130 node_paths=PackedStringArray("m_interactionRay", "m_cameraHolder", "m_zone", "m_buysuccess", "m_buyfail") instance=ExtResource("3_br5go")]
 transform = Transform3D(-0.60289925, 0, -3.865464e-07, 0, 0.67499626, 0, 9.1035254e-08, 0, -2.559981, 0, 0, 0)
 m_interactionRay = NodePath("../../CameraSystem/CameraHolder/Camera3D/RayCast3D")
+m_cameraHolder = NodePath("../../CameraSystem/CameraHolder")
+m_zone = NodePath("..")
 m_buysuccess = NodePath("Sfx_UpgradeSuccess")
 m_buyfail = NodePath("Sfx_UpgradeFail")
 
@@ -532,7 +534,7 @@ light_energy = 1.25
 [node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
 light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-light_energy = 2.2298934
+light_energy = 2.1692002
 omni_attenuation = -0.19
 script = ExtResource("14_25e7j")
 base_energy = 2.25
