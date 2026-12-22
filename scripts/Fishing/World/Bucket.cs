@@ -15,6 +15,7 @@ public partial class Bucket : Node3D
 
 	private bool _shown;
 	private float _height;
+	private Aabb? _bounds;
 	private Tween _tween;
 
 	public override void _EnterTree() => CatchZone.BodyEntered += OnCatchZoneBodyEntered;
@@ -29,6 +30,18 @@ public partial class Bucket : Node3D
 
 	// Local-space bounds of every mesh under the bucket (the model is an imported scene, not a single mesh)
 	public Aabb GetAabb()
+	{
+		_bounds ??= MeasureBounds();
+		return _bounds.Value;
+	}
+
+	public bool IsUnder(Vector3 point)
+	{
+		Aabb box = GlobalTransform * GetAabb();
+		return box.HasPoint(point with { Y = box.GetCenter().Y });
+	}
+
+	private Aabb MeasureBounds()
 	{
 		Aabb? box = null;
 		foreach (Node node in FindChildren("*", nameof(MeshInstance3D), true, false))

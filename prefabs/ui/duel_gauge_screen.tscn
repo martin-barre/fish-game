@@ -10,6 +10,7 @@ viewport_path = NodePath("SubViewport")
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 pixel_size = 0.00075
 texture_filter = 1
+render_priority = 2
 texture = SubResource("ViewportTexture_screen")
 script = ExtResource("1_script")
 Viewport = NodePath("SubViewport")

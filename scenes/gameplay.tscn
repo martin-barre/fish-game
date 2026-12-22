@@ -171,7 +171,7 @@ seamless = true
 as_normal_map = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ltp5q"]
-render_priority = 0
+render_priority = 1
 shader = ExtResource("15_t4x03")
 shader_parameter/primary_color = Color(0, 0, 0.42745098, 1)
 shader_parameter/roughness = 0.05
@@ -305,6 +305,7 @@ metadata/_custom_type_script = "uid://cwxv24e7mtw3x"
 event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
 one_shot = false
 preload_sample_data = true
+paused = false
 parameters/Ambient = 0.0
 script = ExtResource("20_7yuvj")
 metadata/_custom_type_script = "uid://cgfwudovb3u70"
@@ -348,10 +349,12 @@ m_buyfail = NodePath("Sfx_UpgradeFail")
 
 [node name="Sfx_UpgradeSuccess" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1982110663]
 event = Vector4i(638537952, 1327535987, 2012594355, 838367595)
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_UpgradeFail" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1862049642]
 event = Vector4i(-396849471, 1317391273, -545736013, -2012481159)
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="MemoArea" type="Area3D" parent="." unique_id=1327149186 node_paths=PackedStringArray("Left", "Right")]
@@ -501,22 +504,26 @@ libraries/ = SubResource("AnimationLibrary_s1tv7")
 [node name="Sfx_DoorOpen" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1960185192]
 event = Vector4i(-1193204436, 1134677978, -206077017, 991049467)
 preload_sample_data = true
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_DoorClose" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=193546234]
 event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
 preload_sample_data = true
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_Knock" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1264736464]
 event = Vector4i(-759328885, 1208378965, 828783793, 1564768593)
 preload_sample_data = true
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="Sfx_Alarm" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=333638501]
 event = Vector4i(251611083, 1240942013, 1415911321, -409749460)
 one_shot = false
 preload_sample_data = true
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
@@ -534,7 +541,7 @@ light_energy = 1.25
 [node name="FlickingLight" type="OmniLight3D" parent="PostProcessLayer/Ambiance_Process/Lights" unique_id=158659041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2745146, 0.0014960766)
 light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
-light_energy = 2.1692002
+light_energy = 2.25
 omni_attenuation = -0.19
 script = ExtResource("14_25e7j")
 base_energy = 2.25
@@ -614,6 +621,7 @@ autostart = true
 [node name="Sfx_NpcSpeak" type="FmodEventEmitter3D" parent="DialogueUI" unique_id=2121084242]
 event = Vector4i(1726132755, 1294184991, 959871130, -699968726)
 allow_fadeout = false
+paused = false
 script = ExtResource("20_7yuvj")
 
 [node name="DialogueLabel" type="RichTextLabel" parent="DialogueUI" unique_id=1063963873]

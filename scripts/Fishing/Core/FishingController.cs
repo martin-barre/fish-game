@@ -292,9 +292,8 @@ public partial class FishingController : Node
 	{
 		Vector3 velocity = Rig.HookVelocity * m_releaseMomentum;
 		List<Catch> released = Rig.Unhook();
-		Aabb bucket = Bucket.GlobalTransform * Bucket.GetAabb();
-		Vector3 bucketCenter = bucket.GetCenter();
-		bool overBucket = bucket.HasPoint(new Vector3(Rig.HookPosition.X, bucketCenter.Y, Rig.HookPosition.Z));
+		Vector3 bucketCenter = (Bucket.GlobalTransform * Bucket.GetAabb()).GetCenter();
+		bool overBucket = Bucket.IsUnder(Rig.HookPosition);
 
 		foreach (Catch fish in released)
 		{

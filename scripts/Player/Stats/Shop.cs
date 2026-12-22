@@ -9,8 +9,8 @@ using FmodGodot;
 public partial class Shop : Node3D {
 	[Export] private Godot.Collections.Array<Upgrade> m_upgradeList = [];
 	[Export] private RayCast3D m_interactionRay;
-	[Export] private CameraHolder m_cameraHolder;
-	[Export] private FocusableArea3D m_zone;
+	[Export] private Node3D m_cameraHolder;
+	[Export] private Area3D m_zone;
 
 	[ExportGroup("Screen")]
 	[Export] private Vector2 m_screenSize = new(1.6f, 1.0f);
@@ -204,7 +204,7 @@ public partial class Shop : Node3D {
 
 	// ray hit -> pixel on the viewport
 	private Vector2? GetPointedPixel() {
-		if (m_zone == null || m_cameraHolder?.FocusedZone != m_zone) {
+		if (m_zone == null || (m_cameraHolder as CameraHolder)?.FocusedZone != m_zone) {
 			return null;
 		}
 

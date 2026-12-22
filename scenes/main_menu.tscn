@@ -572,12 +572,14 @@ mesh = SubResource("QuadMesh_pixel")
 
 [node name="AmbianceSound" type="FmodEventEmitter3D" parent="." unique_id=1584066380]
 event = Vector4i(-1761660134, 1130369270, -1160987250, 23877895)
+paused = false
 parameters/Ambient = 0.0
 script = ExtResource("17_j7ex8")
 
 [node name="ButtonSound" type="FmodEventEmitter3D" parent="." unique_id=1792909684]
 event = Vector4i(143057988, 1340832287, -1957118071, -5890559)
 volume = 0.43
+paused = false
 script = ExtResource("17_j7ex8")
 
 [node name="corals" type="Node3D" parent="." unique_id=1252130640]

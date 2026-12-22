@@ -1,5 +1,7 @@
 shader_type spatial;
 
+stencil_mode read, compare_not_equal, 1;
+
 uniform vec4 primary_color : source_color;           // colour of deep water
 uniform float roughness = 0.2;
 uniform sampler2D normalmap_a : hint_normal;
