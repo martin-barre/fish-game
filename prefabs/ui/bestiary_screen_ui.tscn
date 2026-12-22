@@ -1,0 +1,371 @@
+[gd_scene format=3 uid="uid://bd6blrv0iyoc2"]
+
+[ext_resource type="Script" uid="uid://brrb7bvoc2xmy" path="res://scripts/Bestiary/BestiaryUI.cs" id="1_ui"]
+[ext_resource type="Resource" uid="uid://ii5fh2s7d607" path="res://resources/Fishing/catch_table.tres" id="2_catches"]
+[ext_resource type="Shader" uid="uid://3emk40vqeof8" path="res://resources/Screen/screen_shader.tres" id="6_vhs_noise"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_grabber"]
+bg_color = Color(0.447, 0.878, 0.31, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.447, 0.878, 0.31, 0.15)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="SystemFont" id="SystemFont_terminal"]
+font_names = PackedStringArray("Consolas", "Courier New", "monospace")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="Theme" id="Theme_terminal"]
+default_font = SubResource("SystemFont_terminal")
+default_font_size = 24
+Label/colors/font_color = Color(0.447, 0.878, 0.31, 1)
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_grabber")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_grabber")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_scroll")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_scroll")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_silhouette"]
+shading_mode = 0
+albedo_color = Color(0.1, 0.2, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.02, 0.08, 0.045, 1)
+border_color = Color(0.447, 0.878, 0.31, 1)
+
+[sub_resource type="Gradient" id="Gradient_dash"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.59)
+colors = PackedColorArray(0.447, 0.878, 0.31, 1, 0.447, 0.878, 0.31, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dash_h"]
+gradient = SubResource("Gradient_dash")
+width = 17
+height = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+content_margin_left = 14.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.447, 0.878, 0.31, 0.35)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+content_margin_left = 14.0
+bg_color = Color(0.447, 0.878, 0.31, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.447, 0.878, 0.31, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+content_margin_left = 14.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.447, 0.878, 0.31, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dash_v"]
+gradient = SubResource("Gradient_dash")
+width = 3
+height = 17
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Environment" id="Environment_preview"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vhs_noise"]
+shader = ExtResource("6_vhs_noise")
+shader_parameter/jitter_strength = 0.0010000000475
+shader_parameter/jitter_lines = 150.0
+shader_parameter/step_fps = 8.0
+shader_parameter/noise_size = 2.0
+shader_parameter/noise_color = Color(0.02, 0.08, 0.045, 1)
+
+[node name="BestiaryScreenUI" type="Control" unique_id=323091157 node_paths=PackedStringArray("_rowTemplate", "_listScroll", "_progressLabel", "_nameLabel", "_dropRateLabel", "_priceLabel", "_caughtLabel", "_previewPivot", "_previewHolder", "_cursor")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_terminal")
+script = ExtResource("1_ui")
+_catchTable = ExtResource("2_catches")
+_silhouetteMaterial = SubResource("StandardMaterial3D_silhouette")
+_rowTemplate = NodePath("Margin/Layout/Body/ListScroll/Margin/FishList/Row")
+_listScroll = NodePath("Margin/Layout/Body/ListScroll")
+_progressLabel = NodePath("Margin/Layout/Header/Progress")
+_nameLabel = NodePath("Margin/Layout/Body/Details/Name")
+_dropRateLabel = NodePath("Margin/Layout/Body/Details/StatsMargin/Stats/DropRateRow/DropRateValue")
+_priceLabel = NodePath("Margin/Layout/Body/Details/StatsMargin/Stats/PriceRow/PriceValue")
+_caughtLabel = NodePath("Margin/Layout/Body/Details/StatsMargin/Stats/CaughtRow/CaughtValue")
+_previewPivot = NodePath("Margin/Layout/Body/Details/PreviewArea/Preview/PreviewViewport/Pivot")
+_previewHolder = NodePath("Margin/Layout/Body/Details/PreviewArea/Preview/PreviewViewport/Pivot/Holder")
+_cursor = NodePath("Cursor")
+
+[node name="Frame" type="Panel" parent="." unique_id=1402118357]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1546320987]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1873622459]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Margin/Layout" unique_id=1739204561]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Margin/Layout/Header" unique_id=871560342]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 38
+text = "BESTIARY"
+vertical_alignment = 1
+
+[node name="Progress" type="Label" parent="Margin/Layout/Header" unique_id=1188430275]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "0 / 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HeaderLine" type="TextureRect" parent="Margin/Layout" unique_id=1835520964]
+texture_repeat = 2
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_dash_h")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Body" type="HBoxContainer" parent="Margin/Layout" unique_id=2010931552]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="ListScroll" type="ScrollContainer" parent="Margin/Layout/Body" unique_id=966207131]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Margin/Layout/Body/ListScroll" unique_id=1460930318]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_right = 8
+
+[node name="FishList" type="VBoxContainer" parent="Margin/Layout/Body/ListScroll/Margin" unique_id=663920148]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Row" type="Button" parent="Margin/Layout/Body/ListScroll/Margin/FishList" unique_id=1400007919]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.447, 0.878, 0.31, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.447, 0.878, 0.31, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_pressed")
+toggle_mode = true
+button_pressed = true
+text = "01  MY FISH EXEMPLE"
+alignment = 0
+clip_text = true
+
+[node name="ColumnLine" type="TextureRect" parent="Margin/Layout/Body" unique_id=1120873350]
+texture_repeat = 2
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_dash_v")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Details" type="VBoxContainer" parent="Margin/Layout/Body" unique_id=1520983766]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Name" type="Label" parent="Margin/Layout/Body/Details" unique_id=490217733]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "MY FISH EXEMPLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="PreviewArea" type="MarginContainer" parent="Margin/Layout/Body/Details" unique_id=1255876302]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Preview" type="SubViewportContainer" parent="Margin/Layout/Body/Details/PreviewArea" unique_id=1903345120]
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="Margin/Layout/Body/Details/PreviewArea/Preview" unique_id=284511076]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(761, 324)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Margin/Layout/Body/Details/PreviewArea/Preview/PreviewViewport" unique_id=1067734419]
+environment = SubResource("Environment_preview")
+
+[node name="Camera3D" type="Camera3D" parent="Margin/Layout/Body/Details/PreviewArea/Preview/PreviewViewport" unique_id=1659013208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.2)
+fov = 30.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Margin/Layout/Body/Details/PreviewArea/Preview/PreviewViewport" unique_id=1302456691]
+transform = Transform3D(1, 0, 0, 0, 0.7071, -0.7071, 0, 0.7071, 0.7071, 0, 0, 0)
+light_energy = 1.4
+
+[node name="Pivot" type="Node3D" parent="Margin/Layout/Body/Details/PreviewArea/Preview/PreviewViewport" unique_id=742019583]
+
+[node name="Holder" type="Node3D" parent="Margin/Layout/Body/Details/PreviewArea/Preview/PreviewViewport/Pivot" unique_id=1688204917]
+
+[node name="StatsMargin" type="MarginContainer" parent="Margin/Layout/Body/Details" unique_id=1792046613]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 30
+
+[node name="Stats" type="VBoxContainer" parent="Margin/Layout/Body/Details/StatsMargin" unique_id=1116608054]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="DropRateRow" type="HBoxContainer" parent="Margin/Layout/Body/Details/StatsMargin/Stats" unique_id=372950168]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Margin/Layout/Body/Details/StatsMargin/Stats/DropRateRow" unique_id=1450922681]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "DROP RATE"
+
+[node name="DropRateValue" type="Label" parent="Margin/Layout/Body/Details/StatsMargin/Stats/DropRateRow" unique_id=917305522]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0%"
+horizontal_alignment = 2
+
+[node name="PriceRow" type="HBoxContainer" parent="Margin/Layout/Body/Details/StatsMargin/Stats" unique_id=2033914456]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Margin/Layout/Body/Details/StatsMargin/Stats/PriceRow" unique_id=1238876601]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "PRICE"
+
+[node name="PriceValue" type="Label" parent="Margin/Layout/Body/Details/StatsMargin/Stats/PriceRow" unique_id=601188290]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.824, 0.122, 1)
+theme_override_colors/font_outline_color = Color(1, 0.478, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+text = "0 €"
+horizontal_alignment = 2
+
+[node name="CaughtRow" type="HBoxContainer" parent="Margin/Layout/Body/Details/StatsMargin/Stats" unique_id=1784460039]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Margin/Layout/Body/Details/StatsMargin/Stats/CaughtRow" unique_id=455091873]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "CAUGHT"
+
+[node name="CaughtValue" type="Label" parent="Margin/Layout/Body/Details/StatsMargin/Stats/CaughtRow" unique_id=1360721894]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "x0"
+horizontal_alignment = 2
+
+[node name="Cursor" type="ColorRect" parent="." unique_id=1590374926]
+visible = false
+layout_mode = 0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+
+[node name="ScreenEffect" type="Panel" parent="." unique_id=1274460938]
+material = SubResource("ShaderMaterial_vhs_noise")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")

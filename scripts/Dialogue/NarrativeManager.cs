@@ -73,9 +73,9 @@ public partial class NarrativeManager : Node
 		if (!won) TriggerFirstMiss();
 	}
 
-	private void OnDuelWon(IReadOnlyList<CatchData> catches)
+	private void OnDuelWon(CatchData catchData)
 	{
-		if (FirstHorrorTriggered || !catches.Any(IsHorror)) return;
+		if (FirstHorrorTriggered || !IsHorror(catchData)) return;
 		FirstHorrorTriggered = true;
 		Enqueue("first_horror_fish");
 	}

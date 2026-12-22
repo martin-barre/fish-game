@@ -1,0 +1,285 @@
+[gd_resource type="VisualShader" format=3 uid="uid://3emk40vqeof8"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_3kdjq"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_et1aa"]
+linked_parent_graph_frame = 121
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_o558h"]
+size = Vector2(3266.2502, 897.00006)
+title = "Lignes qui tremblent"
+attached_nodes = PackedInt32Array(12, 13, 28, 26, 27, 22, 21, 19, 20)
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_ws8om"]
+size = Vector2(1154.0005, 474.99997)
+title = "Lecture de l'image"
+attached_nodes = PackedInt32Array(43, 66, 67, 65)
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_80kw4"]
+size = Vector2(5446.2505, 732.0003)
+title = "Bruit"
+attached_nodes = PackedInt32Array(89, 79, 80, 81, 82, 129, 95, 96, 78, 76, 88)
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_b7xl7"]
+linked_parent_graph_frame = 125
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_3efue"]
+default_input_values = [0, Vector2(0, 0)]
+linked_parent_graph_frame = 121
+op_type = 0
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_usrl8"]
+linked_parent_graph_frame = 152
+parameter_name = "step_fps"
+hint = 2
+min = 1.0
+max = 30.0
+step = 1.0
+default_value_enabled = true
+default_value = 8.0
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_xa3hb"]
+linked_parent_graph_frame = 152
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_bc351"]
+size = Vector2(1361, 619)
+title = "Horloge saccadée (commune)"
+attached_nodes = PackedInt32Array(15, 130, 16, 17, 18)
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_dm2kn"]
+linked_parent_graph_frame = 152
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_3gft1"]
+linked_parent_graph_frame = 152
+function = 14
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_w3u2w"]
+default_input_values = [0, 0.0, 1, 97.0]
+linked_parent_graph_frame = 152
+operator = 4
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_njmmg"]
+linked_parent_graph_frame = 121
+parameter_name = "jitter_lines"
+hint = 2
+min = 1.0
+max = 600.0
+step = 1.0
+default_value_enabled = true
+default_value = 150.0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_wyoc7"]
+linked_parent_graph_frame = 121
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_qbiyw"]
+linked_parent_graph_frame = 121
+function = 14
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_ijj03"]
+linked_parent_graph_frame = 121
+parameter_name = "jitter_strength"
+hint = 2
+max = 0.05
+step = 0.0005
+default_value_enabled = true
+default_value = 0.0005
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_f2df1"]
+default_input_values = [0, 0.0, 1, 0.0, 2, 1.0]
+linked_parent_graph_frame = 121
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_c8d2p"]
+linked_parent_graph_frame = 121
+size = Vector2(300, 160)
+expression = "random = fract(sin(dot(seed,
+	vec3(12.9898, 78.233, 37.719)))
+	* 43758.5453);
+random = random * 2.0 - 1.0;"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_avh5k"]
+linked_parent_graph_frame = 121
+operator = 2
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_30psj"]
+linked_parent_graph_frame = 123
+input_name = "screen_uv"
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_dj0i5"]
+linked_parent_graph_frame = 123
+op_type = 0
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_ler6k"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+linked_parent_graph_frame = 123
+op_type = 0
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_4auq1"]
+expanded_output_ports = [0]
+linked_parent_graph_frame = 123
+source = 1
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_ahv3t"]
+linked_parent_graph_frame = 125
+parameter_name = "noise_color"
+default_value_enabled = true
+default_value = Color(0.02, 0.08, 0.045, 1)
+
+[sub_resource type="VisualShaderNodeVaryingGetter" id="VisualShaderNodeVaryingGetter_rhnt3"]
+linked_parent_graph_frame = 125
+varying_name = "canvas_position"
+varying_type = 3
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_bwold"]
+linked_parent_graph_frame = 125
+parameter_name = "noise_size"
+hint = 2
+min = 1.0
+max = 20.0
+step = 1.0
+default_value_enabled = true
+default_value = 2.0
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_i25r4"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+linked_parent_graph_frame = 125
+op_type = 0
+operator = 3
+
+[sub_resource type="VisualShaderNodeVectorFunc" id="VisualShaderNodeVectorFunc_15vau"]
+default_input_values = [0, Vector2(0, 0)]
+linked_parent_graph_frame = 125
+op_type = 0
+function = 17
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_fjkyo"]
+default_input_values = [0, Vector2(0, 0)]
+linked_parent_graph_frame = 125
+op_type = 0
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_pbv04"]
+linked_parent_graph_frame = 125
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_fhj05"]
+linked_parent_graph_frame = 125
+size = Vector2(300, 160)
+expression = "random = fract(sin(dot(seed,
+	vec3(12.9898, 78.233, 37.719)))
+	* 43758.5453);
+random = random * 2.0 - 1.0;"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_rkxnm"]
+linked_parent_graph_frame = 125
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_0k7aa"]
+linked_parent_graph_frame = 125
+operator = 6
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_4e1ih"]
+input_name = "vertex"
+
+[sub_resource type="VisualShaderNodeVaryingSetter" id="VisualShaderNodeVaryingSetter_n05kn"]
+varying_name = "canvas_position"
+varying_type = 3
+
+[resource]
+mode = 1
+flags/light_only = false
+varyings/canvas_position = "0,3"
+preview_params/jitter_strength = "0.0005"
+nodes/vertex/2/node = SubResource("VisualShaderNodeInput_4e1ih")
+nodes/vertex/2/position = Vector2(-300, 150)
+nodes/vertex/3/node = SubResource("VisualShaderNodeVaryingSetter_n05kn")
+nodes/vertex/3/position = Vector2(60, 150)
+nodes/vertex/connections = PackedInt32Array(2, 0, 3, 0)
+nodes/fragment/-1/position = Vector2(0, 0)
+nodes/fragment/0/position = Vector2(4976, 496)
+nodes/fragment/12/node = SubResource("VisualShaderNodeInput_et1aa")
+nodes/fragment/12/position = Vector2(32, 0)
+nodes/fragment/13/node = SubResource("VisualShaderNodeVectorDecompose_3efue")
+nodes/fragment/13/position = Vector2(448, -32)
+nodes/fragment/15/node = SubResource("VisualShaderNodeInput_xa3hb")
+nodes/fragment/15/position = Vector2(-1168, 112)
+nodes/fragment/16/node = SubResource("VisualShaderNodeFloatOp_dm2kn")
+nodes/fragment/16/position = Vector2(-752, 128)
+nodes/fragment/17/node = SubResource("VisualShaderNodeFloatFunc_3gft1")
+nodes/fragment/17/position = Vector2(-528, 160)
+nodes/fragment/18/node = SubResource("VisualShaderNodeFloatOp_w3u2w")
+nodes/fragment/18/position = Vector2(-320, 128)
+nodes/fragment/19/node = SubResource("VisualShaderNodeFloatParameter_njmmg")
+nodes/fragment/19/position = Vector2(288, -368)
+nodes/fragment/20/node = SubResource("VisualShaderNodeFloatOp_wyoc7")
+nodes/fragment/20/position = Vector2(736, -32)
+nodes/fragment/21/node = SubResource("VisualShaderNodeFloatFunc_qbiyw")
+nodes/fragment/21/position = Vector2(1040, 0)
+nodes/fragment/22/node = SubResource("VisualShaderNodeFloatParameter_ijj03")
+nodes/fragment/22/position = Vector2(2000, -272)
+nodes/fragment/26/node = SubResource("VisualShaderNodeVectorCompose_f2df1")
+nodes/fragment/26/position = Vector2(1344, 96)
+nodes/fragment/27/node = SubResource("VisualShaderNodeExpression_c8d2p")
+nodes/fragment/27/position = Vector2(1616, 80)
+nodes/fragment/27/size = Vector2(300, 160)
+nodes/fragment/27/input_ports = "0,4,seed;"
+nodes/fragment/27/output_ports = "0,0,random;"
+nodes/fragment/27/expression = "random = fract(sin(dot(seed,
+	vec3(12.9898, 78.233, 37.719)))
+	* 43758.5453);
+random = random * 2.0 - 1.0;"
+nodes/fragment/28/node = SubResource("VisualShaderNodeFloatOp_avh5k")
+nodes/fragment/28/position = Vector2(2416, 48)
+nodes/fragment/43/node = SubResource("VisualShaderNodeInput_30psj")
+nodes/fragment/43/position = Vector2(2816, -112)
+nodes/fragment/65/node = SubResource("VisualShaderNodeVectorCompose_dj0i5")
+nodes/fragment/65/position = Vector2(2816, 48)
+nodes/fragment/66/node = SubResource("VisualShaderNodeVectorOp_ler6k")
+nodes/fragment/66/position = Vector2(3232, -96)
+nodes/fragment/67/node = SubResource("VisualShaderNodeTexture_4auq1")
+nodes/fragment/67/position = Vector2(3488, -64)
+nodes/fragment/76/node = SubResource("VisualShaderNodeColorParameter_ahv3t")
+nodes/fragment/76/position = Vector2(2000, 672)
+nodes/fragment/78/node = SubResource("VisualShaderNodeVaryingGetter_rhnt3")
+nodes/fragment/78/position = Vector2(32, 432)
+nodes/fragment/79/node = SubResource("VisualShaderNodeFloatParameter_bwold")
+nodes/fragment/79/position = Vector2(32, 560)
+nodes/fragment/80/node = SubResource("VisualShaderNodeVectorOp_i25r4")
+nodes/fragment/80/position = Vector2(416, 368)
+nodes/fragment/81/node = SubResource("VisualShaderNodeVectorFunc_15vau")
+nodes/fragment/81/position = Vector2(720, 368)
+nodes/fragment/82/node = SubResource("VisualShaderNodeVectorDecompose_fjkyo")
+nodes/fragment/82/position = Vector2(1040, 400)
+nodes/fragment/88/node = SubResource("VisualShaderNodeVectorCompose_pbv04")
+nodes/fragment/88/position = Vector2(1312, 480)
+nodes/fragment/89/node = SubResource("VisualShaderNodeExpression_fhj05")
+nodes/fragment/89/position = Vector2(1616, 464)
+nodes/fragment/89/size = Vector2(300, 160)
+nodes/fragment/89/input_ports = "0,4,seed;"
+nodes/fragment/89/output_ports = "0,0,random;"
+nodes/fragment/89/expression = "random = fract(sin(dot(seed,
+	vec3(12.9898, 78.233, 37.719)))
+	* 43758.5453);
+random = random * 2.0 - 1.0;"
+nodes/fragment/95/node = SubResource("VisualShaderNodeVectorOp_rkxnm")
+nodes/fragment/95/position = Vector2(3888, 432)
+nodes/fragment/96/node = SubResource("VisualShaderNodeVectorOp_0k7aa")
+nodes/fragment/96/position = Vector2(4160, 432)
+nodes/fragment/119/node = SubResource("VisualShaderNodeInput_3kdjq")
+nodes/fragment/119/position = Vector2(4496, 592)
+nodes/fragment/121/node = SubResource("VisualShaderNodeFrame_o558h")
+nodes/fragment/121/position = Vector2(0, -400)
+nodes/fragment/123/node = SubResource("VisualShaderNodeFrame_ws8om")
+nodes/fragment/123/position = Vector2(2784, -144)
+nodes/fragment/125/node = SubResource("VisualShaderNodeFrame_80kw4")
+nodes/fragment/125/position = Vector2(0, 391.2)
+nodes/fragment/129/node = SubResource("VisualShaderNodeVectorOp_b7xl7")
+nodes/fragment/129/position = Vector2(2528, 448)
+nodes/fragment/130/node = SubResource("VisualShaderNodeFloatParameter_usrl8")
+nodes/fragment/130/position = Vector2(-1168, 224)
+nodes/fragment/152/node = SubResource("VisualShaderNodeFrame_bc351")
+nodes/fragment/152/position = Vector2(-1200, 80)
+nodes/fragment/connections = PackedInt32Array(12, 0, 13, 0, 15, 0, 16, 0, 16, 0, 17, 0, 17, 0, 18, 0, 20, 0, 21, 0, 21, 0, 26, 0, 18, 0, 26, 1, 26, 0, 27, 0, 43, 0, 66, 0, 65, 0, 66, 1, 66, 0, 67, 0, 80, 0, 81, 0, 81, 0, 82, 0, 82, 0, 88, 0, 82, 1, 88, 1, 88, 0, 89, 0, 95, 0, 96, 0, 119, 4, 0, 1, 129, 0, 95, 1, 130, 0, 16, 1, 67, 0, 95, 0, 76, 0, 129, 1, 28, 0, 65, 0, 96, 0, 0, 0, 78, 0, 80, 0, 79, 0, 80, 1, 89, 0, 129, 0, 27, 0, 28, 1, 22, 0, 28, 0, 13, 1, 20, 1, 19, 0, 20, 0, 18, 0, 88, 2)

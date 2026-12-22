@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://druji4ajm8vik" path="res://scripts/Menu/PauseMenu.cs" id="1_pause_script"]
 [ext_resource type="AudioStream" uid="uid://dqajss34nr4ye" path="res://banks/Desktop/Ui_Menu_SoundCheck.wav" id="2_5d2l8"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="2_shake_shader"]
-[ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="4_fmod_ui"]
+[ext_resource type="Script" uid="uid://bxrw0ao20uycm" path="res://addons/FmodGodot/FmodEventEmitter3D.cs" id="4_fmod_ui"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_title_shake"]
 shader = ExtResource("2_shake_shader")
@@ -183,4 +183,3 @@ alignment = 0
 [node name="UiClick" type="FmodEventEmitter3D" parent="." unique_id=1584066381]
 event = Vector4i(-427837070, 1209151067, -1541836160, -1224041891)
 script = ExtResource("4_fmod_ui")
-AutoPlay = false
