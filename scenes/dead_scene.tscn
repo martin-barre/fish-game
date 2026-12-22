@@ -1,14 +1,12 @@
 [gd_scene format=3 uid="uid://dh51eo56yivuf"]
 
-[ext_resource type="Script" uid="uid://bvvtshekhydad" path="res://scripts/Common/LightFlicking.gd" id="1_1kxyb"]
-[ext_resource type="Script" uid="uid://bt34107dwbsck" path="res://scripts/Common/DeathSceneActivation.gd" id="1_d5an3"]
+[ext_resource type="Script" uid="uid://bvvtshekhydad" path="res://scripts/Common/LightFlicking.cs" id="1_1kxyb"]
 [ext_resource type="Shader" uid="uid://dh5vi7tqw8qnb" path="res://_Art/texture/pixelarteffect.gdshader" id="2_d5an3"]
+[ext_resource type="Script" uid="uid://c4mjpbswnoqw3" path="res://scripts/Common/DeathSequence.cs" id="2_sequence"]
 [ext_resource type="Shader" uid="uid://b7dbhyr26vny8" path="res://_Art/texture/seaeffect.gdshader" id="3_htxit"]
 [ext_resource type="PackedScene" uid="uid://1aoa4a20dfm4" path="res://scenes/room_polished.tscn" id="4_pby6t"]
 [ext_resource type="PackedScene" uid="uid://cqw87e58vl3so" path="res://_Art/mesh/props/msh_screen-arm.fbx" id="5_v2wfj"]
 [ext_resource type="PackedScene" uid="uid://c8fygqov4ip1y" path="res://prefabs/Assets/p_pipe.tscn" id="6_qigbw"]
-[ext_resource type="Script" uid="uid://bixo2lf2judp1" path="res://scripts/Common/FadeOut.gd" id="7_htxit"]
-[ext_resource type="Script" uid="uid://de21n8fn3akdu" path="res://scripts/Common/TriggerDeath.gd" id="7_pby6t"]
 [ext_resource type="PackedScene" uid="uid://da5uvy2qn1ckb" path="res://prefabs/Assets/p_wall.tscn" id="10_v33fm"]
 [ext_resource type="PackedScene" uid="uid://c62uoxu254sxm" path="res://prefabs/Assets/p_metal_beam.tscn" id="11_egd56"]
 
@@ -72,11 +70,11 @@ shader = ExtResource("2_d5an3")
 size = Vector2(1280, 720)
 center_offset = Vector3(640, 360, 0)
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_v2wfj"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_qeq5k"]
-
-[node name="Node3D" type="Node3D" unique_id=1656474617]
+[node name="DeadScene" type="Node3D" unique_id=1656474617 node_paths=PackedStringArray("_camera", "_fade")]
+script = ExtResource("2_sequence")
+_camera = NodePath("Camera")
+_fade = NodePath("CanvasLayer/ColorRect")
+_nextScene = "uid://5ssayfhyl1e3"
 
 [node name="Ambiance_Process" type="Node" parent="." unique_id=2074667204]
 
@@ -93,9 +91,9 @@ light_color = Color(0.69281006, 0.07187896, 0.36680752, 1)
 light_energy = 2.25
 omni_attenuation = -0.19
 script = ExtResource("1_1kxyb")
-base_energy = 2.25
-bulb_intensity_range = 0.353
-bulb_flicker_chance = 0.652
+_baseEnergy = 2.25
+_bulbIntensityRange = 0.353
+_bulbFlickerChance = 0.652
 
 [node name="Light_Grue_1" type="OmniLight3D" parent="Ambiance_Process/Lights" unique_id=191531824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3434975, 0.8380593, -8.094212)
@@ -121,61 +119,55 @@ environment = SubResource("Environment_2tlw0")
 material = SubResource("ShaderMaterial_0xwa6")
 mesh = SubResource("QuadMesh_60x2c")
 
-[node name="CameraDetector" type="Camera3D" parent="." unique_id=514729475]
+[node name="Camera" type="Camera3D" parent="." unique_id=514729475]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.001226306, 0.0012091398, -8.159716)
-script = ExtResource("1_d5an3")
 
-[node name="Barreaux" type="Node3D" parent="CameraDetector" unique_id=716408066]
+[node name="Barreaux" type="Node3D" parent="Camera" unique_id=716408066]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.13576e-07, 0, -8.162358)
 
-[node name="msh_screen-arm" parent="CameraDetector/Barreaux" unique_id=1996317370 instance=ExtResource("5_v2wfj")]
+[node name="msh_screen-arm" parent="Camera/Barreaux" unique_id=1996317370 instance=ExtResource("5_v2wfj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11637348, -0.35519868, -7.8727307)
 visible = false
 
-[node name="msh_screen-arm2" parent="CameraDetector/Barreaux" unique_id=49485887 instance=ExtResource("5_v2wfj")]
+[node name="msh_screen-arm2" parent="Camera/Barreaux" unique_id=49485887 instance=ExtResource("5_v2wfj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11637348, 0.044801295, -7.8727307)
 visible = false
 
-[node name="msh_screen-arm3" parent="CameraDetector/Barreaux" unique_id=712678134 instance=ExtResource("5_v2wfj")]
+[node name="msh_screen-arm3" parent="Camera/Barreaux" unique_id=712678134 instance=ExtResource("5_v2wfj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12877989, -0.35519868, -7.8727307)
 visible = false
 
-[node name="msh_screen-arm4" parent="CameraDetector/Barreaux" unique_id=1496933192 instance=ExtResource("5_v2wfj")]
+[node name="msh_screen-arm4" parent="Camera/Barreaux" unique_id=1496933192 instance=ExtResource("5_v2wfj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12877989, 0.044801295, -7.8727307)
 visible = false
 
-[node name="msh_screen-arm7" parent="CameraDetector/Barreaux" unique_id=511782126 instance=ExtResource("5_v2wfj")]
+[node name="msh_screen-arm7" parent="Camera/Barreaux" unique_id=511782126 instance=ExtResource("5_v2wfj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37834895, -0.35519868, -7.8727307)
 visible = false
 
-[node name="msh_screen-arm8" parent="CameraDetector/Barreaux" unique_id=495429395 instance=ExtResource("5_v2wfj")]
+[node name="msh_screen-arm8" parent="Camera/Barreaux" unique_id=495429395 instance=ExtResource("5_v2wfj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37834895, 0.044801295, -7.8727307)
 visible = false
 
-[node name="msh_screen-arm5" parent="CameraDetector/Barreaux" unique_id=1426449208 instance=ExtResource("5_v2wfj")]
+[node name="msh_screen-arm5" parent="Camera/Barreaux" unique_id=1426449208 instance=ExtResource("5_v2wfj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39362818, -0.35519868, -7.8727307)
 visible = false
 
-[node name="msh_screen-arm6" parent="CameraDetector/Barreaux" unique_id=1863046500 instance=ExtResource("5_v2wfj")]
+[node name="msh_screen-arm6" parent="Camera/Barreaux" unique_id=1863046500 instance=ExtResource("5_v2wfj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39362818, 0.044801295, -7.8727307)
 visible = false
 
-[node name="msh_pipe" parent="CameraDetector/Barreaux" unique_id=501046000 instance=ExtResource("6_qigbw")]
+[node name="msh_pipe" parent="Camera/Barreaux" unique_id=501046000 instance=ExtResource("6_qigbw")]
 transform = Transform3D(0.59384465, 0, 0, 0, 0.68786126, 0, 0, 0, 0.59384465, -0.47688067, -0.3269827, -7.774303)
 
-[node name="msh_pipe2" parent="CameraDetector/Barreaux" unique_id=93620315 instance=ExtResource("6_qigbw")]
+[node name="msh_pipe2" parent="Camera/Barreaux" unique_id=93620315 instance=ExtResource("6_qigbw")]
 transform = Transform3D(0.59384465, 0, 0, 0, 0.68786126, 0, 0, 0, 0.59384465, -0.21029216, -0.3269827, -7.774303)
 
-[node name="msh_pipe3" parent="CameraDetector/Barreaux" unique_id=215690620 instance=ExtResource("6_qigbw")]
+[node name="msh_pipe3" parent="Camera/Barreaux" unique_id=215690620 instance=ExtResource("6_qigbw")]
 transform = Transform3D(0.59384465, 0, 0, 0, 0.68786126, 0, 0, 0, 0.59384465, 0.044716932, -0.3269827, -7.774303)
 
-[node name="msh_pipe4" parent="CameraDetector/Barreaux" unique_id=1346338567 instance=ExtResource("6_qigbw")]
+[node name="msh_pipe4" parent="Camera/Barreaux" unique_id=1346338567 instance=ExtResource("6_qigbw")]
 transform = Transform3D(0.59384465, 0, 0, 0, 0.68786126, 0, 0, 0, 0.59384465, 0.31458715, -0.3269827, -7.774303)
-
-[node name="CameraDetector" type="Area3D" parent="CameraDetector" unique_id=385808056]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraDetector/CameraDetector" unique_id=648485285]
-shape = SubResource("SphereShape3D_v2wfj")
 
 [node name="Room_Polished" parent="." unique_id=666524047 instance=ExtResource("4_pby6t")]
 
@@ -185,16 +177,8 @@ shape = SubResource("SphereShape3D_v2wfj")
 custom_minimum_size = Vector2(1920, 1080)
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0)
-script = ExtResource("7_htxit")
-
-[node name="TriggerZone" type="Area3D" parent="." unique_id=776336993]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1086245e-15, 0.41277516, -8.240426)
-script = ExtResource("7_pby6t")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerZone" unique_id=695710984]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1291692, 0)
-shape = SubResource("BoxShape3D_qeq5k")
 
 [node name="msh_wall" parent="." unique_id=1032326367 instance=ExtResource("10_v33fm")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.52493, -2.527707, -1.8287306)

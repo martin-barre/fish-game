@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bb1nmncyv8g0x" path="res://prefabs/Assets/p_chair.tscn" id="12_3v6uj"]
 [ext_resource type="Script" uid="uid://buh1bytyg6n2j" path="res://scripts/Dialogue/DialogueDoor.cs" id="13_mesn4"]
 [ext_resource type="PackedScene" uid="uid://5fmo5kxs6e2n" path="res://prefabs/Assets/p_right_handle.tscn" id="13_rqnht"]
-[ext_resource type="Script" uid="uid://bvvtshekhydad" path="res://scripts/Common/LightFlicking.gd" id="14_25e7j"]
+[ext_resource type="Script" uid="uid://bvvtshekhydad" path="res://scripts/Common/LightFlicking.cs" id="14_25e7j"]
 [ext_resource type="Script" uid="uid://cx0c7pe0njph3" path="res://scripts/Dialogue/DialogueBox.cs" id="14_525vb"]
 [ext_resource type="PackedScene" uid="uid://bd7nltoecpamr" path="res://prefabs/Assets/p_left_handle.tscn" id="14_srvxn"]
 [ext_resource type="Script" uid="uid://dg0n57dmx62xt" path="res://scripts/Dialogue/DialogueController.cs" id="15_25e7j"]
@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://o4mjg0rpqe5t" path="res://scripts/Dialogue/Onboarding/OnboardingController.cs" id="19_vrqbj"]
 [ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="20_7yuvj"]
 [ext_resource type="Shader" uid="uid://dlsi3vl4g06mg" path="res://resources/Dialogue/dialogue_float.gdshader" id="20_gm2mb"]
+[ext_resource type="PackedScene" uid="uid://dqgj4n5ed615y" path="res://prefabs/ui/bestiary_screen.tscn" id="20_sqtar"]
 [ext_resource type="Script" uid="uid://gyj6gspf4lw0" path="res://scripts/Dialogue/DialogueSequence.cs" id="25_rqnht"]
 [ext_resource type="FmodBank" uid="uid://ckxm5uj01x04g" path="res://banks/Desktop/Master.bank" id="30_3v6uj"]
 [ext_resource type="PackedScene" uid="uid://b7fhh6qe0657i" path="res://prefabs/Assets/p_door_open.tscn" id="33_7yuvj"]
@@ -28,11 +29,13 @@
 [ext_resource type="Resource" uid="uid://d3btcomp1et3d" path="res://resources/Dialogue/debt_complete_ending.tres" id="38_comp_seq"]
 [ext_resource type="Resource" uid="uid://crcvay2nxmjp6" path="res://resources/Dialogue/debt_paid_ending.tres" id="38_end_seq"]
 [ext_resource type="Script" uid="uid://c5qpgjw3ks71j" path="res://scripts/Player/Camera/ChairFollow.cs" id="40_chair"]
+[ext_resource type="Script" uid="uid://bxrw0ao20uycm" path="res://addons/FmodGodot/FmodEventEmitter3D.cs" id="41_fmodemitter"]
 [ext_resource type="PackedScene" uid="uid://ceybyt0kex1ct" path="res://scenes/pause_menu.tscn" id="48_pause_menu"]
 [ext_resource type="Script" uid="uid://bc3006fgv1oin" path="res://scripts/Dialogue/DialogueLine.cs" id="59_dwp7m"]
 [ext_resource type="PackedScene" uid="uid://1aoa4a20dfm4" path="res://scenes/room_polished.tscn" id="99_roompolished"]
 [ext_resource type="Script" uid="uid://cwxv24e7mtw3x" path="res://scripts/Player/FocusAmbiance.cs" id="100_focusamb"]
 [ext_resource type="Script" uid="uid://cqmj5x0cvkrvc" path="res://scripts/Player/Camera/FocusableArea3D.cs" id="101_focusable"]
+[ext_resource type="Script" uid="uid://c6pr0gr3ssn0d" path="res://scripts/Game/GameProgress.cs" id="102_progress"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e6ckv"]
 size = Vector3(2.8, 3.2, 0.2)
@@ -41,7 +44,7 @@ size = Vector3(2.8, 3.2, 0.2)
 size = Vector3(1.2, 0.8, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4x03"]
-size = Vector3(2, 2, 0.12)
+size = Vector3(1.1, 0.7, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_37dvx"]
 size = Vector3(1.7, 2.7, 0.1)
@@ -67,10 +70,13 @@ font_names = PackedStringArray("Courier New")
 font_weight = 950
 subpixel_positioning = 0
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_sqtar"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_s6y8e"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_67d6o"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_s1tv7"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_37dvx"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4bo10"]
@@ -193,6 +199,8 @@ material = SubResource("ShaderMaterial_ltp5q")
 size = Vector2(100, 100)
 
 [sub_resource type="Environment" id="Environment_rqnht"]
+glow_enabled = true
+glow_intensity = 0.1
 fog_enabled = true
 fog_light_color = Color(0.38431373, 0.5058824, 0.69803923, 1)
 fog_light_energy = 0.02
@@ -292,6 +300,10 @@ _data = {
 banks = Array[FmodBank]([ExtResource("30_3v6uj")])
 preload_sample_data = true
 
+[node name="GameProgress" type="Node" parent="." unique_id=1672934018 node_paths=PackedStringArray("_fishingController")]
+script = ExtResource("102_progress")
+_fishingController = NodePath("../FishingManager/FishingController")
+
 [node name="InputManager" type="Node" parent="." unique_id=1231753534]
 script = ExtResource("5_s5y6v")
 
@@ -321,7 +333,7 @@ _shop = NodePath("../ShopZone/Shop")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.4969112e-08, -0.2, -1.9000001)
 script = ExtResource("101_focusable")
 Left = NodePath("../ShopZone")
-Right = NodePath("../MemoArea")
+Right = NodePath("../BestiaryArea")
 AmbianceValue = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FishZone" unique_id=511821696]
@@ -349,29 +361,29 @@ m_buyfail = NodePath("Sfx_UpgradeFail")
 
 [node name="Sfx_UpgradeSuccess" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1982110663]
 event = Vector4i(638537952, 1327535987, 2012594355, 838367595)
-paused = false
-script = ExtResource("20_7yuvj")
+preload_sample_data = true
+script = ExtResource("41_fmodemitter")
 
 [node name="Sfx_UpgradeFail" type="FmodEventEmitter3D" parent="ShopZone/Shop" unique_id=1862049642]
 event = Vector4i(-396849471, 1317391273, -545736013, -2012481159)
-paused = false
-script = ExtResource("20_7yuvj")
+preload_sample_data = true
+script = ExtResource("41_fmodemitter")
 
-[node name="MemoArea" type="Area3D" parent="." unique_id=1327149186 node_paths=PackedStringArray("Left", "Right")]
-transform = Transform3D(-4.3711392e-08, 0, 1, 0, 1.0000001, 0, -1.0000001, 0, -4.371139e-08, 1.9, 0, 0)
+[node name="BestiaryArea" type="Area3D" parent="." unique_id=1327149186 node_paths=PackedStringArray("Left", "Right")]
+transform = Transform3D(-0.034899462, 0.17354241, -0.9842078, 0, 0.9848077, 0.1736482, 0.99939084, 0.0060602287, -0.03436926, 1.2131796, -0.21712717, 0.23611282)
 script = ExtResource("101_focusable")
 Left = NodePath("../FishZone")
 Right = NodePath("../DoorZone")
 AmbianceValue = 2.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MemoArea" unique_id=37425895]
-transform = Transform3D(1, -1.7825514e-06, -4.4563785e-07, 0, 1, -8.651114e-09, -4.4563785e-07, -9.604264e-10, 1, 0, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BestiaryArea" unique_id=37425895]
+transform = Transform3D(1, -1.592516e-07, 1.1920572e-07, 1.5925153e-07, 1, 6.420936e-07, -1.1920582e-07, -6.420936e-07, 1, -0.02500054, 0.024999108, -0.06769928)
 shape = SubResource("BoxShape3D_t4x03")
 
 [node name="DoorZone" type="Area3D" parent="." unique_id=667166965 node_paths=PackedStringArray("Left", "Right")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3.5)
 script = ExtResource("101_focusable")
-Left = NodePath("../MemoArea")
+Left = NodePath("../BestiaryArea")
 Right = NodePath("../ShopZone")
 AmbianceValue = 3.0
 
@@ -445,15 +457,23 @@ outline_size = 0
 line_spacing = 10.0
 
 [node name="MoneyScreen" parent="." unique_id=516465641 node_paths=PackedStringArray("Player") instance=ExtResource("9_m6b5a")]
-transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.9319526, 0.11266755, -0.7040329)
-texture = SubResource("ViewportTexture_sqtar")
+transform = Transform3D(0.5946651, 0.011531039, -0.80389076, -0.04935591, 0.99853474, -0.022187214, 0.80245703, 0.05287072, 0.594363, 0.933, 0.23, -0.698)
+texture = SubResource("ViewportTexture_s6y8e")
 Player = NodePath("../CameraSystem")
 
 [node name="DebtScreen" parent="." unique_id=1516465642 node_paths=PackedStringArray("Player") instance=ExtResource("9_debt")]
-transform = Transform3D(0.058671694, 0.3976057, -0.9156787, 0.04346045, 0.91537154, 0.40025726, 0.99733084, -0.06327958, 0.03642628, 1.3645918, -0.27575803, 0.17582273)
-texture = SubResource("ViewportTexture_67d6o")
+transform = Transform3D(0.5946651, 0.011531041, -0.80389076, -0.04935591, 0.99853474, -0.02218721, 0.80245703, 0.052870717, 0.594363, 0.9307995, 0.012814075, -0.70931995)
+texture = SubResource("ViewportTexture_s1tv7")
 Player = NodePath("../CameraSystem")
 StartingDebt = 500000
+
+[node name="BestiaryScreen" parent="." unique_id=1961001610 node_paths=PackedStringArray("_progress", "_interactionRay", "_cameraHolder", "_zone") instance=ExtResource("20_sqtar")]
+transform = Transform3D(-0.02238436, 0.09888189, -0.009839798, 7.115975e-05, 0.5572849, 0.0017480941, 0.6296022, 0.0034525795, -0.00035003372, 1.2182207, -0.21570598, 0.23968744)
+texture = SubResource("ViewportTexture_37dvx")
+_progress = NodePath("../GameProgress")
+_interactionRay = NodePath("../CameraSystem/CameraHolder/Camera3D/RayCast3D")
+_cameraHolder = NodePath("../CameraSystem/CameraHolder")
+_zone = NodePath("../BestiaryArea")
 
 [node name="DoorDialogueRig" type="Node3D" parent="." unique_id=1498496614 node_paths=PackedStringArray("InteractionArea", "Eyes", "AlarmLight", "AlarmPlayer", "HatchPlayer", "KnockPlayer", "OpenEmitter", "CloseEmitter", "KnockEmitter", "AlarmEmitter")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.02116, 0.15956, 3.6)
@@ -504,27 +524,23 @@ libraries/ = SubResource("AnimationLibrary_s1tv7")
 [node name="Sfx_DoorOpen" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1960185192]
 event = Vector4i(-1193204436, 1134677978, -206077017, 991049467)
 preload_sample_data = true
-paused = false
-script = ExtResource("20_7yuvj")
+script = ExtResource("41_fmodemitter")
 
 [node name="Sfx_DoorClose" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=193546234]
 event = Vector4i(-1824030532, 1137539333, 1499801239, -328906932)
 preload_sample_data = true
-paused = false
-script = ExtResource("20_7yuvj")
+script = ExtResource("41_fmodemitter")
 
 [node name="Sfx_Knock" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=1264736464]
 event = Vector4i(-759328885, 1208378965, 828783793, 1564768593)
 preload_sample_data = true
-paused = false
-script = ExtResource("20_7yuvj")
+script = ExtResource("41_fmodemitter")
 
 [node name="Sfx_Alarm" type="FmodEventEmitter3D" parent="DoorDialogueRig" unique_id=333638501]
 event = Vector4i(251611083, 1240942013, 1415911321, -409749460)
 one_shot = false
 preload_sample_data = true
-paused = false
-script = ExtResource("20_7yuvj")
+script = ExtResource("41_fmodemitter")
 
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=441548190]
 layer = 2
@@ -544,9 +560,9 @@ light_color = Color(0.9529412, 0.7764706, 0.53333336, 1)
 light_energy = 2.25
 omni_attenuation = -0.19
 script = ExtResource("14_25e7j")
-base_energy = 2.25
-bulb_intensity_range = 0.088
-bulb_flicker_chance = 0.175
+_baseEnergy = 2.25
+_bulbIntensityRange = 0.088
+_bulbFlickerChance = 0.175
 
 [node name="PixelArt_Effect" type="MeshInstance2D" parent="PostProcessLayer/Ambiance_Process" unique_id=401398532]
 texture_filter = 1
@@ -566,10 +582,11 @@ environment = SubResource("Environment_rqnht")
 material = SubResource("ShaderMaterial_p5dy6")
 mesh = SubResource("QuadMesh_o7tkd")
 
-[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1439629301 node_paths=PackedStringArray("Label", "TypewriterPlayer")]
+[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1439629301 node_paths=PackedStringArray("Label", "TypewriterPlayer", "NpcSpeakEmitter")]
 script = ExtResource("14_525vb")
 Label = NodePath("DialogueLabel")
 TypewriterPlayer = NodePath("TypewriterPlayer")
+NpcSpeakEmitter = NodePath("Sfx_NpcSpeak")
 
 [node name="DialogueController" type="Node" parent="DialogueUI" unique_id=1777541025 node_paths=PackedStringArray("InteractionRay", "InputManager", "Door", "DialogueBox", "Camera", "CameraShake", "ClickTimer", "CooldownTimer")]
 script = ExtResource("15_25e7j")
@@ -582,6 +599,7 @@ Camera = NodePath("../../CameraSystem/CameraHolder")
 CameraShake = NodePath("../../CameraSystem/CameraHolder/Camera3D/CameraShake")
 ClickTimer = NodePath("ClickTimer")
 CooldownTimer = NodePath("CooldownTimer")
+EndGameScenePath = "uid://dh51eo56yivuf"
 
 [node name="ClickTimer" type="Timer" parent="DialogueUI/DialogueController" unique_id=1654998699]
 wait_time = 0.22
@@ -620,9 +638,9 @@ autostart = true
 
 [node name="Sfx_NpcSpeak" type="FmodEventEmitter3D" parent="DialogueUI" unique_id=2121084242]
 event = Vector4i(1726132755, 1294184991, 959871130, -699968726)
+preload_sample_data = true
 allow_fadeout = false
-paused = false
-script = ExtResource("20_7yuvj")
+script = ExtResource("41_fmodemitter")
 
 [node name="DialogueLabel" type="RichTextLabel" parent="DialogueUI" unique_id=1063963873]
 visible = false

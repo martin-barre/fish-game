@@ -1,8 +1,4 @@
-[gd_scene format=3]
-
-[sub_resource type="SystemFont" id="SystemFont_terminal"]
-font_names = PackedStringArray("Consolas", "Courier New", "monospace")
-font_weight = 700
+[gd_scene format=3 uid="uid://d37exbwcy5ml2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
 bg_color = Color(0, 0, 0, 1)
@@ -15,6 +11,11 @@ corner_radius_top_left = 26
 corner_radius_top_right = 26
 corner_radius_bottom_right = 26
 corner_radius_bottom_left = 26
+
+[sub_resource type="SystemFont" id="SystemFont_terminal"]
+font_names = PackedStringArray("Consolas", "Courier New", "monospace")
+font_weight = 700
+subpixel_positioning = 0
 
 [node name="MoneyScreenUI" type="Control" unique_id=1092837465]
 layout_mode = 3

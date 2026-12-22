@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_data")
+Id = "medium_horror_fish"
 Name = "Medium horror fish"
 SpawnWeight = 0.5
 Tension = 9.0

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dqgj4n5ed615y"]
+
+[ext_resource type="Script" uid="uid://blagtencyx5pc" path="res://scripts/Bestiary/BestiaryScreen.cs" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bd6blrv0iyoc2" path="res://prefabs/ui/bestiary_screen_ui.tscn" id="2_ui"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_screen"]
+viewport_path = NodePath("SubViewport")
+
+[node name="BestiaryScreen" type="Sprite3D" unique_id=1961001610 node_paths=PackedStringArray("_page", "_viewport")]
+pixel_size = 0.0015
+texture_filter = 1
+texture = SubResource("ViewportTexture_screen")
+script = ExtResource("1_script")
+_page = NodePath("SubViewport/BestiaryScreenUI")
+_viewport = NodePath("SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2112045443]
+transparent_bg = true
+use_hdr_2d = true
+size = Vector2i(960, 600)
+render_target_update_mode = 4
+
+[node name="BestiaryScreenUI" parent="SubViewport" unique_id=323091157 instance=ExtResource("2_ui")]

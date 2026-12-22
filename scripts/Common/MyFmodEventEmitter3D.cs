@@ -2,14 +2,13 @@ using Godot;
 using FmodGodot;
 
 [GlobalClass]
-[Tool]
 public partial class MyFmodEventEmitter3D : FmodEventEmitter3D
 {
-	[Export] public bool AutoPlay { get; set; } = true;
+	[Export] private bool _autoPlay = true;
 
 	public override void _Ready()
 	{
-		if (AutoPlay) Start();
+		if (_autoPlay) Start();
 	}
 
 	public static void SetParameter(FmodEventEmitter3D emitter, string parameter, float value) {

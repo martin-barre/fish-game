@@ -246,7 +246,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1068149, -1.9373509, 1.9917
 [node name="Screens" type="Node" parent="Level" unique_id=1069302502]
 
 [node name="msh_screen_04" parent="Level/Screens" unique_id=598258860 instance=ExtResource("15_4agw8")]
-transform = Transform3D(0.9983422, 0.019358672, -1.3495963, -0.082860224, 1.676371, -0.037248578, 1.3471894, 0.08876101, 0.9978348, 0.61256355, -0.13629152, -1.1529403)
+transform = Transform3D(0.9983422, 0.019358672, -1.3495963, -0.082860224, 1.676371, -0.037248578, 1.3471894, 0.08876101, 0.9978348, 0.6897159, -0.13416213, -1.2099835)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Screens/msh_screen_04" unique_id=168537274]
 transform = Transform3D(0.30648187, 0, -3.7252903e-09, -4.656613e-09, -0.0014961348, -0.16660006, 1.4901161e-08, 0.22304294, -0.0011175261, 0.29538244, 0.17404877, 0.001499474)
@@ -260,10 +260,10 @@ transform = Transform3D(0.30253494, 3.5527137e-15, 6.3558544e-15, 1.398881e-14, 
 mesh = SubResource("PlaneMesh_qeq5k")
 
 [node name="msh_screen_05" parent="Level/Screens" unique_id=503714979 instance=ExtResource("15_4agw8")]
-transform = Transform3D(0.10343989, 0.64327353, -1.3538338, 0.07220991, 1.353339, 0.64855605, 1.4971484, -0.10971833, 0.062257193, 1.2277471, -0.54943585, -0.26373363)
+transform = Transform3D(-0.052434828, 0.2607393, -1.4787265, 0, 1.4796273, 0.26089832, 1.5015385, 0.009105208, -0.051638216, 1.1921512, -0.4656166, -0.21144433)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Level/Screens/msh_screen_05" unique_id=375860991]
-transform = Transform3D(0.31280896, -0.00032784804, -0.0018890625, -0.0034627877, 0.0005063497, -0.17058998, 0.0004890533, 0.21325119, 0.00040211994, 0.28998166, 0.16729322, 0.0025906563)
+transform = Transform3D(0.30298147, -0.00019190191, -0.0018618813, -0.003337925, 0.00017098054, -0.16898969, 0.0002892297, 0.20299983, 0.00014057475, 0.28991404, 0.16762999, 0.00068086386)
 mesh = SubResource("PlaneMesh_qeq5k")
 
 [node name="ArmScreen" type="Node" parent="Level" unique_id=2039558673]
