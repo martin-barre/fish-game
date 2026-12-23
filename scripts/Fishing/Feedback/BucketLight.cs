@@ -22,6 +22,13 @@ public partial class BucketLight : AreaLight3D
 			return;
 		}
 
-		LightColor = m_bucket.IsUnder(m_rig.HookPosition) ? m_hoverColor : m_idleColor;
+		if (m_bucket.IsUnder(m_rig.HookPosition))
+		{
+			LightColor = m_hoverColor;
+		}
+		else
+		{
+			LightColor = m_idleColor;
+		}
 	}
 }

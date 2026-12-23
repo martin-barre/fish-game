@@ -26,6 +26,9 @@ public partial class FishingController : Node
 	[Export] public Timer ReleaseCooldown { get; set; } // rig locked right after a release
 	[Export] public float DuelDuration { get; set; } = 5f;
 	[Export(PropertyHint.Range, "0,1,0.05")] private float m_releaseMomentum = 0.35f;
+	[Export] private float m_easyTension = 2f;
+	[Export] private float m_hardTension = 12f;
+	[Export(PropertyHint.Range, "0,1,0.05")] private float m_minStrain = 0.35f;
 	[Export] public float GaugeLimit { get; set; } = 1f;
 	[Export] public float PullPower { get; set; } = 0.1f; // gauge added per click, without a player (else the click power stat)
 
@@ -152,7 +155,7 @@ public partial class FishingController : Node
 		{
 			case FishingState.Idle: TryCast(); break; // a click while the hook is still going down or up does nothing
 			case FishingState.Duel: Pull(); break;
-			case FishingState.Carrying when Rig.IsFullyReeled: Release(); break;
+			case FishingState.Carrying when Rig.IsFullyReeled(): Release(); break;
 		}
 	}
 
@@ -196,7 +199,7 @@ public partial class FishingController : Node
 
 	private void TryCast()
 	{
-		if (!(_active && State == FishingState.Idle && Rig.IsFullyReeled && ReleaseCooldown.IsStopped())) return; // hook fully up and rig free: no buffered click
+		if (!(_active && State == FishingState.Idle && Rig.IsFullyReeled() && ReleaseCooldown.IsStopped())) return; // hook fully up and rig free: no buffered click
 		SetState(FishingState.Casting);
 	}
 
@@ -208,7 +211,7 @@ public partial class FishingController : Node
 			case FishingState.Casting when _impactPending || Rig.IsFullyLowered:
 				ResolveCast();
 				break;
-			case FishingState.Rising when Rig.IsFullyReeled:
+			case FishingState.Rising when Rig.IsFullyReeled():
 				SetState(FishingState.Idle);
 				break;
 		}
@@ -256,9 +259,15 @@ public partial class FishingController : Node
 	{
 		_gauge = Mathf.Max(_gauge - PullPower * _fish.Tension * dt, 0f);
 		_timeLeft -= dt;
+		Rig.SetStrain(DuelProgress * Mathf.Lerp(m_minStrain, 1f, GetFishToughness()));
 		DuelUpdated?.Invoke();
 		if (_gauge >= GaugeLimit) EndDuel(true);
 		else if (_timeLeft <= 0f) EndDuel(false);
+	}
+
+	private float GetFishToughness()
+	{
+		return Mathf.Clamp(Mathf.InverseLerp(m_easyTension, m_hardTension, _fish.Tension), 0f, 1f);
 	}
 
 	private void Pull()
@@ -273,10 +282,12 @@ public partial class FishingController : Node
 		if (won)
 		{
 			Bucket.Appear(Rig.RestSpot(GD.RandRange(-1, 1))); // under the rig's rest position: left, middle or right
+			Rig.Recoil(GetFishToughness());
 			SetState(FishingState.Carrying);
 		}
 		else
 		{
+			Rig.SetStrain(0f);
 			foreach (Catch fish in Rig.Unhook()) fish.QueueFree();
 			SetState(FishingState.Rising);
 		}

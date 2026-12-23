@@ -36,7 +36,6 @@ public partial class FishingRig : Node3D
 	public Vector3 HookPosition => Rope.Hook.GlobalPosition;
 	public Vector3 HookVelocity => Rope.HookVelocity;
 	public bool HookInWater { get => Rope.InWater; set => Rope.InWater = value; }
-	public bool IsFullyReeled => Rope.Length <= RestLength + 0.001f;
 	public bool IsFullyLowered => Rope.Length >= RestLength + MaxDepth - 0.001f && !Rope.IsSlack; // rope out and the hook caught up
 
 	private readonly int[] _directions = new int[3];
@@ -53,6 +52,11 @@ public partial class FishingRig : Node3D
 		Rope.Length = RestLength;
 	}
 
+	public bool IsFullyReeled()
+	{
+		return Rope.Length <= RestLength + 0.001f && !Rope.IsRecoiling();
+	}
+
 	public int DirectionOf(RigAxis axis) => _directions[(int)axis];
 
 	// move: X = turn (+ = right), Y = extend (+ = forward). reel: +1 rise, -1 descend, 0 hold.
@@ -65,6 +69,11 @@ public partial class FishingRig : Node3D
 		float maxAngle = Mathf.DegToRad(MaxAngle);
 		float angle = Mathf.Clamp(_angle + _angleVelocity * delta, -maxAngle, maxAngle);
 		float length = Mathf.Clamp(Rope.Length - reel * (reel > 0 ? RiseSpeed : DescendSpeed) * ReelSpeedMultiplier * delta, RestLength, RestLength + MaxDepth);
+
+		if (Rope.IsRecoiling())
+		{
+			length = Mathf.MoveToward(Rope.Length, RestLength, Rope.GetRecoilReelSpeed() * delta);
+		}
 
 		SetDirection(RigAxis.Extend, Mathf.Sign(extension - _extension));
 		SetDirection(RigAxis.Rotate, Mathf.Sign(angle - _angle));
@@ -107,6 +116,17 @@ public partial class FishingRig : Node3D
 
 	public void Punch(Vector3 offset) => Rope.Punch(offset);
 	public void SetThrash(float amount) => Rope.Thrash = amount;
+
+	public void SetStrain(float strain)
+	{
+		Rope.SetStrain(strain);
+	}
+
+	public void Recoil(float power)
+	{
+		float normalReelTime = (Rope.Length - RestLength) / (RiseSpeed * ReelSpeedMultiplier);
+		Rope.Recoil(power, RestLength, normalReelTime);
+	}
 
 	// Under the anchor fully pulled back, rig turned by side * MaxAngle (-1 = right, 1 = left)
 	public Vector3 RestSpot(float side) =>

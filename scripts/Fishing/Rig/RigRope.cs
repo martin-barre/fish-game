@@ -4,7 +4,6 @@ using Godot;
 namespace FishGame.Fishing;
 
 // The hook is a damped pendulum: gravity pulls it, the rope keeps it at most Length from the anchor.
-// The rope mesh is stretched between both ends and the hooked catches hang from the hooks.
 public partial class RigRope : MeshInstance3D
 {
 	private const float StepTime = 1f / 120f; // simulation sub-step
@@ -24,6 +23,19 @@ public partial class RigRope : MeshInstance3D
 	[Export] public int ThrashKicksMin { get; set; } = 2;         // kicks per burst
 	[Export] public int ThrashKicksMax { get; set; } = 4;
 	[Export] public float ThrashKickInterval { get; set; } = 0.12f; // s between the kicks of a burst
+	[ExportGroup("Strain")]
+	[Export] private float m_strainStretch = 0.35f;
+	[Export] private float m_strainVibration = 0.06f;
+	[Export] private float m_strainThickness = 0.6f;
+	[Export] private float m_strainResponse = 10f;
+	[ExportGroup("Recoil")]
+	[Export] private float m_recoilOvershootMin = 1f;
+	[Export] private float m_recoilOvershootMax = 2f;
+	[Export] private float m_recoilClimbGravity = 1.6f;
+	[Export] private float m_recoilFallGravity = 0.5f;
+	[Export] private float m_recoilMaxSpeedup = 1.5f;
+	[Export] private float m_bounceStiffness = 140f;
+	[Export] private float m_bounceDamping = 6f;
 
 	public float Length { get; set; }
 	public bool InWater { get; set; }
@@ -42,6 +54,111 @@ public partial class RigRope : MeshInstance3D
 	private Vector3 _lastKick;
 	private bool _started;
 
+	private RopeCurve m_curve = new();
+	private float m_strain;
+	private float m_strainTarget;
+	private float m_vibrationTime;
+	private bool m_recoiling;
+	private float m_climbGravity;
+	private float m_fallGravity;
+	private float m_bounce;
+	private float m_bounceVelocity;
+	private float m_fallSpeed;
+	private float m_recoilReelSpeed;
+	private float m_recoilTimeLeft;
+
+	public override void _Ready()
+	{
+		AddChild(m_curve);
+		m_curve.Build(Mesh, MaterialOverride);
+		Mesh = null;
+	}
+
+	public bool IsRecoiling()
+	{
+		return m_recoiling;
+	}
+
+	public float GetRecoilReelSpeed()
+	{
+		return m_recoilReelSpeed;
+	}
+
+	public void SetStrain(float strain)
+	{
+		m_strainTarget = Mathf.Clamp(strain, 0f, 1f);
+	}
+
+	public void Recoil(float power, float restLength, float normalReelTime)
+	{
+		power = Mathf.Clamp(power, 0f, 1f);
+		m_strain = 0f;
+		m_strainTarget = 0f;
+
+		float overshoot = Mathf.Lerp(m_recoilOvershootMin, m_recoilOvershootMax, power);
+		float restHeight = Anchor.GlobalPosition.Y - restLength;
+		float climb = Mathf.Max(restHeight + overshoot - _simulatedHook.Y, overshoot);
+		m_climbGravity = _gravity * m_recoilClimbGravity;
+		m_fallGravity = _gravity * m_recoilFallGravity;
+		float flight = Mathf.Sqrt(2f * climb / m_climbGravity) + Mathf.Sqrt(2f * overshoot / m_fallGravity);
+		float speedup = Mathf.Clamp(flight / Mathf.Max(normalReelTime, 0.01f), 1f, m_recoilMaxSpeedup);
+		flight /= speedup;
+
+		m_climbGravity *= speedup * speedup;
+		m_fallGravity *= speedup * speedup;
+		m_recoilReelSpeed = (Length - restLength) / (flight * 0.85f);
+		m_recoilTimeLeft = flight * 1.5f;
+		m_fallSpeed = 0f;
+		m_recoiling = true;
+
+		Vector3 velocity = HookVelocity;
+		velocity.Y = Mathf.Sqrt(2f * m_climbGravity * climb);
+		HookVelocity = velocity;
+	}
+
+	private void UpdateRecoil(float delta)
+	{
+		if (!m_recoiling)
+		{
+			return;
+		}
+
+		m_recoilTimeLeft -= delta;
+		m_fallSpeed = Mathf.Max(m_fallSpeed, -HookVelocity.Y);
+		bool caught = HookVelocity.Y <= 0f && _simulatedHook.DistanceTo(Anchor.GlobalPosition) >= Length - 0.001f;
+		if (caught)
+		{
+			m_bounceVelocity = -m_fallSpeed;
+		}
+		if (caught || m_recoilTimeLeft <= 0f)
+		{
+			m_recoiling = false;
+		}
+	}
+
+	private void UpdateBounce(float delta)
+	{
+		m_bounceVelocity -= (m_bounce * m_bounceStiffness + m_bounceVelocity * m_bounceDamping) * delta;
+		m_bounce += m_bounceVelocity * delta;
+	}
+
+	private void DrawRope(float delta)
+	{
+		Vector3 start = Anchor.GlobalPosition;
+		Vector3 end = Hook.GlobalPosition;
+		float length = start.DistanceTo(end);
+		if (m_recoiling)
+		{
+			length = Length;
+		}
+		m_curve.UpdateShape(start, end, length, _gravity, delta);
+
+		m_vibrationTime += delta;
+		float shake = m_strain * m_strain * m_strainVibration;
+		Vector3 vibration = new Vector3(Mathf.Sin(m_vibrationTime * 107f), 0f, Mathf.Sin(m_vibrationTime * 83f)) * shake;
+		m_curve.Draw(vibration, Mathf.Lerp(1f, m_strainThickness, m_strain));
+	}
+
 	// Physics tick, after the FishingController drove the anchor (it comes first in the tree):
 	// the hook carries an Area3D and the hooked catches are kinematic bodies
 	public override void _PhysicsProcess(double delta)
@@ -55,18 +172,19 @@ public partial class RigRope : MeshInstance3D
 		float dt = (float)delta;
 		UpdateThrash(dt); // kicks first: the simulation integrates them this tick
 		Simulate(dt);
+		UpdateRecoil(dt);
+		UpdateBounce(dt);
 
+		m_strain = Mathf.Lerp(m_strain, m_strainTarget, Mathf.Min(m_strainResponse * dt, 1f));
 		_punch = _punch.Lerp(Vector3.Zero, Mathf.Min(PunchRecovery * dt, 1f));
-		Hook.GlobalPosition = _simulatedHook + _punch;
+		Hook.GlobalPosition = _simulatedHook + _punch + Vector3.Up * m_bounce + Vector3.Down * m_strain * m_strainStretch;
 
 		Vector3 span = Hook.GlobalPosition - Anchor.GlobalPosition;
 		Vector3 dir = span.LengthSquared() > 0.0001f ? span.Normalized() : Vector3.Down;
 		Basis tilt = dir.Dot(Vector3.Down) > -0.9999f ? new Basis(new Quaternion(Vector3.Down, dir)) : Basis.Identity;
 		Hook.GlobalBasis = tilt * Anchor.GlobalBasis;
 		FollowHooks();
-
-		// Stretch the 1 m vertical mesh between the anchor and the hook
-		GlobalTransform = new Transform3D(tilt * Basis.FromScale(new Vector3(1f, span.Length(), 1f)), Anchor.GlobalPosition + span / 2f);
+		DrawRope(dt);
 	}
 
 	public void Punch(Vector3 offset) => _punch += offset;
@@ -75,7 +193,7 @@ public partial class RigRope : MeshInstance3D
 	// The kicks go into the hook velocity: the rope and the damping (strong in water) smooth the motion.
 	private void UpdateThrash(float dt)
 	{
-		if (Thrash <= 0.001f)
+		if (Thrash <= 0.001f || m_recoiling)
 		{
 			_kicksLeft = 0;
 			_thrashTimer = 0f;
@@ -140,21 +258,44 @@ public partial class RigRope : MeshInstance3D
 		Vector3 hook = _simulatedHook;
 		Vector3 velocity = HookVelocity;
 		// In the air only the swing (relative to the anchor) is damped; the water slows down any move
-		Vector3 reference = InWater ? Vector3.Zero : (anchorEnd - _previousAnchor) / delta;
+		Vector3 reference = (anchorEnd - _previousAnchor) / delta;
+		if (InWater && !m_recoiling)
+		{
+			reference = Vector3.Zero;
+		}
 
 		for (int i = 1; i <= steps; i++)
 		{
 			Vector3 anchor = _previousAnchor.Lerp(anchorEnd, (float)i / steps);
 			Vector3 before = hook;
-			velocity += (Vector3.Down * _gravity + SwingLimitPush(hook - anchor)) * step;
+			float gravity = GetStepGravity(velocity.Y);
+			velocity += (Vector3.Down * gravity + SwingLimitPush(hook - anchor)) * step;
 			hook += velocity * step;
 			if (hook.DistanceTo(anchor) > Length) hook = anchor + (hook - anchor).Normalized() * Length; // rope taut
-			velocity = reference + ((hook - before) / step - reference) * damping;
+			Vector3 moved = (hook - before) / step;
+			velocity = reference + (moved - reference) * damping;
+			if (m_recoiling)
+			{
+				velocity.Y = moved.Y;
+			}
 		}
 
 		_simulatedHook = hook;
 		HookVelocity = velocity;
 		_previousAnchor = anchorEnd;
+	}
+
+	private float GetStepGravity(float verticalSpeed)
+	{
+		if (!m_recoiling)
+		{
+			return _gravity;
+		}
+		if (verticalSpeed > 0f)
+		{
+			return m_climbGravity;
+		}
+		return m_fallGravity;
 	}
 
 	// Soft limit: past MaxSwingAngle the hook is pushed back, harder the further it goes, instead of hitting a wall

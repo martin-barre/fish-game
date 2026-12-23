@@ -38,7 +38,8 @@ public partial class Bucket : Node3D
 	public bool IsUnder(Vector3 point)
 	{
 		Aabb box = GlobalTransform * GetAabb();
-		return box.HasPoint(point with { Y = box.GetCenter().Y });
+		point.Y = box.GetCenter().Y;
+		return box.HasPoint(point);
 	}
 
 	private Aabb MeasureBounds()
