@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dgwdv05gvdc5y" path="res://prefabs/Assets/p_coral_05.tscn" id="16_yxnar"]
 [ext_resource type="PackedScene" uid="uid://by2mjtbgh26id" path="res://prefabs/Assets/p_coral_04.tscn" id="17_eku7s"]
 [ext_resource type="Script" uid="uid://cgfwudovb3u70" path="res://scripts/Common/MyFmodEventEmitter3D.cs" id="17_j7ex8"]
+[ext_resource type="Script" uid="uid://bxrw0ao20uycm" path="res://addons/FmodGodot/FmodEventEmitter3D.cs" id="41_fmodemitter"]
 [ext_resource type="PackedScene" uid="uid://cl00nfobt2r04" path="res://prefabs/Assets/p_machine_hook.tscn" id="18_4puye"]
 [ext_resource type="PackedScene" uid="uid://bki1laid858up" path="res://prefabs/Assets/p_bucket.tscn" id="18_xyero"]
 [ext_resource type="PackedScene" uid="uid://b867o4nhnudej" path="res://prefabs/Assets/p_coral_08.tscn" id="18_yxnar"]
@@ -579,8 +580,7 @@ script = ExtResource("17_j7ex8")
 [node name="ButtonSound" type="FmodEventEmitter3D" parent="." unique_id=1792909684]
 event = Vector4i(143057988, 1340832287, -1957118071, -5890559)
 volume = 0.43
-paused = false
-script = ExtResource("17_j7ex8")
+script = ExtResource("41_fmodemitter")
 
 [node name="corals" type="Node3D" parent="." unique_id=1252130640]
 

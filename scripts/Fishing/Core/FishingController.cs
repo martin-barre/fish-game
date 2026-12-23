@@ -38,7 +38,7 @@ public partial class FishingController : Node
 	public event Action DuelUpdated;
 	public event Action DuelPulled;
 	public event Action<bool> DuelEnded;
-	public event Action<IReadOnlyList<CatchData>> DuelWon;
+	public event Action<CatchData> DuelWon;
 	public event Action<Vector3> HookEnteredWater;
 	public event Action<Vector3> HookExitedWater;
 	public event Action<Vector3> FishCaught;
@@ -294,7 +294,11 @@ public partial class FishingController : Node
 		DuelEnded?.Invoke(won);
 		if (!won) return;
 		FishCaught?.Invoke(Rig.HookPosition);
-		DuelWon?.Invoke(_hooked.Select(fish => fish.Data).ToList());
+
+		foreach (Catch @catch in _hooked)
+		{
+			DuelWon?.Invoke(@catch.Data);
+		}
 	}
 
 	// ---- Release over the bucket ----
