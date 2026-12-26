@@ -19,7 +19,7 @@ public partial class PauseMenu : CanvasLayer
 
 	public override void _Ready()
 	{
-		GameAudio.Configured = true;
+		GameAudio.LoadSettings();
 		Panel.Visible = false;
 		ContinueButton.Pressed += () =>
 		{
@@ -34,6 +34,11 @@ public partial class PauseMenu : CanvasLayer
 			UpdateVolume(VolumeSlider.Value, false);
 			VolumeSlider.ValueChanged += val => UpdateVolume(val, true);
 		}
+	}
+
+	public override void _ExitTree()
+	{
+		GameAudio.SaveSettings();
 	}
 
 	public override void _UnhandledInput(InputEvent @event)

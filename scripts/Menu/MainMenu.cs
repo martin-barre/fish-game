@@ -7,6 +7,7 @@ namespace FishGame.Menu;
 public partial class MainMenu : Node
 {
 	[Export] private FmodEventEmitter3D m_uiClick;
+	[Export] private Button m_continueButton;
 	[Export] public PackedScene GameScene { get; set; }
 	[Export] public AudioStream TestSound { get; set; }
 
@@ -23,11 +24,14 @@ public partial class MainMenu : Node
 	[Export] public AnimationPlayer TransitionPlayer { get; set; }
 
 	private bool _isStarting;
+	private bool m_hasSave;
+	private bool m_eraseAsked;
 
 	public override void _Ready()
 	{
 		Input.MouseMode = Input.MouseModeEnum.Visible;
 
+		GameAudio.LoadSettings();
 		bool askSound = !GameAudio.Configured && SoundScreen != null;
 		if (SoundScreen != null) SoundScreen.Visible = askSound;
 		MainScreen.Visible = !askSound;
@@ -39,6 +43,7 @@ public partial class MainMenu : Node
 			{
 				PlayClick();
 				GameAudio.Configured = true;
+				GameAudio.SaveSettings();
 				GameAudio.StopTestSound();
 				ConfirmSoundButton.Disabled = true;
 				ShowCredits(false);
@@ -48,6 +53,13 @@ public partial class MainMenu : Node
 			};
 		}
 
+		m_hasSave = SaveFile.Exists();
+		m_continueButton.Visible = m_hasSave;
+		if (m_hasSave)
+		{
+			StartButton.Text = "New game";
+		}
+		m_continueButton.Pressed += StartGame;
 		StartButton.Pressed += OnStartPressed;
 		CreditsButton.Pressed += () => ShowCredits(true);
 		BackCreditsButton.Pressed += () => ShowCredits(false);
@@ -70,9 +82,34 @@ public partial class MainMenu : Node
 		};
 	}
 
+	public override void _ExitTree()
+	{
+		GameAudio.SaveSettings();
+	}
+
 	private void OnStartPressed()
 	{
-		if (_isStarting) return;
+		if (_isStarting)
+		{
+			return;
+		}
+		if (m_hasSave && !m_eraseAsked)
+		{
+			m_eraseAsked = true;
+			StartButton.Text = "Erase save?";
+			PlayClick();
+			return;
+		}
+		SaveFile.Delete();
+		StartGame();
+	}
+
+	private void StartGame()
+	{
+		if (_isStarting)
+		{
+			return;
+		}
 		_isStarting = true;
 		TransitionPlayer.Play("fade_to_game");
 		PlayClick();
