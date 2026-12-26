@@ -14,7 +14,7 @@ public partial class DebtScreen : Sprite3D
 	private Label _dropLabel;
 	private double _displayedDebt;
 	private int _targetDebt;
-	private int _lastMoney;
+	private int m_lastEarned;
 	private int _recentDrop;
 	private float _dropTimer;
 	private Color _baseColor = Colors.White;
@@ -35,8 +35,8 @@ public partial class DebtScreen : Sprite3D
 		DebtLabel.GetParent().AddChild(_dropLabel);
 
 		Player.Stats.Changed += OnMoneyChanged;
-		_lastMoney = Player.Stats.GetMoney();
-		_targetDebt = StartingDebt;
+		m_lastEarned = Player.Stats.GetTotalEarned();
+		_targetDebt = GetRemainingDebt();
 		_displayedDebt = _targetDebt;
 		DebtLabel.Text = FormatDebt(_targetDebt);
 	}
@@ -80,12 +80,15 @@ public partial class DebtScreen : Sprite3D
 
 	private void OnMoneyChanged()
 	{
-		int next = Player.Stats.GetMoney();
-		int diff = next - _lastMoney;
-		_lastMoney = next;
-		if (diff <= 0) return;
+		int next = Player.Stats.GetTotalEarned();
+		int diff = next - m_lastEarned;
+		m_lastEarned = next;
+		if (diff <= 0)
+		{
+			return;
+		}
 
-		_targetDebt = Mathf.Max(0, _targetDebt - diff);
+		_targetDebt = GetRemainingDebt();
 		_recentDrop += diff;
 		_dropTimer = 1.4f;
 		_dropLabel.Text = $"-{_recentDrop:N0} €".Replace(',', ' ');
@@ -93,6 +96,11 @@ public partial class DebtScreen : Sprite3D
 
 		DebtLabel.Scale = Vector2.One * 1.12f;
 		DebtLabel.Modulate = new Color(1f, 0.72f, 0.4f, 1f);
+	}
+
+	private int GetRemainingDebt()
+	{
+		return Mathf.Max(0, StartingDebt - Player.Stats.GetTotalEarned());
 	}
 
 	private static string FormatDebt(int value) => $"{value:N0} €".Replace(',', ' ');

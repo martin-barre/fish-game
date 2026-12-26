@@ -15,6 +15,7 @@ public class PlayerStats {
     private float m_respawnRateMult = 1f;    // pond respawn delay multiplier (lower = faster)
 
     private int m_money = 0;
+    private int m_totalEarned = 0;
 
     private List<Stat> m_currentStatList = new List<Stat>();
 
@@ -141,6 +142,37 @@ public class PlayerStats {
 
     public void AddMoney(int amount) {
         m_money += amount;
+        if (amount > 0) {
+            m_totalEarned += amount;
+        }
+        Changed?.Invoke();
+    }
+
+    public int GetTotalEarned() {
+        return m_totalEarned;
+    }
+
+    public List<string> GetOwnedKeys() {
+        List<string> keys = new List<string>();
+        foreach (Stat owned in m_currentStatList) {
+            keys.Add(owned.GetKey());
+        }
+        return keys;
+    }
+
+    public void Restore(int money, int totalEarned, ICollection<string> ownedKeys, IEnumerable<Upgrade> upgrades) {
+        m_money = money;
+        m_totalEarned = totalEarned;
+        foreach (Tier tier in Enum.GetValues<Tier>()) {
+            foreach (Upgrade upgrade in upgrades) {
+                if (upgrade?.Stat == null || upgrade.Stat.Tier != tier || HasStat(upgrade.Stat)) {
+                    continue;
+                }
+                if (ownedKeys.Contains(upgrade.Stat.GetKey())) {
+                    ApplyUpgrade(upgrade);
+                }
+            }
+        }
         Changed?.Invoke();
     }
 

@@ -25,8 +25,6 @@ public partial class NarrativeManager : Node
 	private readonly Queue<string> _pending = new();
 	private float _elapsed;
 	private int _emptyCastCount;
-	private int _lastMoney;
-	private int _totalEarned;
 
 	public override void _EnterTree()
 	{
@@ -38,9 +36,28 @@ public partial class NarrativeManager : Node
 		}
 		if (Player != null)
 		{
-			_lastMoney = Player.Stats.GetMoney();
 			Player.Stats.Changed += OnStatsChanged;
 		}
+	}
+
+	public override void _Ready()
+	{
+		OnStatsChanged();
+	}
+
+	public float GetElapsed()
+	{
+		return _elapsed;
+	}
+
+	public void Restore(ICollection<string> seenDialogues, float elapsed)
+	{
+		_elapsed = elapsed;
+		FirstMissTriggered = seenDialogues.Contains("first_miss_fish");
+		FirstHorrorTriggered = seenDialogues.Contains("first_horror_fish");
+		ThreeMinutesTriggered = seenDialogues.Contains("three_minutes_lore");
+		MidDebtTriggered = seenDialogues.Contains("debt_paid_ending");
+		DebtPaidTriggered = seenDialogues.Contains("debt_complete_ending");
 	}
 
 	public override void _ExitTree()
@@ -104,19 +121,18 @@ public partial class NarrativeManager : Node
 
 	private void OnStatsChanged()
 	{
-		if (Player == null) return;
-		int next = Player.Stats.GetMoney();
-		int diff = next - _lastMoney;
-		_lastMoney = next;
-		if (diff <= 0) return;
+		if (Player == null)
+		{
+			return;
+		}
 
-		_totalEarned += diff;
-		if (!MidDebtTriggered && _totalEarned >= MidDebtGoal)
+		int totalEarned = Player.Stats.GetTotalEarned();
+		if (!MidDebtTriggered && totalEarned >= MidDebtGoal)
 		{
 			MidDebtTriggered = true;
 			Enqueue("debt_paid_ending");
 		}
-		if (!DebtPaidTriggered && _totalEarned >= DebtGoal)
+		if (!DebtPaidTriggered && totalEarned >= DebtGoal)
 		{
 			DebtPaidTriggered = true;
 			Enqueue("debt_complete_ending");
