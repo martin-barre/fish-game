@@ -7,7 +7,8 @@ namespace FishGame.Dialogue;
 // Dialogue with the door
 public partial class DialogueController : Node
 {
-	public event Action DialogueFinished;
+	public event Action<string> DialogueFinished;
+	public event Action GameEnded;
 	public event Action<int> LineChanged;
 	
 	public bool IsBusy => _active != null || _queued != null || !CooldownTimer.IsStopped();
@@ -124,17 +125,24 @@ public partial class DialogueController : Node
 
 	private void FinishDialogue()
 	{
+		string finishedId = _active.Id;
 		_active = null;
 		_queued = null;
 		DialogueBox.HideText();
 		Door.ExitDialogue(false);
 		Camera.FocusLocked = false;
 		CooldownTimer.Start();
-		DialogueFinished?.Invoke();
+		DialogueFinished?.Invoke(finishedId);
 
-		if (!_endGamePending) return;
+		if (!_endGamePending)
+		{
+			return;
+		}
 		_endGamePending = false;
 		if (!string.IsNullOrEmpty(EndGameScenePath))
+		{
+			GameEnded?.Invoke();
 			GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, EndGameScenePath);
+		}
 	}
 }

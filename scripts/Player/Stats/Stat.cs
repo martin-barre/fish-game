@@ -8,4 +8,8 @@ public partial class Stat : Resource {
     public bool Matches(Stat other) {
         return other != null && other.BaseStat == BaseStat && other.Tier == Tier;
     }
+
+    public string GetKey() {
+        return $"{BaseStat}:{Tier}";
+    }
 }

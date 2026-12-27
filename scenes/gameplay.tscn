@@ -300,9 +300,14 @@ _data = {
 banks = Array[FmodBank]([ExtResource("30_3v6uj")])
 preload_sample_data = true
 
-[node name="GameProgress" type="Node" parent="." unique_id=1672934018 node_paths=PackedStringArray("_fishingController")]
+[node name="GameProgress" type="Node" parent="." unique_id=1672934018 node_paths=PackedStringArray("_fishingController", "m_player", "m_shop", "m_dialogue", "m_narrative", "m_onboarding")]
 script = ExtResource("102_progress")
 _fishingController = NodePath("../FishingManager/FishingController")
+m_player = NodePath("../CameraSystem")
+m_shop = NodePath("../ShopZone/Shop")
+m_dialogue = NodePath("../DialogueUI/DialogueController")
+m_narrative = NodePath("../DialogueUI/NarrativeManager")
+m_onboarding = NodePath("../DialogueUI/OnboardingController")
 
 [node name="InputManager" type="Node" parent="." unique_id=1231753534]
 script = ExtResource("5_s5y6v")

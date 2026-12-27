@@ -53,7 +53,7 @@ public partial class OnboardingController : Node
 		if (view != "" && Views.GetNodeOrNull<Node3D>(view) is Node3D marker) CameraHolder.ShowView(marker);
 	}
 
-	private void OnDialogueFinished()
+	private void OnDialogueFinished(string id)
 	{
 		CameraHolder.MouseLookLocked = false;
 		DialogueController.LineChanged -= OnLineChanged;

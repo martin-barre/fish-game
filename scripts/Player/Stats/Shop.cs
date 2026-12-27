@@ -66,11 +66,15 @@ public partial class Shop : Node3D {
 		m_playerStats.Changed += Refresh;
 
 		// given once to whatever stats the shop gets (standalone first, then the player's)
-		if (m_debugMoneyGivenTo != m_playerStats && m_debugStartMoney != 0) {
+		if (m_debugMoneyGivenTo != m_playerStats && m_debugStartMoney != 0 && m_playerStats.GetTotalEarned() == 0) {
 			m_debugMoneyGivenTo = m_playerStats;
 			m_playerStats.AddMoney(m_debugStartMoney);
 		}
 		Refresh();
+	}
+
+	public IEnumerable<Upgrade> GetUpgrades() {
+		return m_upgradeList;
 	}
 
 	public override void _Ready() {

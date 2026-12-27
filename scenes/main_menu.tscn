@@ -265,9 +265,10 @@ _data = {
 
 [sub_resource type="SphereMesh" id="SphereMesh_qeq5k"]
 
-[node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("m_uiClick", "SoundScreen", "MainScreen", "CreditsScreen", "ConfirmSoundButton", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "VolumeSlider", "VolumeLabel", "TransitionPlayer")]
+[node name="MainMenuScene" type="Node3D" unique_id=2073567098 node_paths=PackedStringArray("m_uiClick", "m_continueButton", "SoundScreen", "MainScreen", "CreditsScreen", "ConfirmSoundButton", "StartButton", "CreditsButton", "BackCreditsButton", "QuitButton", "VolumeSlider", "VolumeLabel", "TransitionPlayer")]
 script = ExtResource("1_menu_script")
 m_uiClick = NodePath("ButtonSound")
+m_continueButton = NodePath("MenuUI/MainScreen/MenuColumn/ContinueButton")
 GameScene = ExtResource("2_7b55j")
 SoundScreen = NodePath("MenuUI/SoundScreen")
 MainScreen = NodePath("MenuUI/MainScreen")
@@ -347,6 +348,24 @@ layout_mode = 2
 [node name="Spacer2" type="Control" parent="MenuUI/MainScreen/MenuColumn" unique_id=398948940]
 custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="MenuUI/MainScreen/MenuColumn" unique_id=1887422032]
+material = SubResource("ShaderMaterial_1ajci")
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 0.95)
+theme_override_colors/font_pressed_color = Color(1, 0.96, 0.9, 1)
+theme_override_colors/font_hover_color = Color(0.92, 0.28, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_horror")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_plain")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_plain")
+text = "Continue"
+flat = true
+alignment = 0
 
 [node name="StartButton" type="Button" parent="MenuUI/MainScreen/MenuColumn" unique_id=1887422031]
 material = SubResource("ShaderMaterial_1ajci")

@@ -19,4 +19,9 @@ public class CatchLog
 		_counts[species.Id] = CountOf(species) + 1;
 		Changed?.Invoke();
 	}
+
+	public void Restore(string id, int count)
+	{
+		_counts[id] = count;
+	}
 }
